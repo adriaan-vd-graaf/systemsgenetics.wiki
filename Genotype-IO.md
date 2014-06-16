@@ -1,9 +1,17 @@
 The molgenis IO is a java library that allows accessing genotype data form difference sources in a uniform and fast manner.
 
-Downloading latested jar
+Content
+------------------------
+[Download latest jar](#download-latest-jar)  
+[Features](#features)  
+[Usage notes](#usage-notes)  
+[Examples](#Examples)  
+
+
+Download latest jar
 ------------------------
 
-Most user can simply download the latested jar and use it in there programs.
+Most user can simply download the latest jar and use it in there programs.
 
 http://www.molgenis.org/jenkins/job/systemsgenetics/lastBuild/nl.systemsgenetics$Genotype-IO/
 
