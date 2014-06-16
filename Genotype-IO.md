@@ -282,7 +282,9 @@ RandomAccessGenotypeDataReaderFormats.VCF.createFilteredGenotypeData(datasetPath
 
 ###More examples
 The `org.molgenis.genotype.examples` package contains these and other basic examples.
-
+[BasicUsage.java](https://github.com/molgenis/systemsgenetics/blob/master/Genotype-IO/src/main/java/org/molgenis/genotype/examples/BasicUsage.java)
+[Compare2TrityperDatasets.java](https://github.com/molgenis/systemsgenetics/blob/master/Genotype-IO/src/main/java/org/molgenis/genotype/examples/Compare2TrityperDatasets.java)
+[FilteringSamplesAndVariants.java](https://github.com/molgenis/systemsgenetics/blob/master/Genotype-IO/src/main/java/org/molgenis/genotype/examples/FilteringSamplesAndVariants.java)
 
 Working with the code
 ------------------------
