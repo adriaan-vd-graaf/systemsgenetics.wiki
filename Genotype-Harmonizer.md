@@ -10,8 +10,8 @@ Content
 ----------------
 [Getting started](#getting-started)  
 [Typical usage scenarios](#typical-usage-scenarios)  
-[Arguments overview](#arguments overview)  
-[Bug reports / feature requests](#Bug-reports--feature-requests)  
+[Arguments overview](#arguments-overview)  
+[Bug reports / feature requests](#bug-reports--feature-requests)  
 
 Getting started
 ----------------
