@@ -5,7 +5,7 @@ Content
 [Download latest jar](#download-latest-jar)  
 [Features](#features)  
 [Usage notes](#usage-notes)  
-[Examples](#Examples)  
+[Examples](#examples)  
 
 
 Download latest jar
