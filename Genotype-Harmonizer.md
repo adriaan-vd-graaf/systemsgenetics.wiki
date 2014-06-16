@@ -8,10 +8,13 @@ Note: this manual is for version 1.3.4 of the Genotype Harmonizer.
 
 Content
 ----------------
-[Getting started](#Getting-started)
-[Basic usage](#Basic usage)
-[Using VCF files](#Using-VCF-files)
-[Using SHAPEIT2 Output and Oxford Gen format](Using-SHAPEIT2-Output-and-Oxford-Gen-format)
+[Getting started](#getting-started)
+
+[Basic usage](#basic-usage)
+
+[Using VCF files](#using-vcf-files)
+
+[Using SHAPEIT2 output and Oxford Gen format](using-shapeit2-output-and-oxford-gen-format)
 
 Getting started
 ----------------
