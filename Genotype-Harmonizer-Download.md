@@ -1,0 +1,30 @@
+The Genotype Harmonizer releases be downloaded here. On the bottom of the page there is also a link to the latest snap-shot version.
+
+### Version 1.3.4 (18-03-2014)
+Added support for reading and writing TriTyper data. Added variant and sample filters for input data.
+
+* [GenotypeHarmonizer-1.3.4-dist.zip](http://molgenis26.target.rug.nl/downloads/GenotypeHarmonizer//GenotypeHarmonizer-1.3.4-dist.zip)
+* [GenotypeHarmonizer-1.3.4-dist.tar.gz](http://molgenis26.target.rug.nl/downloads/GenotypeHarmonizer//GenotypeHarmonizer-1.3.4-dist.tar.gz)
+
+### Version 1.3.1 (23-10-2013)
+
+Fixed minor bug causing vcf.gz files not to be automatically recognized as a VCF file
+
+* [GenotypeHarmonizer-1.3.1-dist.zip](http://molgenis26.target.rug.nl/downloads/GenotypeHarmonizer//GenotypeHarmonizer-1.3.1-dist.zip)
+* [GenotypeHarmonizer-1.3.1-dist.tar.gz](http://molgenis26.target.rug.nl/downloads/GenotypeHarmonizer//GenotypeHarmonizer-1.3.1-dist.tar.gz)
+
+### Version 1.3.0
+
+Added support for reading and writing oxford gen data.
+
+* [GenotypeHarmonizer-1.3.0-dist.zip](http://molgenis26.target.rug.nl/downloads/GenotypeHarmonizer//GenotypeHarmonizer-1.3.0-dist.zip)
+* [GenotypeHarmonizer-1.3.0-dist.tar.gz](http://molgenis26.target.rug.nl/downloads/GenotypeHarmonizer//GenotypeHarmonizer-1.3.0-dist.tar.gz)
+
+### Version 1.2.3
+
+* [GenotypeHarmonizer-1.2.3-dist.zip](http://molgenis26.target.rug.nl/downloads/GenotypeHarmonizer//GenotypeHarmonizer-1.2.3-dist.zip)
+* [GenotypeHarmonizer-1.2.3-dist.tar.gz](http://molgenis26.target.rug.nl/downloads/GenotypeHarmonizer//GenotypeHarmonizer-1.2.3-dist.tar.gz)
+
+### Last automatic build
+
+The last automatic build based on the current code-base can be downloaded here: http://www.molgenis.org/jenkins/job/systemsgenetics/nl.systemsgenetics$Genotype-Harmonizer/lastBuild/
