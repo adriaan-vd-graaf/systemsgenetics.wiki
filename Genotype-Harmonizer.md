@@ -10,8 +10,7 @@ Getting started
 ----------------
 
 ### Downloading the Genotype Harmonizer
-The last version from the Genotype Harmonizer can be downloaded here:
-www.molgenis.org/systemsgenetics/Genotype-Harmonizer.html
+The last version from the Genotype Harmonizer can be downloaded [here](Genotype Harmonizer Download)
 
 ### Running the Genotype Harmonizer
 type `GenotypeHarmonizer.sh`, `GenotypeHarmonizer.bat` or `java -jar GenotypeHarmonizer.jar` to run. You will now get an overview of the different command-line options.
