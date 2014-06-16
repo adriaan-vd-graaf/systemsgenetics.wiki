@@ -6,6 +6,10 @@ the [Genotype IO](https://github.com/PatrickDeelen/systemsgenetics/tree/master/G
 
 Note: this manual is for version 1.3.4 of the Genotype Harmonizer. 
 
+Content
+----------------
+(Getting started)[#Getting started]
+
 Getting started
 ----------------
 
