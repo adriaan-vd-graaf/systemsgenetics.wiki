@@ -1,3 +1,18 @@
-Welcome to the systemsgenetics wiki!
+This Systems Genetics repository contains several of the tools developed by the University Medical Center Groningen at the Genetics Department and the Genomics Coordination Center.
 
-This wiki is under construction
+## QTL Mapping
+
+A high speed QTL mapping tool allowing large scale meta-analysis
+
+## Genotype Harmonizer
+
+The [[Genotype Harmonizer]] (GH) is an easy to use command line tool that allows harmonization of genotype data stored using different file formats with different and potentially unknown strands.
+
+Linkage disequilibrium (LD) patterns are used to determine the correct strand GC and AT SNPs and by using the Genotype IO API we can import and export different file format.
+
+More info can be found [here](Genotype Harmonizer)  
+The GH can be downloaded [here](Genotype Harmonizer Download)
+
+## Genotype IO
+
+The Genotype IO API is a JAVA library that allows accessing genotype data form difference sources in a uniform and fast manner.
