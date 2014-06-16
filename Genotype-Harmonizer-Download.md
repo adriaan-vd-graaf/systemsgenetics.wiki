@@ -1,4 +1,4 @@
-The Genotype Harmonizer releases be downloaded here. On the bottom of the page there is also a link to the latest snap-shot version.
+The [[Genotype Harmonizer]] releases be downloaded here. On the bottom of the page there is also a link to the latest snap-shot version. Usage information can be found [here](Genotype Harmonizer)
 
 ### Version 1.3.4 (18-03-2014)
 Added support for reading and writing TriTyper data. Added variant and sample filters for input data.
