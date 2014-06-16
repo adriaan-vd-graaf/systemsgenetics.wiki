@@ -34,7 +34,8 @@ You can contact the authors of this software at westra.harmjan@gmail.com, or lud
 ##Downloading the software
 You can download the latest version of the software here: [Latest version](http://www.molgenis.org/jenkins/job/systemsgenetics/nl.systemsgenetics$eqtl-mapping-pipeline/lastBuild/).
 
-Make sure to download `eqtl-mapping-pipeline-1.1.15-SNAPSHOT-dist.zip` or `eqtl-mapping-pipeline-1.1.15-SNAPSHOT-dist.tar.gz`
+Make sure to download `eqtl-mapping-pipeline-1.1.15-SNAPSHOT-dist.zip` or 
+`eqtl-mapping-pipeline-1.1.15-SNAPSHOT-dist.tar.gz`
 
 Please note that the manual refers to eqtl-mapping-pipeline.jar, while the name of the package described above may be different (because of different version numbers etc).
 
