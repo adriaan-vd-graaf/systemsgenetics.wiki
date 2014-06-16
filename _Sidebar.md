@@ -1,4 +1,4 @@
-[[Home]]
+[Systems Genetics](Home)
 
-QTL mapping pipeline
-* [[MeQTL mapping documentation]]
+* QTL mapping pipeline
+ * [[MeQTL mapping documentation]]
