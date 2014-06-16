@@ -1,3 +1,4 @@
+![UMCG](https://github.com/PatrickDeelen/systemsgenetics/raw/master/umcg.png)  
 This Systems Genetics repository contains several of the tools developed by the University Medical Center Groningen at the Genetics Department and the Genomics Coordination Center.
 
 ## QTL Mapping
