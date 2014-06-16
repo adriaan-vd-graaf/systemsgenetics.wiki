@@ -1,6 +1,7 @@
 [Systems Genetics](Home)
 
 * QTL mapping pipeline
+ * [eQTL mapping](eQTL mapping documentation)
  * [MeQTL mapping](MeQTL mapping documentation)
 * [[Genotype Harmonizer]]
  * [[Genotype Harmonizer Download]]
