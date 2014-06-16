@@ -1,12 +1,12 @@
 #EQTL mapping pipeline manual
-This software allows for (e)QTL mapping using linear models and direct meta-analysis of such data through weighted Z-score analysis.
+This software allows for meQTL mapping using linear models and direct meta-analysis of such data through weighted Z-score analysis.
 
 ##Questions or suggestions?
 You can contact the authors of this software at westra.harmjan@gmail.com, or lude@ludesign.nl for questions or suggestions regarding the software or the manual. This manual was written in cooperation with Marjolein Peters and Joyce van Meurs.
 
 ##Manual contents
 
-1. [Downloading the software](https://github.com/molgenis/systemsgenetics/tree/master/eqtl-mapping-pipeline#downloading-the-software)
+1. [Downloading the software](http://www.molgenis.org/systemsgenetics/Genotype-Harmonizer.html)
 2. [Before you start](https://github.com/molgenis/systemsgenetics/tree/master/eqtl-mapping-pipeline#before-you-start)
 3. [Step by step QTL analysis](https://github.com/molgenis/systemsgenetics/tree/master/eqtl-mapping-pipeline#step-by-step-eqtl-analysis)
     * [Step 1 - Preparation phenotype data](https://github.com/molgenis/systemsgenetics/tree/master/eqtl-mapping-pipeline#step-1---preparation-phenotype-data)
@@ -34,14 +34,14 @@ You can contact the authors of this software at westra.harmjan@gmail.com, or lud
 ##Downloading the software
 You can download the latest version of the software here: [Latest version](http://www.molgenis.org/jenkins/job/systemsgenetics/nl.systemsgenetics$eqtl-mapping-pipeline/lastBuild/).
 
-Make sure to download `eqtl-mapping-pipeline-*.*.*-SNAPSHOT-dist.zip` or `eqtl-mapping-pipeline-*.*.*-SNAPSHOT-dist.tar.gz`
+Make sure to download `eqtl-mapping-pipeline-1.1.15-SNAPSHOT-dist.zip` or `eqtl-mapping-pipeline-1.1.15-SNAPSHOT-dist.tar.gz`
 
 Please note that the manual refers to eqtl-mapping-pipeline.jar, while the name of the package described above may be different (because of different version numbers etc).
 
 ##Before you start
 
 ###Path definitions and commands
-Please note that our software expects full paths, although shorter relative paths wil also work in most cases. So, if you are on Windows, a full path to a genotype directory would be similar to `c:\path\to\genotype\dir\` and a full path to a file would be `c:\path\to\genotype\directory\file.txt`. Linux and Mac OS use different path separators. On these systems, these paths would be similar to the following `/path/to/genotype/dir/` and `/path/to/genotype/dir/file.txt`. Our main point here is that when pointing to a directory, use a 'trailing slash'
+Please note that our software expects full paths, although shorter relative paths will also work in most cases. So, if you are on Windows, a full path to a genotype directory would be similar to `c:\path\to\genotype\dir\` and a full path to a file would be `c:\path\to\genotype\directory\file.txt`. Linux and Mac OS use different path separators. On these systems, these paths would be similar to the following `/path/to/genotype/dir/` and `/path/to/genotype/dir/file.txt`. Our main point here is that when pointing to a directory, use a 'trailing slash'
 
 This manual will combine references to paths with commands that need to be issued for a certain task. For example, at some point in this manual we refer to your phenotype data as `traitfile`, which will be printed in a grey box. Commands will also be in grey boxes, and can make references to paths defined earlier (to keep the manual readable), as follows:
 
