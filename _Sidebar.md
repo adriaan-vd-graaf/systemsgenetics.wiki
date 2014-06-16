@@ -4,4 +4,4 @@
  * [eQTL mapping](eQTL mapping documentation)
  * [MeQTL mapping](MeQTL mapping documentation)
 * [[Genotype Harmonizer]]
- * [[Genotype Harmonizer Download]]
+ * [Download](Genotype Harmonizer Download)
