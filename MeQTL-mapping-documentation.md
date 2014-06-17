@@ -75,6 +75,11 @@ Our software is written in Java, which makes the software both fast and portable
 ```
 
 * Try to increase the `–Xmx` amount when you get Out-Of-Memory-Errors or errors involving ‘heap space’
+For example, the command will look like this:
+```    
+    java –d64 -XX:StringTableSize=1000003 -Xms20g –Xmx20g –jar eqtl-mapping-pipeline.jar 
+```
+
 * If the program return an " java.lang.OutOfMemoryError: PermGen space" error try adding `-XX:MaxPermSize=512m`, before the `-jar`. In the later releases of the software we use another representation of SNPs which needs another memory setting to be specified.
 
 **IMPORTANT NOTE:** In this manual, we assume you understand the principle that you need to allocate sufficient amounts of RAM and therefore we excluded the VM switches from the example commands. Please be aware that you should use it, as some of the commands may require a substantial amount of memory (depending on your dataset and settings)!
