@@ -6,33 +6,36 @@ You can contact the authors of this software at westra.harmjan @ gmail.com, bond
 
 ##Manual contents
 
-1. [Downloading the software](https://github.com/molgenis/systemsgenetics/wiki/MeQTL-mapping-documentation#downloading-the-software)
-2. [Before you start](https://github.com/molgenis/systemsgenetics/wiki/MeQTL-mapping-documentation#before-you-start)
-3. [Step by step QTL analysis](https://github.com/molgenis/systemsgenetics/wiki/MeQTL-mapping-documentation#step-by-step-eqtl-analysis)
-    * [Step 1 - Preparation phenotype data](https://github.com/molgenis/systemsgenetics/wiki/MeQTL-mapping-documentation#step-1---preparation-phenotype-data)
-    * [Step 2 - Preparation genotype data](https://github.com/molgenis/systemsgenetics/wiki/MeQTL-mapping-documentation#step-2---preparation-of-genotype-data)
-    * [File Checklist](https://github.com/molgenis/systemsgenetics/wiki/MeQTL-mapping-documentation#file-checklist)
-    * [Step 3 - Phenotype data normalization](https://github.com/molgenis/systemsgenetics/wiki/MeQTL-mapping-documentation#step-3---phenotype-data-normalization)
-    * [Step 4 - MixupMapper](https://github.com/molgenis/systemsgenetics/wiki/MeQTL-mapping-documentation#step-4---mixupmapper)
-    * [Step 5 - Determining the optimum number of PCs to remove](https://github.com/molgenis/systemsgenetics/wiki/MeQTL-mapping-documentation#step-5---the-optimum-number-of-pcs-to-remove)
-    * [Step 6 - Perform the final QTL analysis](https://github.com/molgenis/systemsgenetics/wiki/MeQTL-mapping-documentation#step-6---perform-the-final-qtl-analysis)
-4. [Additional analyses and advanced settings](https://github.com/molgenis/systemsgenetics/wiki/MeQTL-mapping-documentation#additional-analyses-and-advanced-settings)
-    * [Cell type specificity analysis](https://github.com/molgenis/systemsgenetics/wiki/MeQTL-mapping-documentation#cell-type-specificity-analysis)
-    * [Meta-analysis and settings file](https://github.com/molgenis/systemsgenetics/wiki/MeQTL-mapping-documentation#meta-analysis-and-settings-file)
-5. [File formats](https://github.com/molgenis/systemsgenetics/wiki/MeQTL-mapping-documentation#file-formats)
-    * [Probe annotation file](https://github.com/molgenis/systemsgenetics/wiki/MeQTL-mapping-documentation#probe-annotation-file)
-    * [Phenotype file, covariate file](https://github.com/molgenis/systemsgenetics/wiki/MeQTL-mapping-documentation#phenotype-file-covariate-file)
-    * [Genotype - phenotype coupling](https://github.com/molgenis/systemsgenetics/wiki/MeQTL-mapping-documentation#genotype---phenotype-coupling)
-    * [TriTyper genotype data](https://github.com/molgenis/systemsgenetics/wiki/MeQTL-mapping-documentation#trityper-genotype-data)
-6. [General software information](https://github.com/molgenis/systemsgenetics/wiki/MeQTL-mapping-documentation#general-software-information) 
-    * [QTL Mapping](https://github.com/molgenis/systemsgenetics/wiki/MeQTL-mapping-documentation#qtl-mapping)
-    * [Meta-analysis](https://github.com/molgenis/systemsgenetics/wiki/MeQTL-mapping-documentation#meta-analysis)
-    * [Multiple testing correction](https://github.com/molgenis/systemsgenetics/wiki/MeQTL-mapping-documentation#multiple-testing-correction)
-    * [MixupMapper](https://github.com/molgenis/systemsgenetics/wiki/MeQTL-mapping-documentation#mixupmapper)
+1. [Downloading the software and reference data](#downloading-the-software-and-reference-data)
+2. [Before you start](#before-you-start)
+3. [Step by step QTL analysis](#step-by-step-eqtl-analysis)
+    * [Step 1 - Preparation phenotype data](#step-1---preparation-phenotype-data)
+    * [Step 2 - Preparation genotype data](#step-2---preparation-of-genotype-data)
+    * [File Checklist](#file-checklist)
+    * [Step 3 - Phenotype data normalization](#step-3---phenotype-data-normalization)
+    * [Step 4 - MixupMapper](#step-4---mixupmapper)
+    * [Step 5 - Determining the optimum number of PCs to remove](#step-5---the-optimum-number-of-pcs-to-remove)
+    * [Step 6 - Perform the final QTL analysis](#step-6---perform-the-final-qtl-analysis)
+4. [Additional analyses and advanced settings](#additional-analyses-and-advanced-settings)
+    * [Cell type specificity analysis](#cell-type-specificity-analysis)
+    * [Meta-analysis and settings file](#meta-analysis-and-settings-file)
+5. [File formats](#file-formats)
+    * [Probe annotation file](#probe-annotation-file)
+    * [Phenotype file, covariate file](#phenotype-file-covariate-file)
+    * [Genotype - phenotype coupling](#genotype---phenotype-coupling)
+    * [TriTyper genotype data](#trityper-genotype-data)
+6. [General software information](#general-software-information) 
+    * [QTL Mapping](#qtl-mapping)
+    * [Meta-analysis](#meta-analysis)
+    * [Multiple testing correction](#multiple-testing-correction)
+    * [MixupMapper](#mixupmapper)
 7. [Frequently asked questions]()
 
-##Downloading the software
-You can download the latest version of the software here: [Latest version](http://www.molgenis.org/jenkins/job/systemsgenetics/nl.systemsgenetics$eqtl-mapping-pipeline/lastBuild/).
+##Downloading the software and reference data
+You will need three programs for the complete analysis. 
+	1) The software to process the methylation data. You can download the latest version of the 450K_DataProcessing R scripts [here](https://github.com/Bonder-MJ/450K_DataProcessing/archive/master.zip).
+	2) The software to process and convert the genotype data.
+	3) The actual QTL mapping software. You can download the latest version of the QTL mapping software [here](http://www.molgenis.org/jenkins/job/systemsgenetics/nl.systemsgenetics$eqtl-mapping-pipeline/lastBuild/).
 
 Make sure to download `eqtl-mapping-pipeline-1.1.15-SNAPSHOT-dist.zip` or 
 `eqtl-mapping-pipeline-1.1.15-SNAPSHOT-dist.tar.gz`
