@@ -74,8 +74,8 @@ Our software is written in Java, which makes the software both fast and portable
     java –d64 -XX:StringTableSize=1000003 -Xms2g –Xmx4g –jar eqtl-mapping-pipeline.jar 
 ```
 
-* Try to increase the `–Xmx` amount when you get Out-Of-Memory-Errors or errors involving ‘heap space’
-For example, the command will look like this:
+* Try to increase the `–Xmx` amount when you get Out-Of-Memory-Errors or errors involving ‘heap space’.
+For example the command will look like this:
 ```    
     java –d64 -XX:StringTableSize=1000003 -Xms20g –Xmx20g –jar eqtl-mapping-pipeline.jar 
 ```
@@ -85,11 +85,11 @@ For example, the command will look like this:
 **IMPORTANT NOTE:** In this manual, we assume you understand the principle that you need to allocate sufficient amounts of RAM and therefore we excluded the VM switches from the example commands. Please be aware that you should use it, as some of the commands may require a substantial amount of memory (depending on your dataset and settings)!
 
 ###General information about software
-* The eQTL mapping pipeline is a command line program, which makes the user interface not very intuitive. In order to help you a bit, an overview of available switch options is displayed when a command is incomplete or incorrect. Furthermore, each mode of the program also has its own overview of available switches with a small description of its functionality. For example: ```java –jar eqtl-mapping-pipeline.jar``` produces a list of available modes, while ```java –jar eqtl-mapping-pipeline.jar  --mode metaqtl``` produces a list of all available options for metaqtl.
+* The meQTL mapping pipeline is a command line program, which makes the user interface not very intuitive. In order to help you a bit, an overview of available switch options is displayed when a command is incomplete or incorrect. Furthermore, each mode of the program also has its own overview of available switches with a small description of its functionality. For example: ```java –jar eqtl-mapping-pipeline.jar``` produces a list of available modes, while ```java –jar eqtl-mapping-pipeline.jar  --mode metaqtl``` produces a list of all available options for metaqtl.
 * The software is able to process GZipped text files for most of the input files (not files in .tar archives however), which allows you to save some space on your hard drive.
 
 
-#Step by step eQTL analysis
+#Step by step meQTL analysis
 This is a step by step guide which will guide you through the QTL mapping process using our software. Please note that this step by step guide illustrates only a part of the capabilities of our software. However, this guide does explain the different command line switches. [Additional analyses and advanced settings](https://github.com/molgenis/systemsgenetics/wiki/MeQTL-mapping-documentation#additional-analyses-and-advanced-settings). Our general method consists of six steps described below:
 
 * [Step 1 - Preparation phenotype data](https://github.com/molgenis/systemsgenetics/wiki/MeQTL-mapping-documentation#step-1---preparation-phenotype-data)
@@ -133,7 +133,7 @@ Use the GenomeStudio files of your expression arrays. **Note:** Please do not us
 
 
 ##Step 2 - Preparation of genotype data
-Our software is able to use both unimputed called genotypes, as well as imputed genotypes and their dosage values. However, currently our software can only interpret files that are in the [TriTyper](http://genenetwork.nl/wordpress/trityper/) format. We are working on a generic method of genotype input through [Genotype IO](https://github.com/harmjanwestra/systemsgenetics/tree/master/Genotype-IO). In the mean time, users of the eQTL mapping pipeline should convert their data to TriTyper using ImputationTool. This tool is also integrated in the eQTL mapping pipeline, and can be called using the following command (no separate download required):
+Our software is able to use both unimputed called genotypes, as well as imputed genotypes and their dosage values. However, currently our software can only interpret files that are in the [TriTyper](http://genenetwork.nl/wordpress/trityper/) format. We are working on a generic method of genotype input through [Genotype IO](https://github.com/harmjanwestra/systemsgenetics/tree/master/Genotype-IO). In the mean time, users of the meQTL mapping pipeline should convert their data to TriTyper using ImputationTool. This tool is also integrated in the meQTL mapping pipeline, and can be called using the following command (no separate download required):
 
 ```
 java –jar eqtl-mapping-pipeline.jar --imputationtool
