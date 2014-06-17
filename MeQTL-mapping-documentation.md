@@ -6,29 +6,29 @@ You can contact the authors of this software at westra.harmjan @ gmail.com, bond
 
 ##Manual contents
 
-1. [Downloading the software](https://github.com/molgenis/systemsgenetics/wiki/MeQTL-mapping-documentation#Downloading-the-software)
-2. [Before you start](https://github.com/molgenis/systemsgenetics/tree/master/eqtl-mapping-pipeline#before-you-start)
-3. [Step by step QTL analysis](https://github.com/molgenis/systemsgenetics/tree/master/eqtl-mapping-pipeline#step-by-step-eqtl-analysis)
-    * [Step 1 - Preparation phenotype data](https://github.com/molgenis/systemsgenetics/tree/master/eqtl-mapping-pipeline#step-1---preparation-phenotype-data)
-    * [Step 2 - Preparation genotype data](https://github.com/molgenis/systemsgenetics/tree/master/eqtl-mapping-pipeline#step-2---preparation-of-genotype-data)
-    * [File Checklist](https://github.com/molgenis/systemsgenetics/tree/master/eqtl-mapping-pipeline#file-checklist)
-    * [Step 3 - Phenotype data normalization](https://github.com/molgenis/systemsgenetics/tree/master/eqtl-mapping-pipeline#step-3---phenotype-data-normalization)
-    * [Step 4 - MixupMapper](https://github.com/molgenis/systemsgenetics/tree/master/eqtl-mapping-pipeline#step-4---mixupmapper)
-    * [Step 5 - Determining the optimum number of PCs to remove](https://github.com/molgenis/systemsgenetics/tree/master/eqtl-mapping-pipeline#step-5---the-optimum-number-of-pcs-to-remove)
-    * [Step 6 - Perform the final QTL analysis](https://github.com/molgenis/systemsgenetics/tree/master/eqtl-mapping-pipeline#step-6---perform-the-final-qtl-analysis)
-4. [Additional analyses and advanced settings](https://github.com/molgenis/systemsgenetics/tree/master/eqtl-mapping-pipeline#additional-analyses-and-advanced-settings)
-    * [Cell type specificity analysis](https://github.com/molgenis/systemsgenetics/tree/master/eqtl-mapping-pipeline#cell-type-specificity-analysis)
-    * [Meta-analysis and settings file](https://github.com/molgenis/systemsgenetics/tree/master/eqtl-mapping-pipeline#meta-analysis-and-settings-file)
-5. [File formats](https://github.com/molgenis/systemsgenetics/tree/master/eqtl-mapping-pipeline#file-formats)
-    * [Probe annotation file](https://github.com/molgenis/systemsgenetics/tree/master/eqtl-mapping-pipeline#probe-annotation-file)
-    * [Phenotype file, covariate file](https://github.com/molgenis/systemsgenetics/tree/master/eqtl-mapping-pipeline#phenotype-file-covariate-file)
-    * [Genotype - phenotype coupling](https://github.com/molgenis/systemsgenetics/tree/master/eqtl-mapping-pipeline#genotype---phenotype-coupling)
-    * [TriTyper genotype data](https://github.com/molgenis/systemsgenetics/tree/master/eqtl-mapping-pipeline#trityper-genotype-data)
-6. [General software information](https://github.com/molgenis/systemsgenetics/tree/master/eqtl-mapping-pipeline#general-software-information) 
-    * [QTL Mapping](https://github.com/molgenis/systemsgenetics/tree/master/eqtl-mapping-pipeline#qtl-mapping)
-    * [Meta-analysis](https://github.com/molgenis/systemsgenetics/tree/master/eqtl-mapping-pipeline#meta-analysis)
-    * [Multiple testing correction](https://github.com/molgenis/systemsgenetics/tree/master/eqtl-mapping-pipeline#multiple-testing-correction)
-    * [MixupMapper](https://github.com/molgenis/systemsgenetics/tree/master/eqtl-mapping-pipeline#mixupmapper)
+1. [Downloading the software](https://github.com/molgenis/systemsgenetics/wiki/MeQTL-mapping-documentation#downloading-the-software)
+2. [Before you start](https://github.com/molgenis/systemsgenetics/wiki/MeQTL-mapping-documentation#before-you-start)
+3. [Step by step QTL analysis](https://github.com/molgenis/systemsgenetics/wiki/MeQTL-mapping-documentation#step-by-step-eqtl-analysis)
+    * [Step 1 - Preparation phenotype data](https://github.com/molgenis/systemsgenetics/wiki/MeQTL-mapping-documentation#step-1---preparation-phenotype-data)
+    * [Step 2 - Preparation genotype data](https://github.com/molgenis/systemsgenetics/wiki/MeQTL-mapping-documentation#step-2---preparation-of-genotype-data)
+    * [File Checklist](https://github.com/molgenis/systemsgenetics/wiki/MeQTL-mapping-documentation#file-checklist)
+    * [Step 3 - Phenotype data normalization](https://github.com/molgenis/systemsgenetics/wiki/MeQTL-mapping-documentation#step-3---phenotype-data-normalization)
+    * [Step 4 - MixupMapper](https://github.com/molgenis/systemsgenetics/wiki/MeQTL-mapping-documentation#step-4---mixupmapper)
+    * [Step 5 - Determining the optimum number of PCs to remove](https://github.com/molgenis/systemsgenetics/wiki/MeQTL-mapping-documentation#step-5---the-optimum-number-of-pcs-to-remove)
+    * [Step 6 - Perform the final QTL analysis](https://github.com/molgenis/systemsgenetics/wiki/MeQTL-mapping-documentation#step-6---perform-the-final-qtl-analysis)
+4. [Additional analyses and advanced settings](https://github.com/molgenis/systemsgenetics/wiki/MeQTL-mapping-documentation#additional-analyses-and-advanced-settings)
+    * [Cell type specificity analysis](https://github.com/molgenis/systemsgenetics/wiki/MeQTL-mapping-documentation#cell-type-specificity-analysis)
+    * [Meta-analysis and settings file](https://github.com/molgenis/systemsgenetics/wiki/MeQTL-mapping-documentation#meta-analysis-and-settings-file)
+5. [File formats](https://github.com/molgenis/systemsgenetics/wiki/MeQTL-mapping-documentation#file-formats)
+    * [Probe annotation file](https://github.com/molgenis/systemsgenetics/wiki/MeQTL-mapping-documentation#probe-annotation-file)
+    * [Phenotype file, covariate file](https://github.com/molgenis/systemsgenetics/wiki/MeQTL-mapping-documentation#phenotype-file-covariate-file)
+    * [Genotype - phenotype coupling](https://github.com/molgenis/systemsgenetics/wiki/MeQTL-mapping-documentation#genotype---phenotype-coupling)
+    * [TriTyper genotype data](https://github.com/molgenis/systemsgenetics/wiki/MeQTL-mapping-documentation#trityper-genotype-data)
+6. [General software information](https://github.com/molgenis/systemsgenetics/wiki/MeQTL-mapping-documentation#general-software-information) 
+    * [QTL Mapping](https://github.com/molgenis/systemsgenetics/wiki/MeQTL-mapping-documentation#qtl-mapping)
+    * [Meta-analysis](https://github.com/molgenis/systemsgenetics/wiki/MeQTL-mapping-documentation#meta-analysis)
+    * [Multiple testing correction](https://github.com/molgenis/systemsgenetics/wiki/MeQTL-mapping-documentation#multiple-testing-correction)
+    * [MixupMapper](https://github.com/molgenis/systemsgenetics/wiki/MeQTL-mapping-documentation#mixupmapper)
 7. [Frequently asked questions]()
 
 ##Downloading the software
@@ -85,15 +85,15 @@ Our software is written in Java, which makes the software both fast and portable
 
 
 #Step by step eQTL analysis
-This is a step by step guide which will guide you through the QTL mapping process using our software. Please note that this step by step guide illustrates only a part of the capabilities of our software. However, this guide does explain the different command line switches. [Additional analyses and advanced settings](https://github.com/molgenis/systemsgenetics/tree/master/eqtl-mapping-pipeline#additional-analyses-and-advanced-settings). Our general method consists of six steps described below:
+This is a step by step guide which will guide you through the QTL mapping process using our software. Please note that this step by step guide illustrates only a part of the capabilities of our software. However, this guide does explain the different command line switches. [Additional analyses and advanced settings](https://github.com/molgenis/systemsgenetics/wiki/MeQTL-mapping-documentation#additional-analyses-and-advanced-settings). Our general method consists of six steps described below:
 
-* [Step 1 - Preparation phenotype data](https://github.com/molgenis/systemsgenetics/tree/master/eqtl-mapping-pipeline#step-1---preparation-phenotype-data)
-* [Step 2 - Preparation genotype data](https://github.com/molgenis/systemsgenetics/tree/master/eqtl-mapping-pipeline#step-2---preparation-of-genotype-data)
-* [File Checklist](https://github.com/molgenis/systemsgenetics/tree/master/eqtl-mapping-pipeline#file-checklist)
-* [Step 3 - Phenotype data normalization](https://github.com/molgenis/systemsgenetics/tree/master/eqtl-mapping-pipeline#step-3---phenotype-data-normalization)
-* [Step 4 - MixupMapper](https://github.com/molgenis/systemsgenetics/tree/master/eqtl-mapping-pipeline#step-4---mixupmapper)
-* [Step 5 - Determining the optimum number of PCs to remove](https://github.com/molgenis/systemsgenetics/tree/master/eqtl-mapping-pipeline#step-5---the-optimum-number-of-pcs-to-remove)
-* [Step 6 - Perform the final QTL analysis](https://github.com/molgenis/systemsgenetics/tree/master/eqtl-mapping-pipeline#step-6---perform-the-final-qtl-analysis)
+* [Step 1 - Preparation phenotype data](https://github.com/molgenis/systemsgenetics/wiki/MeQTL-mapping-documentation#step-1---preparation-phenotype-data)
+* [Step 2 - Preparation genotype data](https://github.com/molgenis/systemsgenetics/wiki/MeQTL-mapping-documentation#step-2---preparation-of-genotype-data)
+* [File Checklist](https://github.com/molgenis/systemsgenetics/wiki/MeQTL-mapping-documentation#file-checklist)
+* [Step 3 - Phenotype data normalization](https://github.com/molgenis/systemsgenetics/wiki/MeQTL-mapping-documentation#step-3---phenotype-data-normalization)
+* [Step 4 - MixupMapper](https://github.com/molgenis/systemsgenetics/wiki/MeQTL-mapping-documentation#step-4---mixupmapper)
+* [Step 5 - Determining the optimum number of PCs to remove](https://github.com/molgenis/systemsgenetics/wiki/MeQTL-mapping-documentation#step-5---the-optimum-number-of-pcs-to-remove)
+* [Step 6 - Perform the final QTL analysis](https://github.com/molgenis/systemsgenetics/wiki/MeQTL-mapping-documentation#step-6---perform-the-final-qtl-analysis)
 
 ##Definitions
 Througout the manual, references to different full paths will be made. Here is an overview of these paths:
@@ -111,7 +111,7 @@ Because our software uses a nonparametric test by default, you can use virtually
 
 Please format your phenotype data in a simple tab separated text file. The format of this file is described here: [Phenotype file, covariate file](https://github.com/harmjanwestra/systemsgenetics/tree/master/eqtl-mapping-pipeline#phenotype-file-covariate-file).
 
-Some analyses will require an annotation of the probes/traits/genes in your `traitfile`. We store this annotation in a separate file. The format of this file is described here: [Probe annotation File](https://github.com/molgenis/systemsgenetics/tree/master/eqtl-mapping-pipeline#probe-annotation-file). 
+Some analyses will require an annotation of the probes/traits/genes in your `traitfile`. We store this annotation in a separate file. The format of this file is described here: [Probe annotation File](https://github.com/molgenis/systemsgenetics/wiki/MeQTL-mapping-documentation#probe-annotation-file). 
 
 ###Illumina array based expression data
 
@@ -137,17 +137,17 @@ java –jar eqtl-mapping-pipeline.jar --imputationtool
 The documentation for the ImputationTool can be found at the [ImputationTool repository page](https://github.com/molgenis/systemsgenetics/tree/master/imputation-tool).
 
 ###Check your data
-After converting your genotype data to TriTyper format, a number of files should have been created in your output directory. For a description of the different files, please refer to [TriTyper genotype data](https://github.com/molgenis/systemsgenetics/tree/master/eqtl-mapping-pipeline#trityper-genotype-data)
+After converting your genotype data to TriTyper format, a number of files should have been created in your output directory. For a description of the different files, please refer to [TriTyper genotype data](https://github.com/molgenis/systemsgenetics/wiki/MeQTL-mapping-documentation#trityper-genotype-data)
 
 #File Checklist
 Before you continue in this manual, this is a good time check whether your files are in the correct format and whether you have all the required files ready.
 
 * Check whether all required files are in your `genotypedir`.
 * Check whether the `traitfile` is properly normalized.
-* Check whether you have an `annotationfile`. The format is described here [Probe annotation File](https://github.com/molgenis/systemsgenetics/tree/master/eqtl-mapping-pipeline#probe-annotation-file). 
-    - Some QTL data may not have annotation (for example if you want to do a GWAS on lipid levels). In such cases an `annotationfile` is not required for QTL mapping. Please see [Step 6 - Perform the final QTL analysis](https://github.com/molgenis/systemsgenetics/tree/master/eqtl-mapping-pipeline#step-6---perform-the-final-qtl-analysis) for more details. 
+* Check whether you have an `annotationfile`. The format is described here [Probe annotation File](https://github.com/molgenis/systemsgenetics/wiki/MeQTL-mapping-documentation#probe-annotation-file). 
+    - Some QTL data may not have annotation (for example if you want to do a GWAS on lipid levels). In such cases an `annotationfile` is not required for QTL mapping. Please see [Step 6 - Perform the final QTL analysis](https://github.com/molgenis/systemsgenetics/wiki/MeQTL-mapping-documentation#step-6---perform-the-final-qtl-analysis) for more details. 
     - For the other steps, the annotation file is required, although you can fool the software by setting your genotype genomic locations to 1 (both chromosome and chromosome position) and doing the same for your phenotype data using the `annotationfile`.
-* If the sample identifiers differ between genotype and phenotype data, you have to create a file that links these identifiers together. This format is described here: [Genotype - phenotype coupling](https://github.com/molgenis/systemsgenetics/tree/master/eqtl-mapping-pipeline#genotype---phenotype-coupling). This file is optional, although we will mention this file in this manual as `genotypephenotypecoupling`
+* If the sample identifiers differ between genotype and phenotype data, you have to create a file that links these identifiers together. This format is described here: [Genotype - phenotype coupling](https://github.com/molgenis/systemsgenetics/wiki/MeQTL-mapping-documentation#genotype---phenotype-coupling). This file is optional, although we will mention this file in this manual as `genotypephenotypecoupling`
 
 ##Step 3 - Phenotype data normalization
 Generally, continuous trait data needs to be normalized prior to applying statistical testing. Our software package provides different ways of normalizing your data contained in the `traitfile`. 
@@ -251,13 +251,13 @@ If you want to test all possible combinations in your dataset, you can append th
 
 Note that the `--gte` switch is optional, and only applies if you are using a `genotypephenotypecoupling` file.
 
-If you want to use a set of QTLs that you have previously calculated (`eqtlfile`, for example from another dataset, which we do not recommend because of technical and biological differences between datasets), you can append the command above using the following command line switch `--eqtls eqtlfile` (remember to use the full path). The format of such file is described here: [QTL file](https://github.com/molgenis/systemsgenetics/tree/master/eqtl-mapping-pipeline#qtl-file).
+If you want to use a set of QTLs that you have previously calculated (`eqtlfile`, for example from another dataset, which we do not recommend because of technical and biological differences between datasets), you can append the command above using the following command line switch `--eqtls eqtlfile` (remember to use the full path). The format of such file is described here: [QTL file](https://github.com/molgenis/systemsgenetics/wiki/MeQTL-mapping-documentation#qtl-file).
 
 ###Check your data
 *MixupMapper* is a two stage approach. As such, the default procedure creates two directories in the `outdir` you specified: *cis*-eQTLs and MixupMapping. Both folders contain a different set of output files, described below.
 
 ####*cis*-eQTLs directory
-This directory contains output from a default *cis*-eQTL mapping approach. The contents of this directory are detailed here: [QTL Mapping output - Text mode](https://github.com/molgenis/systemsgenetics/tree/master/eqtl-mapping-pipeline#qtl-mapping-output---text-mode).
+This directory contains output from a default *cis*-eQTL mapping approach. The contents of this directory are detailed here: [QTL Mapping output - Text mode](https://github.com/molgenis/systemsgenetics/wiki/MeQTL-mapping-documentation#qtl-mapping-output---text-mode).
 
 ####MixupMapping directory
 
@@ -328,7 +328,7 @@ If you want to remove a sample after for example the mix-up step, remove the sam
 Always rerun the Sample Mix-up Mapper after removing or changing sample IDs and check whether the results become better. 
 
 ##Step 5 - The optimum number of PCs to remove
-Prior to eQTL mapping, we would like to determine whether removing PCs increases power to detect *cis*- and *trans*-QTLs. For each PC removing step (during normalization), this method runs both *cis*- and *trans*-eQTLs mapping(to refresh your memory: [Step 3 - Phenotype data normalization](https://github.com/molgenis/systemsgenetics/tree/master/eqtl-mapping-pipeline#step-3---phenotype-data-normalization)). 
+Prior to eQTL mapping, we would like to determine whether removing PCs increases power to detect *cis*- and *trans*-QTLs. For each PC removing step (during normalization), this method runs both *cis*- and *trans*-eQTLs mapping(to refresh your memory: [Step 3 - Phenotype data normalization](https://github.com/molgenis/systemsgenetics/wiki/MeQTL-mapping-documentation#step-3---phenotype-data-normalization)). 
 
 1. To be able to determine the optimum number of PCs to remove, and to reduce calculation time, we ordinarily run the *cis*-analysis on a selection of about 300.000 SNPs (Illumina HumanHap 300K content) and the *trans*-analysis on a selection of about 5.000 SNPs (content of the GWAS database: Genome.gov/GWAS/). However, other selections of SNPs can be used as well as detailed below. At the end of the analyses, the program will produce a list with the number of significant *cis*- and *trans*-QTLs, for each increment of PC removal. Based on this list, a table will be created showing the optimum number of PCs to remove. **This analysis is optional**.
 2. Because we have seen that some PCs explain genetic variation, we perform an additional analysis to only adjust for PCs that have no genetic association. To identify the PCs that have no genetic association, we perform a QTL mapping on the principal component eigenvector matrix (PCAOverSamplesEigenvectorsTransposed.txt.gz). We call PCs genetically associated when they have a FDR of 0 (thus selecting truly significantly affected components only). Subsequently, we repeat the *cis*- and *trans*-QTL analyses, although this time we do not remove PCs that are genetically associated. Additionally, this second step also writes new PC Corrected phenotype files, although this time, excluding those compontents with a genetic association.
@@ -339,7 +339,7 @@ Prior to eQTL mapping, we would like to determine whether removing PCs increases
 3. Locate your phenotype annotation file: `annotationfile`. Also note down the platform identifier `platformidentifier`.
 4. (Optional) Locate your `genotypephenotypecoupling` if you have such a file. You can also use this file to test specific combinations of genotype and phenotype individuals. 
 5. Find a location on your hard drive to store the output. We will refer to this directory as `outputdir`.
-6. Create (or download) a list of SNPs to use for the *cis*- and *trans*-QTL analyses, and save this in (a) text-file(s). Use a single column, and one line per SNP identifier. We will refer to these files as `cissnpfile` and `transsnpfile`. As with *MixupMapper*, SNPs will only be tested with a minor allele frequency of > 0.05, a Hardy-Weinberg P-value > 0.001 and a call-rate > 0.95. Examples of these files can be found here: [resources](https://github.com/molgenis/systemsgenetics/tree/master/eqtl-mapping-pipeline/src/main/resources)
+6. Create (or download) a list of SNPs to use for the *cis*- and *trans*-QTL analyses, and save this in (a) text-file(s). Use a single column, and one line per SNP identifier. We will refer to these files as `cissnpfile` and `transsnpfile`. As with *MixupMapper*, SNPs will only be tested with a minor allele frequency of > 0.05, a Hardy-Weinberg P-value > 0.001 and a call-rate > 0.95. Examples of these files can be found here: [resources](https://github.com/molgenis/systemsgenetics/wiki/MeQTL-mapping-documentation/src/main/resources)
 
 ###Commands to be issued
 To run the analysis, not taking into account the genetic association of PCs with SNPs, use the following command:
@@ -359,7 +359,7 @@ By default, the software uses 10 permutations to determine the False Discovery R
 Note that the `--gte` switch only applies if you are using a `genotypephenotype` coupling file.
 
 ###Check your data
-After running the pcaoptimum command (both variants), the `outdir` will contain a number of directories from the performed QTL analyse. These folders will be named **Cis-nPCAsRemoved-GeneticVectorsNotRemoved** and **Trans-nPCAsRemoved-GeneticVectorsNotRemoved** (one folder per iteration of n PCs removed). The contents of these directories are detailed here: [QTL Mapping output - Text mode](https://github.com/molgenis/systemsgenetics/tree/master/eqtl-mapping-pipeline#qtl-mapping-output---text-mode). If you have run the `--pcqtl` variant of this method, an additional folder will be created in the `outdir`, containing the QTL mapping on the PC eigenvectors. 
+After running the pcaoptimum command (both variants), the `outdir` will contain a number of directories from the performed QTL analyse. These folders will be named **Cis-nPCAsRemoved-GeneticVectorsNotRemoved** and **Trans-nPCAsRemoved-GeneticVectorsNotRemoved** (one folder per iteration of n PCs removed). The contents of these directories are detailed here: [QTL Mapping output - Text mode](https://github.com/molgenis/systemsgenetics/wiki/MeQTL-mapping-documentation#qtl-mapping-output---text-mode). If you have run the `--pcqtl` variant of this method, an additional folder will be created in the `outdir`, containing the QTL mapping on the PC eigenvectors. 
 
 Additionally, at the end of the analyses, the program produces a table with the number of significant *cis*- and *trans*-QTLs for each increment of PC removal, the number of shared QTLs, and the number of QTLs with a different allelic direction compared to the number of detected QTLs using your input `traitfile` (this output will be printed on your screen). 
 
@@ -372,12 +372,12 @@ In a single command, the final QTL mapping can be performed. Standard settings f
 
 ###Preparations
 1. Note down the full path to your TriTyper genotype data directory. We will refer to this directory `genotypedir`. 
-2. Determine the full path of the trait data you want to use, and make sure this data is normalized (e.g. use Quantile Normalized, Log<sub>2</sub> transformed Illumina gene expression data, or any of the files produced in [Step 5 - Determining the optimum number of PCs to remove](https://github.com/molgenis/systemsgenetics/tree/master/eqtl-mapping-pipeline#step-5---the-optimum-number-of-pcs-to-remove)). We will refer to this path as `traitfile`. 
+2. Determine the full path of the trait data you want to use, and make sure this data is normalized (e.g. use Quantile Normalized, Log<sub>2</sub> transformed Illumina gene expression data, or any of the files produced in [Step 5 - Determining the optimum number of PCs to remove](https://github.com/molgenis/systemsgenetics/wiki/MeQTL-mapping-documentation#step-5---the-optimum-number-of-pcs-to-remove)). We will refer to this path as `traitfile`. 
 3. Locate your phenotype annotation file: `annotationfile`. Also note down the platform identifier `platformidentifier`.
 4. (Optional) Locate your `genotypephenotypecoupling` if you have such a file. You can also use this file to test specific combinations of genotype and phenotype individuals. 
 5. Find a location on your hard drive to store the output. We will refer to this directory as `outputdir`.
 6. (Optional) You can confine your analysis in several ways. For example, you can create a text-file with a list of snps (referred to as `snplist`; one SNP per line, single column), or a text file containing combination between SNPs and probes/traits/genes (referred to as `snpprobelist`; tab-separated, SNP identifier on first column, probe/gene/trait on second column).
-7. (Optional) We have found that removing *cis* effects greatly enhances the power to detect *trans* effects. Consequently, our software provides a way to correct your `traitfile` data for *cis* effects. Note down the full path of the file containing the *cis*-QTL effects to be removed. We will refer to this file as `qtlfile`. The format of this file is identical to the [QTL file](https://github.com/molgenis/systemsgenetics/tree/master/eqtl-mapping-pipeline#qtl-file). 
+7. (Optional) We have found that removing *cis* effects greatly enhances the power to detect *trans* effects. Consequently, our software provides a way to correct your `traitfile` data for *cis* effects. Note down the full path of the file containing the *cis*-QTL effects to be removed. We will refer to this file as `qtlfile`. The format of this file is identical to the [QTL file](https://github.com/molgenis/systemsgenetics/wiki/MeQTL-mapping-documentation#qtl-file). 
     - **Note:** Removing QTL effects only properly works on imputed genotype data. The program will not remove QTL effects when imputation dosages are not available.
 
 ###Commands to be issued
@@ -475,8 +475,8 @@ Locate and/or download the following files (to avoid confusion, **use full paths
 -	ExpressionData.txt.gz: the raw gene expression data (not normalized, not corrected for MDS components, not corrected for any *cis*-eQTL effects). We will call this file `traitfile`.
 -	Find a location on your hard drive to store the output. We will refer to this directory as `outputdir`.
 -	CellTypeSpecificProbeList.txt: the list of probes that correlate with the cell type of interest. One probe per line. Make sure the probe identifiers (or a subset thereof) are consistent with those in your `traitfile` We will call this file `probelist`.
--	MDSComponents.txt: this (optional) file contains the four MDS components that were previously used for trait data normalization (which were calculated using pruned genotypes). We will call this file `mdscomponents`. This format of this file is described here [Phenotype file, covariate file](https://github.com/molgenis/systemsgenetics/tree/master/eqtl-mapping-pipeline#phenotype-file-covariate-file).
--	GenotypeToExpressionCoupling.txt: the file linking genotypes to gene expression sample identifiers. This file is also optional (for example if your sample identifiers in your gene expression data correspond to the genotype sample identifiers). We will call this file `genotypetotraitcoupling`. The format is described here: [Genotype - phenotype coupling](https://github.com/molgenis/systemsgenetics/tree/master/eqtl-mapping-pipeline#genotype---phenotype-coupling).
+-	MDSComponents.txt: this (optional) file contains the four MDS components that were previously used for trait data normalization (which were calculated using pruned genotypes). We will call this file `mdscomponents`. This format of this file is described here [Phenotype file, covariate file](https://github.com/molgenis/systemsgenetics/wiki/MeQTL-mapping-documentation#phenotype-file-covariate-file).
+-	GenotypeToExpressionCoupling.txt: the file linking genotypes to gene expression sample identifiers. This file is also optional (for example if your sample identifiers in your gene expression data correspond to the genotype sample identifiers). We will call this file `genotypetotraitcoupling`. The format is described here: [Genotype - phenotype coupling](https://github.com/molgenis/systemsgenetics/wiki/MeQTL-mapping-documentation#genotype---phenotype-coupling).
 -	CellCounts.txt: in order to determine whether PC1 actually reflects cell-type differences, we may ask you to supply this optional file. The program will determine and output the correlation between the proxy phenotype and the actual phenotype if this file is supplied. The format is identical to the `mdscomponents` file. We will call this file `cellcounts`
 
 ####Normalization - Step 2 - Run the normalization and QC
@@ -519,11 +519,11 @@ Locate and/or download the following files (to avoid confusion, **use full paths
 
 -	The directory containing your TriTyper genotype data. We will call this directory `genotypedir`.
 -	ExpressionDataPCQC-QNormLog2Transformed.CovariatesRemoved.txt.gz OR ExpressionDataPCQC-QNormLog2Transformed.txt.gz: the raw gene expression data as generated in the normalization step (described above). We will call this file `covariates`
--	ExpressionData.txt.40PCAsOverSamplesRemoved-GeneticVectorsNotRemoved.txt.gz: trait data generated by [Step 3 - Phenotype data normalization](https://github.com/molgenis/systemsgenetics/tree/master/eqtl-mapping-pipeline#step-3---phenotype-data-normalization) of the eQTL mapping pipeline, corrected for 40PCs (please make sure this file was not corrected for cis-eQTL effects but was corrected for MDS components). We will call this file `traitfile`
+-	ExpressionData.txt.40PCAsOverSamplesRemoved-GeneticVectorsNotRemoved.txt.gz: trait data generated by [Step 3 - Phenotype data normalization](https://github.com/molgenis/systemsgenetics/wiki/MeQTL-mapping-documentation#step-3---phenotype-data-normalization) of the eQTL mapping pipeline, corrected for 40PCs (please make sure this file was not corrected for cis-eQTL effects but was corrected for MDS components). We will call this file `traitfile`
 -	Find a location on your hard drive to store the output. We will refer to this directory as `outputdir`.
 -	SNPProbe.txt: the file containing the *cis*-eQTL SNP probe combinations to test. One combination per line, with the first column showing the genotype variant identifier. Please use a file that is suitable for your platform. We will call this file `snpprobefile`.
--	GenotypeToExpressionCoupling.txt: the file linking genotypes to gene expression sample identifiers. This file is also optional (for example if your sample identifiers in your gene expression data correspond to the genotype sample identifiers). We will call this file `genotypetotraitcoupling`. The format is described here: [Genotype - phenotype coupling](https://github.com/molgenis/systemsgenetics/tree/master/eqtl-mapping-pipeline#genotype---phenotype-coupling).
--	CellCounts.txt: the file containing the proxy-phenotype generated by the normalization step described above. The format is that of a [Phenotype file, covariate file](https://github.com/molgenis/systemsgenetics/tree/master/eqtl-mapping-pipeline#phenotype-file-covariate-file). We will call this file `cellcountproxy`
+-	GenotypeToExpressionCoupling.txt: the file linking genotypes to gene expression sample identifiers. This file is also optional (for example if your sample identifiers in your gene expression data correspond to the genotype sample identifiers). We will call this file `genotypetotraitcoupling`. The format is described here: [Genotype - phenotype coupling](https://github.com/molgenis/systemsgenetics/wiki/MeQTL-mapping-documentation#genotype---phenotype-coupling).
+-	CellCounts.txt: the file containing the proxy-phenotype generated by the normalization step described above. The format is that of a [Phenotype file, covariate file](https://github.com/molgenis/systemsgenetics/wiki/MeQTL-mapping-documentation#phenotype-file-covariate-file). We will call this file `cellcountproxy`
 -	Determine the number of available cores/processors in your machine (optional). We will call this `nrThreads`
 
 ####Association analysis - Step 2 - Run the association analysis
