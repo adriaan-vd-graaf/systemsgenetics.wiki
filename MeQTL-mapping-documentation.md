@@ -6,7 +6,7 @@ You can contact the authors of this software at westra.harmjan @ gmail.com, bond
 
 ##Manual contents
 
-1. [Downloading the software](http://www.molgenis.org/systemsgenetics/Genotype-Harmonizer.html)
+1. [Downloading the software](https://github.com/molgenis/systemsgenetics/wiki/MeQTL-mapping-documentation#Downloading-the-software)
 2. [Before you start](https://github.com/molgenis/systemsgenetics/tree/master/eqtl-mapping-pipeline#before-you-start)
 3. [Step by step QTL analysis](https://github.com/molgenis/systemsgenetics/tree/master/eqtl-mapping-pipeline#step-by-step-eqtl-analysis)
     * [Step 1 - Preparation phenotype data](https://github.com/molgenis/systemsgenetics/tree/master/eqtl-mapping-pipeline#step-1---preparation-phenotype-data)
