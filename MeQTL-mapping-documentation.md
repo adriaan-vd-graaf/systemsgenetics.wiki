@@ -63,7 +63,7 @@ Our software is written in Java, which makes the software both fast and portable
 
 * Please make sure your version of java is up-to-date. Use at least the 64-bit version of Java version 6 (also called version 1.6). The software should also work on version 7 and higher. If you are running on Windows, you can download the so-called Java Runtime Environment (JRE) from: http://www.java.com. If you are running Linux, the virtual machine may be present in the proprietary section of your package manager, or may be available via http://www.java.com.
 
-* Java executables are called jar-files. The eQTL mapping pipeline is such a jar-file. You can execute it by using the following command from a terminal / console:
+* Java executables are called jar-files. The meQTL mapping pipeline is such a jar-file. You can execute it by using the following command from a terminal / console:
 ```    
     java –jar eqtl-mapping-pipeline.jar 
 ```
@@ -150,7 +150,7 @@ Before you continue in this manual, this is a good time check whether your files
 * Check whether all required files are in your `genotypedir`.
 * Check whether the `traitfile` is properly normalized.
 * Check whether you have an `annotationfile`. The format is described here [Probe annotation File](https://github.com/molgenis/systemsgenetics/wiki/MeQTL-mapping-documentation#probe-annotation-file). 
-    - Some QTL data may not have annotation (for example if you want to do a GWAS on lipid levels). In such cases an `annotationfile` is not required for QTL mapping. Please see [Step 6 - Perform the final QTL analysis](https://github.com/molgenis/systemsgenetics/wiki/MeQTL-mapping-documentation#step-6---perform-the-final-qtl-analysis) for more details. 
+    - Some QTL data may not have annotation. In such cases an `annotationfile` is not required for QTL mapping. Please see [Step 6 - Perform the final QTL analysis](https://github.com/molgenis/systemsgenetics/wiki/MeQTL-mapping-documentation#step-6---perform-the-final-qtl-analysis) for more details. 
     - For the other steps, the annotation file is required, although you can fool the software by setting your genotype genomic locations to 1 (both chromosome and chromosome position) and doing the same for your phenotype data using the `annotationfile`.
 * If the sample identifiers differ between genotype and phenotype data, you have to create a file that links these identifiers together. This format is described here: [Genotype - phenotype coupling](https://github.com/molgenis/systemsgenetics/wiki/MeQTL-mapping-documentation#genotype---phenotype-coupling). This file is optional, although we will mention this file in this manual as `genotypephenotypecoupling`
 
