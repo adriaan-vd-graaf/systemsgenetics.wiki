@@ -1,5 +1,5 @@
 #QTL mapping pipeline manual for mapping methylation QTLs
-This software allows for QTL mapping using linear models and direct meta-analysis of such data through weighted Z-score analysis.
+This is the cookbook for performing the meQTL analysis. This cookbook illustrates only a part of the capabilities of our software. [Additional analyses and advanced settings](https://github.com/molgenis/systemsgenetics/wiki/Additional-analyses-and-advanced-settings). 
 
 ##Questions or suggestions?
 You can contact the authors of this software at westra.harmjan @ gmail.com, bonder.m.j @ gmail.com or lude @ ludesign.nl for questions or suggestions regarding the software or the manual. This manual was written in cooperation with Natalia Tsernikova, Marjolein Peters and Joyce van Meurs.
@@ -37,6 +37,8 @@ You will need three programs for the complete analysis.
 	2) The software to process and convert the genotype data.
 	3) The actual QTL mapping software. You can download the latest version of the QTL mapping software [here](http://www.molgenis.org/jenkins/job/systemsgenetics/nl.systemsgenetics$eqtl-mapping-pipeline/lastBuild/).
 
+%Add the data which is necessary%
+
 Make sure to download `eqtl-mapping-pipeline-1.1.15-SNAPSHOT-dist.zip` or 
 `eqtl-mapping-pipeline-1.1.15-SNAPSHOT-dist.tar.gz`
 
@@ -64,150 +66,100 @@ Our software is written in Java, which makes the software both fast and portable
 
 * QTL mapping heavily relies on available memory. Make sure your machine is 64-bit and has lots of memory installed (at least 4Gb). 
 
-* Please make sure your version of java is up-to-date. Use at least the 64-bit version of Java version 6 (also called version 1.6). The software should also work on version 7 and higher. If you are running on Windows, you can download the so-called Java Runtime Environment (JRE) from: http://www.java.com. If you are running Linux, the virtual machine may be present in the proprietary section of your package manager, or may be available via http://www.java.com.
+* Please make sure your version of java is up-to-date. Use at least the 64-bit version of Java version 6 (also called version 1.6.0). The software should also work on version 7 and higher. If you are running on Windows, you can download the so-called Java Runtime Environment (JRE) from: http://www.java.com. If you are running Linux, the virtual machine may be present in the proprietary section of your package manager, or may be available via http://www.java.com.
 
 * Java executables are called jar-files. The meQTL mapping pipeline is such a jar-file. You can execute it by using the following command from a terminal / console:
 ```    
     java –jar eqtl-mapping-pipeline.jar 
 ```
 
-* You need to specify the maximal amount of memory available to the program using the command-line switch `–Xmx` (case-sensitive!). It is also wise to set an initial amount of memory available to the program which can be specified with the `-Xms` option (case-sensitive!). The amount of memory can be specified in megabytes (using an m suffix) or in gigabytes (using a g suffix). To be sure your computer is running java at 64-bit, please add the switch `–d64`. These java VM switches (`–Xmx`, `-Xms`, `–d64` and others) should be called prior to the `–jar` switch. To be sure you have enough space to put SNP and probe information in you should also set `-XX:StringTableSize=`, chosing a prime number which is slighly higher than the amount of SNPs and probes combined will yield optimal performance. An example command where the program is started with an allocation of 2gb of initialy memmory, a maximum of 4gb of memory is allowed and roughly 1000000 SNPs and probes are tested will look like this:
+* You need to specify the maximal amount of memory available to the program using the command-line switch `–Xmx` (case-sensitive!). It is also wise to set an initial amount of memory available to the program which can be specified with the `-Xms` option (case-sensitive!). The amount of memory can be specified in megabytes (using an m suffix) or in gigabytes (using a g suffix). To be sure your computer is running java at 64-bit, please add the switch `–d64`. These java VM switches (`–Xmx`, `-Xms`, `–d64` and others) should be called prior to the `–jar` switch. To be sure you have enough space to put SNP and probe information in you should also set `-XX:StringTableSize=`, chosing a prime number which is slighly higher than the amount of SNPs and probes combined will yield optimal performance. An example command which was used to map meQTLs in 100 samples on 400,000 probes and  10,000,000 SNPs will look like this:
 
 ```    
-    java –d64 -XX:StringTableSize=1000003 -Xms2g –Xmx4g –jar eqtl-mapping-pipeline.jar 
+    java –d64 -XX:StringTableSize=15485867 -Xms20g –Xmx40g –jar eqtl-mapping-pipeline.jar 
 ```
 
 * Try to increase the `–Xmx` amount when you get Out-Of-Memory-Errors or errors involving ‘heap space’.
-For example the command will look like this:
-```    
-    java –d64 -XX:StringTableSize=1000003 -Xms20g –Xmx20g –jar eqtl-mapping-pipeline.jar 
-```
-
 * If the program return an " java.lang.OutOfMemoryError: PermGen space" error try adding `-XX:MaxPermSize=512m`, before the `-jar`. In the later releases of the software we use another representation of SNPs which needs another memory setting to be specified.
 
 **IMPORTANT NOTE:** In this manual, we assume you understand the principle that you need to allocate sufficient amounts of RAM and therefore we excluded the VM switches from the example commands. Please be aware that you should use it, as some of the commands may require a substantial amount of memory (depending on your dataset and settings)!
 
 ###General information about software
-* The meQTL mapping pipeline is a command line program, which makes the user interface not very intuitive. In order to help you a bit, an overview of available switch options is displayed when a command is incomplete or incorrect. Furthermore, each mode of the program also has its own overview of available switches with a small description of its functionality. For example: ```java –jar eqtl-mapping-pipeline.jar``` produces a list of available modes, while ```java –jar eqtl-mapping-pipeline.jar  --mode metaqtl``` produces a list of all available options for metaqtl.
-* The software is able to process GZipped text files for most of the input files (not files in .tar archives however), which allows you to save some space on your hard drive.
-
+* The meQTL mapping pipeline is a command line program. In order to help you a bit, an overview of available switch options is displayed when a command is incomplete or incorrect. Furthermore, each mode of the program also has its own overview of available switches with a small description of its functionality. For example: ```java –jar eqtl-mapping-pipeline.jar``` produces a list of available modes, while each individual mode gives information how to use this specific mode.
+* The software is able to process GZipped text files for most of the input files (not files in .tar archives however), which allows you to save space on your hard drive.
 
 #Step by step meQTL analysis
-This is a step by step guide which will guide you through the QTL mapping process using our software. Please note that this step by step guide illustrates only a part of the capabilities of our software. However, this guide does explain the different command line switches. [Additional analyses and advanced settings](https://github.com/molgenis/systemsgenetics/wiki/MeQTL-mapping-documentation#additional-analyses-and-advanced-settings). Our general method consists of six steps described below:
+This is a step by step guide which will guide you through the meQTL mapping process. Our general method consists of six steps described below:
 
-* [Step 1 - Preparation phenotype data](https://github.com/molgenis/systemsgenetics/wiki/MeQTL-mapping-documentation#step-1---preparation-phenotype-data)
-* [Step 2 - Preparation genotype data](https://github.com/molgenis/systemsgenetics/wiki/MeQTL-mapping-documentation#step-2---preparation-of-genotype-data)
-* [File Checklist](https://github.com/molgenis/systemsgenetics/wiki/MeQTL-mapping-documentation#file-checklist)
-* [Step 3 - Phenotype data normalization](https://github.com/molgenis/systemsgenetics/wiki/MeQTL-mapping-documentation#step-3---phenotype-data-normalization)
+* [Step 1 - Preparation methylation data](#step-1---preparation-methylation-data)
+* [Step 2 - Preparation genotype data](#step-2---preparation-of-genotype-data)
+* [File Checklist](#file-checklist)
+* [Step 3 - Methylation normalization](#step-3---Methylation-data-normalization)
 * [Step 4 - MixupMapper](https://github.com/molgenis/systemsgenetics/wiki/MeQTL-mapping-documentation#step-4---mixupmapper)
 * [Step 5 - Determining the optimum number of PCs to remove](https://github.com/molgenis/systemsgenetics/wiki/MeQTL-mapping-documentation#step-5---the-optimum-number-of-pcs-to-remove)
-* [Step 6 - Perform the final QTL analysis](https://github.com/molgenis/systemsgenetics/wiki/MeQTL-mapping-documentation#step-6---perform-the-final-qtl-analysis)
+* [Step 6 - Perform the cis-QTL analysis](https://github.com/molgenis/systemsgenetics/wiki/MeQTL-mapping-documentation#step-6---perform-the-final-qtl-analysis)
+* [Step 7 - Perform the trans-QTL analysis](https://github.com/molgenis/systemsgenetics/wiki/MeQTL-mapping-documentation#step-7---perform-the-final-qtl-analysis)
 
 ##Definitions
 Througout the manual, references to different full paths will be made. Here is an overview of these paths:
 
-* The phenotype file will be referred to as `traitfile`
-* The probe/trait/gene annotation file will be referred to as `annotationfile`
+* The methylation file will be referred to as `traitfile`
+* The methylation annotation file will be referred to as `annotationfile`
 * The full path of your genotype data will be referred to as `genotypedir`
-* The file linking phenotype individuals to genotype individuals will be referred to as `genotypephenotypecoupling`
-* The file containing covariates will be defined as `covariatefile`
+* The file linking methylation id to genotype id will be referred to as `genotypemethylationcoupling`
 
-Descriptions of each of these files and their usage is detailed below, and their formats are described in the data formats section of this manual.
+Descriptions of each of these files and their usage is detailed below, and their formats are described in the data formats section which can be found in the general QTL mapping documentation.
 
-##Step 1 - Preparation phenotype data
-Because our software uses a nonparametric test by default, you can use virtually any continuous data as trait values to map a variety of QTL effects. However, currently the normalization tools provided with this package are focused on array based methylation data, array based (Illumina) expression data, and preprocessed RNA-seq data (e.g. transcript level quantified data) or (GC)-RMA processed Affymetrix data. 
+##Step 1 - Preparation methylation data
+Because our software uses a nonparametric test by default, you can use virtually any continuous data as trait values to map a variety of QTL effects. However, currently the normalization tools provided with this package are focused on array based (Illumina) expression data, preprocessed RNA-seq data (e.g. transcript level quantified data), (GC)-RMA processed Affymetrix data and includes some steps for the 450K methylation array. 
 
-Please format your phenotype data in a simple tab separated text file. The format of this file is described here: [Phenotype file, covariate file](https://github.com/harmjanwestra/systemsgenetics/tree/master/eqtl-mapping-pipeline#phenotype-file-covariate-file).
+###Illumina 450K array based methylation data
 
-Some analyses will require an annotation of the probes/traits/genes in your `traitfile`. We store this annotation in a separate file. The format of this file is described here: [Probe annotation File](https://github.com/molgenis/systemsgenetics/wiki/MeQTL-mapping-documentation#probe-annotation-file). 
+Please start processing your data using the [450K_DataProcessing](https://github.com/Bonder-MJ/450K_DataProcessing) pipeline.
 
-###Illumina array based expression data
+%Here information on how to use the 450K_DataProcessing pipeline%.
 
-Because Illumina has several ways to annotate and preprocess their gene expression arrays, we provide a detailed instruction below, that will yield raw, untouched gene expression levels.
+After processing the data using the 450K_DataProcessing pipeline please start using the normalize option in the eQTLMappingPipeLine. 
 
-Use the GenomeStudio files of your expression arrays. **Note:** Please do not use any normalization, transformation, imputation, or background correction method that is offered by Illumina’s GenomeStudio! Just load your raw data, without doing any normalization, transformation, or background correction.
+%Here information on how to use the eQTLMappingPipeLine --mode normalize pipeline%.
 
-* Export a so-called ‘Final Report’ using GenomeStudio, including array_address_id (as the probe identifier) and the average expression signals per sample for all probes (click 'Analysis' in the top menu bar, then 'Reports').
-* If you create more than one Final Report, merge the Final Reports, so that all data will be combined in one Expression Matrix File
-* Rows should contain the different probes, and columns should contain the different sample IDs
-* Remove any header information that Genome studio might produce: the header of the matrix is expected at the first row
-* Create a new header (expected at the first row and column) for both rows and columns, describing the sample names (columns) and the probe IDs (rows). Note that you use the probe array address for your platform as the probe name.
-* The final file should look like this format: [Phenotype file, covariate file](https://github.com/harmjanwestra/systemsgenetics/tree/master/eqtl-mapping-pipeline#phenotype-file-covariate-file).
-
+%Here was something about the probe annotation file, which we should make available online somewhere. [Probe annotation File](https://github.com/molgenis/systemsgenetics/wiki/MeQTL-mapping-documentation#probe-annotation-file). %
 
 ##Step 2 - Preparation of genotype data
-Our software is able to use both unimputed called genotypes, as well as imputed genotypes and their dosage values. However, currently our software can only interpret files that are in the [TriTyper](http://genenetwork.nl/wordpress/trityper/) format. We are working on a generic method of genotype input through [Genotype IO](https://github.com/harmjanwestra/systemsgenetics/tree/master/Genotype-IO). In the mean time, users of the meQTL mapping pipeline should convert their data to TriTyper using ImputationTool. This tool is also integrated in the meQTL mapping pipeline, and can be called using the following command (no separate download required):
+Our software is able to use both unimputed called genotypes, as well as imputed genotypes and their dosage values. The software does however requires these files to be in [TriTyper](http://genenetwork.nl/wordpress/trityper/) format. We do however supply [Genotype Harmonizer](https://github.com/molgenis/systemsgenetics/wiki/Genotype%20Harmonizer%20Download) to harmonize and convert your genotype files.
 
-```
-java –jar eqtl-mapping-pipeline.jar --imputationtool
-```
+%Add the description on how to use GH%
+%>Filter SNPs, Harmonize to Giant, Convert% 
 
-The documentation for the ImputationTool can be found at the [ImputationTool repository page](https://github.com/molgenis/systemsgenetics/tree/master/imputation-tool).
-
-###Check your data
-After converting your genotype data to TriTyper format, a number of files should have been created in your output directory. For a description of the different files, please refer to [TriTyper genotype data](https://github.com/molgenis/systemsgenetics/wiki/MeQTL-mapping-documentation#trityper-genotype-data)
+**Check the log of Genotype Harmonizer!**
 
 #File Checklist
 Before you continue in this manual, this is a good time check whether your files are in the correct format and whether you have all the required files ready.
 
-* Check whether all required files are in your `genotypedir`.
+* Check whether all required TriTyper files are in your `genotypedir`.
 * Check whether the `traitfile` is properly normalized.
-* Check whether you have an `annotationfile`. The format is described here [Probe annotation File](https://github.com/molgenis/systemsgenetics/wiki/MeQTL-mapping-documentation#probe-annotation-file). 
-    - Some QTL data may not have annotation. In such cases an `annotationfile` is not required for QTL mapping. Please see [Step 6 - Perform the final QTL analysis](https://github.com/molgenis/systemsgenetics/wiki/MeQTL-mapping-documentation#step-6---perform-the-final-qtl-analysis) for more details. 
-    - For the other steps, the annotation file is required, although you can fool the software by setting your genotype genomic locations to 1 (both chromosome and chromosome position) and doing the same for your phenotype data using the `annotationfile`.
-* If the sample identifiers differ between genotype and phenotype data, you have to create a file that links these identifiers together. This format is described here: [Genotype - phenotype coupling](https://github.com/molgenis/systemsgenetics/wiki/MeQTL-mapping-documentation#genotype---phenotype-coupling). This file is optional, although we will mention this file in this manual as `genotypephenotypecoupling`
+* Check whether you have an `annotationfile`, you should have downloaded this at the start.
+* Check if the identifiers of samples is identicial in your methylation and genotype files. If not you should make a file to link the proper samples. This file is called a `genotypemethylationcoupling` file,  the format is described here: [Genotype - phenotype coupling](https://github.com/molgenis/systemsgenetics/wiki/MeQTL-mapping-documentation#genotype---phenotype-coupling). This file is optional, if the names are already matched this is not necessary. 
 
-##Step 3 - Phenotype data normalization
-Generally, continuous trait data needs to be normalized prior to applying statistical testing. Our software package provides different ways of normalizing your data contained in the `traitfile`. 
+%This link should not be in our cookbook but in the general description of the files.%
 
-Our general normalization strategy for Illumina based array data consists of the following steps:
+
+***Now we are switching to the QTL mapping pipeline software***
+
+##Step 3 - Methylation data normalization
+Now we are going to normalize the data for the meQTL mapping. For the methylation data please follow these steps:
 
 1. Quantile normalization
-2. Log<sub>2</sub> transformation
-3. Probe centering and scaling (Z-transform): (Expression<sub>Probe,Sample</sub> = Expression<sub>Probe,Sample</sub> – MeanProbe) / Std.Dev.<sub>Probe</sub>
-4. (Optionally) Removal of covariates - Correct gene expression data for first 4 PCs of the GWAS data – to remove possible population stratification
-    * We run a Generalized Linear Model with the probes as dependent variables, and the GWAS PCs as orthogonal covariates. For the remainder of the analysis, we use the residuals of this model.*
-5. Principal component adjustment
-    * In the Principal Component Analysis, the software tries to convert the normalized and standardized expression results into a set of values of uncorrelated variables, called Principal Components (PCs). The number of PCs is equal to the number of samples, and the first PCs explain a higher variance than the last PCs. By adjusting the normalized and standardized expression data for a set of PCs (like we did with the removal of the covariates – use of a Generalized Linear Model), we try to remove batch effects in the data. By removing them in an incremental way, we try to find the optimal number of PCs to remove.*
+2. Probe centering and scaling (Z-transform): (Expression<sub>Probe,Sample</sub> = Expression<sub>Probe,Sample</sub> – MeanProbe) / Std.Dev.<sub>Probe</sub>
+3. Principal component adjustment
 
-After probe centering, sample z-transformation, and removal of covariates, a tab-separated gzipped plaintext file is created with an identical number of rows and columns as the input file. This means these files can subsequently be used during eQTL mapping.
-
-Apart from the methods described above, our software can also perform Mtransformation for methylation beta values obtained from Illumina methylation arrays.
-
-###Preparations
-Note down the full path to your `traitfile`. The output of the normalization tool will be written to the same directory by default. Optionally, note down the full path to the file containing covariates. We will refer to the covariate file as `covariatefile`. The format of this file is identical to the `traitfile`: [Phenotype file, covariate file](https://github.com/harmjanwestra/systemsgenetics/tree/master/eqtl-mapping-pipeline#phenotype-file-covariate-file). 
-
-###Commands to be issued
-To run the general normalization strategy described above, you can run the following command:
+We can run these normalizations by supplying the following command:
 
 ```
-java –jar eqtl-mapping-pipeline.jar --mode normalize --in traitfile
+java –jar eqtl-mapping-pipeline.jar --mode normalize --in traitfile --out outdir --qqnorm --centerscale --adjustPCA
 ```
 
-You can specify an output directory with the following command (specifying an `outdir`):
-
-```
-java –jar eqtl-mapping-pipeline.jar --mode normalize --in traitfile --out outdir
-```
-
-To run the general normalization strategy described above, and correct for covariates:
-
-```
-java –jar eqtl-mapping-pipeline.jar --mode normalize --in traitfile --adjustcovariates --cov covariatefile
-```
-
-Individual elements of the normalization strategy can also be separately executed. For example to only run Quantile normalization, and Log<sub>2</sub> transformation run the following command:
-
-```
-java –jar eqtl-mapping-pipeline.jar --mode normalize --in traitfile --qqnorm --logtransform
-```
-
-**Note:**
-Several other parameters can be set to customize your normalization strategy (e.g. which procedures to run, number of PCs to remove, step size for PC removal, handling of missing values, etc). However, the order of procedures is fixed (Quantile Normalize > Log<sub>2</sub> transform > covariate adjustment > centering and scaling > PCA adjustment), irregardless of the order of each command line switch. To review the available options for normalization, issue the following command:
-
-```
-java –jar eqtl-mapping-pipeline.jar --mode normalize
-```
+After these steps a tab-separated gzipped plaintext file is created with an identical number of rows and columns as the input file. This means these files can subsequently be used during eQTL mapping.
 
 ###Check your data
 Running the general normalization procedure yields a number of files in the directory of your `traitfile`, or in the `outdir` if you specified one. The default procedure will generate files suffixes listed below. Suffixes will be appended in the default order as described above. Selecting multiple normalization methods will add multiple suffixes. 
@@ -216,10 +168,8 @@ Running the general normalization procedure yields a number of files in the dire
 |Suffix|Description|
 |----|-----------|
 |**QuantileNormalized**|Quantile Normalized trait data|
-|**Log2Transformed**|Log<sub>2</sub> Transformed trait data.|
 |**ProbesCentered**|Probes were centered.|
 |**SamplesZTransformed**|Samples were Z-transformed.|
-|**CovariatesRemoved**|Gene expression was adjusted for covariates.|
 |**PCAOverSamplesEigenvalues**|Eigenvalues created during eigenvalue decomposition of the gene expression sample correlation matrix (created from the Quantile Normalized, Log2 Transformed, Z-transformed data)|
 |**PCAOverSamplesEigenvectors**|Eigenvectors created during eigenvalue decomposition of the gene expression sample correlation matrix (created from the Quantile Normalized, Log2 Transformed, Z-transformed data)|
 |**PCAOverSamplesEigenvectorsTransposed**|Eigenvectors transposed|
