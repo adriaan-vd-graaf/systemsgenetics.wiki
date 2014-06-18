@@ -1,5 +1,6 @@
 [Systems Genetics](Home)
 * QTL mapping pipeline
+ * [Basic introduction to commandline](CommandlineBasics)
  * [File Type Descriptions](File descriptions)
  * [Additional analyses and advanced settings](Additional analyses and advanced settings)
 * [[Genotype Harmonizer]]
