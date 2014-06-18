@@ -3,7 +3,7 @@ This Systems Genetics repository contains several of the tools developed by the 
 
 ## QTL Mapping
 
-A high speed QTL mapping tool allowing large scale meta-analysis
+A high speed QTL mapping [tool](https://github.com/molgenis/systemsgenetics/tree/master/eqtl-mapping-pipeline) allowing large scale meta-analysis
 
 ## Genotype Harmonizer
 
