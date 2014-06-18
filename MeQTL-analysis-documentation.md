@@ -32,9 +32,10 @@ You can contact the authors of this software at westra.harmjan @ gmail.com, bond
 7. [Frequently asked questions]()
 
 ##Downloading the software and reference data
-You will need three programs for the complete analysis. 
+You will need four programs for the complete analysis. 
 
--  The software to process the methylation data. You can download the latest version of the 450K_DataProcessing R scripts [here](https://github.com/Bonder-MJ/450K_DataProcessing/archive/master.zip).
+- The software to process the methylation data. You can download the latest version of the 450K_DataProcessing R scripts [here](https://github.com/Bonder-MJ/450K_DataProcessing/archive/master.zip).
+- The plink toolcase, to calculate MDS components. %N%
 - The software to process and convert the genotype data, [Genotype Harmonizer](https://github.com/molgenis/systemsgenetics/wiki/Genotype%20Harmonizer%20Download).
 - The actual QTL mapping software. You can download the latest version of the QTL mapping software [here](http://www.molgenis.org/jenkins/job/systemsgenetics/nl.systemsgenetics$eqtl-mapping-pipeline/lastBuild/).
 
@@ -55,8 +56,6 @@ In this manual we expect you have some basic knowledge on how to work with the j
 ###General information about software
 * The QTL mapping pipeline is a command line program. In order to help you a bit, an overview of available switch options is displayed when a command is incomplete or incorrect. Furthermore, each mode of the program also has its own overview of available switches with a small description of its functionality. For example: ```java –jar eqtl-mapping-pipeline.jar``` produces a list of available modes, while each individual mode gives information how to use this specific mode.
 * The software is able to process GZipped text files for most of the input files (not files in .tar archives however), which allows you to save space on your hard drive.
-* The s
-
 
 #Step by step meQTL analysis
 This is a step by step guide which will guide you through the meQTL mapping process. Our general method consists of six steps described below:
@@ -87,7 +86,7 @@ Because our software uses a nonparametric test by default, you can use virtually
 
 Please start processing your data using the [450K_DataProcessing](https://github.com/Bonder-MJ/450K_DataProcessing) pipeline.
 
-%Here information on how to use the 450K_DataProcessing pipeline%.
+%N%Here information on how to use the 450K_DataProcessing pipeline%.
 
 After processing the data from original .idat files using the 450K_DataProcessing pipeline to a'.txt' matrix with expression values, please continue to the next step.
 
@@ -95,7 +94,7 @@ After processing the data from original .idat files using the 450K_DataProcessin
 ##Step 2 - Preparation of genotype data
 Our software is able to use both unimputed called genotypes, as well as imputed genotypes and their dosage values. The software does however requires these files to be in [TriTyper](http://genenetwork.nl/wordpress/trityper/) format. We do however supply [Genotype Harmonizer](https://github.com/molgenis/systemsgenetics/wiki/Genotype-Harmonizer) to harmonize and convert your genotype files.
 
-%MDS?%
+%MDS%N%
 
 %Add the description on how to use GH, >Filter SNPs, Harmonize to Giant, Convert% 
 
@@ -118,6 +117,8 @@ Before you continue, this is a good time check whether your files are in the cor
 
 ##Step 3 - Methylation data normalization
 Now we are going to some additional normalization, to normalize the methylation data to an optimal format for the meQTL mapping. For the methylation data we will perform the following steps:
+
+%MDS%MJ%
 
 1. Quantile normalization
 2. Probe centering and scaling (Z-transform): (Expression<sub>Probe,Sample</sub> = Expression<sub>Probe,Sample</sub> – MeanProbe) / Std.Dev.<sub>Probe</sub>
@@ -142,7 +143,7 @@ Running the general normalization procedure yields a number of files in the dire
 |**SamplesZTransformed**|Samples were Z-transformed.|
 
 
-%Check for samples which are not okay according to the first PC. If there are samples like this remove the samples from the original .txt matrix and repeat step 3%
+%Check for samples which are not okay according to the first PC. If there are samples like this remove the samples from the original .txt matrix and repeat step 3%MJ%
 
 
 ##Step 4 - MixupMapper
@@ -167,7 +168,7 @@ The *MixupMapper* analysis can be run using the following command:
 ```
 java –jar eqtl-mapping-pipeline.jar --mode mixupmapper --in genotypedir --out outdir --inexp traitfile --inexpplatform platformidentifier --inexpannot annotationfile --gte genotypephenotypecoupling ```
 
-%fix this to the pcOpt cis SNPs%
+%fix this to the pcOpt cis SNPs%MJ%
 If you want to test a subset of SNPs, create a text file (`snpfile`) with one column, one SNP identifier per row, and append the command above with the following command line switch `--snps snpfile` (remember to use the full path).
 
 %Fix THIS:%
@@ -252,7 +253,7 @@ If you want to remove a sample after for example the mix-up step, remove the sam
 
 Always rerun the Sample Mix-up Mapper after removing or changing sample IDs and check whether the results become better!
 
-%%Completly rewrite this%%
+%%Completly rewrite this%%MJ%
 ##Step 5 - Removing principal components
 Prior to QTL mapping, we would like to remove the first 25 components to increases power to detect *cis*- and *trans*-QTLs. For each PC removing step (during normalization), this method runs both *cis*- and *trans*-QTLs mapping to be sure that we do not remove components (to refresh your memory: [Step 3 - Phenotype data normalization](#step-3---methylation-data- normalization)). 
 
@@ -294,6 +295,8 @@ Furthermore, the program will produce a number of scatterplots in the `outdir` (
 Apart from QTL mapping results, the `--pcqtl` procedure will also produce new phenotype files in the same directory as your initial `traitfile`. These files have the suffix **-GeneticVectorsNotRemoved.txt.gz**. The format of these files is identical to the format of the input `traitfile` and can subsequently be used for QTL mapping.
 
 %%Completly rewrite this%%
+
+%%AFter the other things to do, fix Step6 and introduce step7%%
 
 ##Step 6 - Perform the final QTL analysis
 In a single command, the final QTL mapping can be performed. Standard settings for both *cis*- and *trans*-QTL mapping are: HWEP > 0.0001, MAF > 0.05, and Call Rate > 0.95. For *cis*-QTL mapping, the maximum distance between the SNP and the middle of the probe is 250.000bp. For *trans*-QTL mapping, the minimum distance between the SNP and the middle of the probe equals 5.000.000bp. To control for multiple testing, we perform 10 permutations, thereby shuffling sample labels, to calculate the false discovery rate (FDR) at 0.05 for both the *cis*- and *trans*-analysis.
@@ -367,6 +370,5 @@ This section describes the binary output files generated using the `--binary` co
 |excludedSNPsBySNPProbeCombinationFilter.txt.gz|There are no gene expression probes located within 250.000bp of this SNP position.|
 |ProbeQCLog.txt.gz|This file describes which probes have been excluded from analysis.|
 |SNPQCLog.txt.gz|This file contains QC information for all tested SNPs, including MAF, HWE-pvalue and call-rate (which is always 1.0 for imputed SNPs).|
-
 
 
