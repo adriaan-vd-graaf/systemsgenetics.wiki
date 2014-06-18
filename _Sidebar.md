@@ -10,4 +10,4 @@
 
 **Analysis plans**
 * [eQTL mapping](eQTL mapping documentation)
-* [MeQTL mapping](MeQTL mapping documentation)
+* [MeQTL mapping](MeQTL analysis documentation)
