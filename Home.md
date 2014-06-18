@@ -16,4 +16,4 @@ The GH can be downloaded [here](Genotype Harmonizer Download)
 
 ## Genotype IO
 
-The Genotype IO API is a JAVA library that allows accessing genotype data form difference sources in a uniform and fast manner. More information can be found [here](Genotype IO)
+The [[Genotype IO]] API is a JAVA library that allows accessing genotype data form difference sources in a uniform and fast manner. More information can be found [here](Genotype IO)
