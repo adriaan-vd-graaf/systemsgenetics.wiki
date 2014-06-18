@@ -1,4 +1,4 @@
-#QTL mapping pipeline manual for mapping methylation QTLs
+#meQTL mapping analysis cookbook
 This is the cookbook for performing the meQTL analysis. This cookbook illustrates only a part of the capabilities of our software. [Additional analyses and advanced settings](https://github.com/molgenis/systemsgenetics/wiki/Additional-analyses-and-advanced-settings). 
 
 ##Questions or suggestions?
