@@ -50,11 +50,13 @@ NB: make sure to download `eqtl-mapping-pipeline-1.2.0-SNAPSHOT-dist.zip` or
 Please note that this manual refers to eqtl-mapping-pipeline.jar, while the name of the package described above may be different (because of different version numbers etc).
 
 ##Before you start
-In this manual we expect you have some basic knowledge on how to work with the java VM and how to work with the commandline. If youre not sure you actual know this, please have a look at our [introduction page](https://github.com/molgenis/systemsgenetics/wiki/CommandlineBasics).
+In this manual we expect you have some basic knowledge on how to work with the java VM and how to work with the commandline. If youre not sure you actual know this, please have a look at our [introduction page](https://github.com/molgenis/systemsgenetics/wiki/CommandlineBasics). Please check the information about the java VM and the memory options necessary for the pipeline in all cases!
 
 ###General information about software
 * The QTL mapping pipeline is a command line program. In order to help you a bit, an overview of available switch options is displayed when a command is incomplete or incorrect. Furthermore, each mode of the program also has its own overview of available switches with a small description of its functionality. For example: ```java –jar eqtl-mapping-pipeline.jar``` produces a list of available modes, while each individual mode gives information how to use this specific mode.
 * The software is able to process GZipped text files for most of the input files (not files in .tar archives however), which allows you to save space on your hard drive.
+* The s
+
 
 #Step by step meQTL analysis
 This is a step by step guide which will guide you through the meQTL mapping process. Our general method consists of six steps described below:
@@ -87,18 +89,21 @@ Please start processing your data using the [450K_DataProcessing](https://github
 
 %Here information on how to use the 450K_DataProcessing pipeline%.
 
-After processing the data from original .idat files using the 450K_DataProcessing pipeline to a matrix with expression values, please continue to the next step.
+After processing the data from original .idat files using the 450K_DataProcessing pipeline to a'.txt' matrix with expression values, please continue to the next step.
 
 
 ##Step 2 - Preparation of genotype data
-Our software is able to use both unimputed called genotypes, as well as imputed genotypes and their dosage values. The software does however requires these files to be in [TriTyper](http://genenetwork.nl/wordpress/trityper/) format. We do however supply [Genotype Harmonizer](https://github.com/molgenis/systemsgenetics/wiki/Genotype%20Harmonizer%20Download) to harmonize and convert your genotype files.
+Our software is able to use both unimputed called genotypes, as well as imputed genotypes and their dosage values. The software does however requires these files to be in [TriTyper](http://genenetwork.nl/wordpress/trityper/) format. We do however supply [Genotype Harmonizer](https://github.com/molgenis/systemsgenetics/wiki/Genotype-Harmonizer) to harmonize and convert your genotype files.
 
 %MDS?%
-%Add the description on how to use GH%
-%>Filter SNPs, Harmonize to Giant, Convert% 
+
+%Add the description on how to use GH, >Filter SNPs, Harmonize to Giant, Convert% 
+
 %Merge using imputation tool?%
 
-**Check the log of Genotype Harmonizer!**
+**Check and send the log of Genotype Harmonizer!**
+
+%We should think about the sending of these files%
 
 #File Checklist
 Before you continue, this is a good time check whether your files are in the correct format and whether you have all the required files ready. After this all steps are performed using the 'eqtl-mapping-pipeline.jar'.
@@ -111,7 +116,7 @@ Before you continue, this is a good time check whether your files are in the cor
 
 ***Now we are switching to the 'eqtl-mapping-pipeline.jar' software***
 
-##Step 3 - Methylation data normalization (1)
+##Step 3 - Methylation data normalization
 Now we are going to some additional normalization, to normalize the methylation data to an optimal format for the meQTL mapping. For the methylation data we will perform the following steps:
 
 1. Quantile normalization
@@ -137,8 +142,11 @@ Running the general normalization procedure yields a number of files in the dire
 |**SamplesZTransformed**|Samples were Z-transformed.|
 
 
+%Check for samples which are not okay according to the first PC. If there are samples like this remove the samples from the original .txt matrix and repeat step 3%
+
+
 ##Step 4 - MixupMapper
-We have shown in a paper published in Bioinformatics ([Westra et al.: *MixupMapper: correcting sample mix-ups in genome-wide datasets increases power to detect small genetic effects*](http://bioinformatics.oxfordjournals.org/content/27/15/2104)), that sample mix-ups often occur in genetical genomics datasets (i.e. datasets with both genotype and gene expression data). Therefore, we developed a method called *MixupMapper*, which is implemented in the eQTL Mapping Pipeline. This program performs the following steps:
+We have shown in a paper published in Bioinformatics ([Westra et al.: *MixupMapper: correcting sample mix-ups in genome-wide datasets increases power to detect small genetic effects*](http://bioinformatics.oxfordjournals.org/content/27/15/2104)), that sample mix-ups often occur in genetical genomics datasets (i.e. datasets with both genotype and gene expression data). Therefore, we developed a method called *MixupMapper*, which is implemented in the QTL Mapping Pipeline. This program performs the following steps:
 
 1. At first a *cis*-eQTL analysis is conducted on the dataset:
     -	using a 250 kb window between the SNP and the mid-probe position
@@ -157,26 +165,24 @@ For details how this exactly works, please have a look at the paper.
 The *MixupMapper* analysis can be run using the following command:
 
 ```
-java –jar eqtl-mapping-pipeline.jar --mode mixupmapper --in genotypedir --out outdir --inexp traitfile --inexpplatform platformidentifier --inexpannot annotationfile --gte genotypephenotypecoupling --
-```
+java –jar eqtl-mapping-pipeline.jar --mode mixupmapper --in genotypedir --out outdir --inexp traitfile --inexpplatform platformidentifier --inexpannot annotationfile --gte genotypephenotypecoupling ```
 
-By default, the software tests all SNPs in your genotype data, having a minor allele frequency of > 0.05, a Hardy-Weinberg P-value > 0.001 and a call-rate > 0.95. If you want to test a subset of SNPs, create a text file (`snpfile`) with one column, one SNP identifier per row, and append the command above with the following command line switch `--snps snpfile` (remember to use the full path).
+%fix this to the pcOpt cis SNPs%
+If you want to test a subset of SNPs, create a text file (`snpfile`) with one column, one SNP identifier per row, and append the command above with the following command line switch `--snps snpfile` (remember to use the full path).
 
-By default, the software uses 10 permutations to determine the False Discovery Rate (FDR) p-value threshold during the *cis*-eQTL mapping step. If you want to change the number of permutations (`nrperm`), you can append the command above with the following command line switch `--perm nrperm` (nrperm should be an integer).
-
+%Fix THIS:%
 If you are running the software in a cluster environment, you can specificy the number of threads to use (`nrthreads`) by appending the command above with the following command line switch `--threads nrthreads` (nrthreads should be an integer).
+%%%
 
-If you want to test all possible combinations in your dataset, you can append the command above using the following command line switch `--testall`.
+If youre genotypes and/or methylation data includes more samples than those who are matched based on sample names, it is beneficial to test all possible combinations. This can be performed using the following command line switch `--testall`.
 
 Note that the `--gte` switch is optional, and only applies if you are using a `genotypephenotypecoupling` file.
-
-If you want to use a set of QTLs that you have previously calculated (`eqtlfile`, for example from another dataset, which we do not recommend because of technical and biological differences between datasets), you can append the command above using the following command line switch `--eqtls eqtlfile` (remember to use the full path). The format of such file is described here: [QTL file](https://github.com/molgenis/systemsgenetics/wiki/MeQTL-mapping-documentation#qtl-file).
 
 ###Check your data
 *MixupMapper* is a two stage approach. As such, the default procedure creates two directories in the `outdir` you specified: *cis*-eQTLs and MixupMapping. Both folders contain a different set of output files, described below.
 
 ####*cis*-eQTLs directory
-This directory contains output from a default *cis*-eQTL mapping approach. The contents of this directory are detailed here: [QTL Mapping output - Text mode](https://github.com/molgenis/systemsgenetics/wiki/MeQTL-mapping-documentation#qtl-mapping-output---text-mode).
+This directory contains output from a default *cis*-eQTL mapping approach. However we are not interested in this folder, these files are just necessary to create the actual mixupmapping output which can be found in the MixupMapping directory.
 
 ####MixupMapping directory
 
@@ -207,9 +213,9 @@ Sample4		Sample4		-3.892			Sample6		-12.263	true
 </pre>
 
 ###Resolving Sample mix-ups
-As described above, the BestMatchPerGenotype.txt describes possible sample mix-ups in your data. Resolving sample mix-ups is however a bit of a puzzle: many things could have happened during hybridization to the genotype and gene expression chips. For example, samples could have been duplicated (hybridized to the array twice), contaminated, swapped or not hybridized at all. The MixupMapper tries to resolve these issues automatically, although you should always check in your logbook whether the proposed sample mix-ups actually make sense (for example, are the mixed-up samples located on the same row or column of the chip, was a complete row inverted, or was the RNA quality poor). For each match, a z-score is presented which describes how much the samples are alike. You should interpret the z-score as a distance measure, so the lower the z-score, the better the match.
+As described above, the BestMatchPerGenotype.txt describes possible sample mix-ups in your data. Resolving sample mix-ups is however a bit of a puzzle: many things could have happened during hybridization to the genotype and gene expression chips. For example, samples could have been duplicated (hybridized to the array twice), contaminated, swapped or not hybridized at all. The MixupMapper tries to resolve these issues automatically, although you should always check in your logbook whether the proposed sample mix-ups actually make sense (for example, are the mixed-up samples located on the same row or column of the chip, was a complete row inverted, or was the DNA quality poor). For each match, a z-score is presented which describes how much the samples are alike. You should interpret the z-score as a distance measure, so the lower the z-score, the better the match.
 
-You should read the output of the program as follows: for every genotype sample, a single gene expression sample is matched (it is the gene expression sample with the lowest z-score for the genotype sample). The assessed genotype sample ID is located in column 1, the matching gene expression sample is in column 4. The second column describes what assignment you gave to the gene expression sample (eg: to which genotype sample you think the gene expression sample belongs). Now, if the original assigned genotype sample in column 4 is identical to the genotype sample in column 1, there is no indication of a sample mix-up, and column 6 will be FALSE. However, if the sample names in column 1 and 4 are different, column 6 is TRUE and something might be going on with the samples.
+You should read the output of the program as follows: for every genotype sample, a single gene expression sample is matched (it is the methylation sample with the lowest z-score for the genotype sample). The assessed genotype sample ID is located in column 1, the matching methylation sample is in column 4. The second column describes what assignment you gave to the methylation sample (eg: to which genotype sample you think the methylation sample belongs). Now, if the original assigned genotype sample in column 4 is identical to the genotype sample in column 1, there is no indication of a sample mix-up, and column 6 will be FALSE. However, if the sample names in column 1 and 4 are different, column 6 is TRUE and something might be going on with the samples.
 
 Consider the following example:
 <pre>
@@ -225,7 +231,7 @@ GT-1    Ex-1	-3.4	Ex-2	-10.6	TRUE
 GT-2	Ex-2	-9.5	Ex-2	-9.5	TRUE
 </pre>
 
-In this case, Ex-2 is matched to two genotype samples. This means that either GT-1 and GT-2 are identical, or Ex-2 is contaminated (eg: a mix of RNA of both GT-1 and GT-2). The problem here is to decide which sample to include and which sample to exclude. In such a case, the best choice will often be to stick with the original assignment provided by you, and exclude GT-1 (see column 7) even though the z-score is lower for the GT-1-Ex-2 match. The choice to exclude a sample should however not be made by a program: like described above, you should check whether things makes sense from the lab. The z-score can however give you an indication of how  much a gene expression sample resembles the genotype.
+In this case, Ex-2 is matched to two genotype samples. This means that either GT-1 and GT-2 are identical, or Ex-2 is contaminated (eg: a mix of RNA of both GT-1 and GT-2). The problem here is to decide which sample to include and which sample to exclude. In such a case, the best choice will be to stick with the original assignment provided by you, and exclude GT-1 (see column 7) even though the z-score is lower for the GT-1-Ex-2 match. The choice to exclude a sample should however not be made by a program: like described above, you should check whether things makes sense from the lab. The z-score can however give you an indication of how  much a gene expression sample resembles the genotype.
 
 Finally, consider the following example:
 <pre>
@@ -239,15 +245,16 @@ GT-6	Ex-6	-2.3	Ex-1	-9.60	TRUE
 
 The above example shows you an example of what a row inversion on a chip would look like: GT-1 matches Ex-6, GT-2 matches Ex-5, etcetera.
 
-After checking the BestMatchPerGenotype.txt or BestMatchPerTrait.txt files, some samples can be identified as sample mix-ups. You can easily replace the mixed IDs in the `genotypephenotypecoupling` file, without the need to change the ExpressionData files (adjusted or not) themselves. Please check in your plate- and array layouts whether it was possible to make these sample mix-ups. If your layouts don’t give you any information on why a sample could have been mixed-up our best practice is to remove the sample pair from further analysis.
+After checking the BestMatchPerGenotype.txt or BestMatchPerTrait.txt files, some samples can be identified as sample mix-ups. You can easily replace the mixed IDs in the `genotypemethylationcoupling` file, without the need to change the MethylationData files themselves. Please check in your plate- and array layouts whether it was possible to make these sample mix-ups. If your layouts don’t give you any information on why a sample could have been mixed-up our best practice is to remove the sample pair from further analysis!
 
-If you want to remove a sample after for example the mix-up step, remove the sample by either deleting it from your `genotypephenotypecoupling`, by setting the sample to ‘exclude’ in the ‘PhenotypeInformation.txt’, or by removing the sample from the gene expression data.
+If you want to remove a sample after for example the mix-up step, remove the sample by either deleting it from your `genotypemethylationcoupling`, by setting the sample to ‘exclude’ in the ‘PhenotypeInformation.txt’, or by removing the sample from the methylation data.
 **Make sure that you never remove lines from the Individuals.txt in your TriTyper folder, as this will result in erroneous genotypes for the remainder of the samples.**
 
-Always rerun the Sample Mix-up Mapper after removing or changing sample IDs and check whether the results become better. 
+Always rerun the Sample Mix-up Mapper after removing or changing sample IDs and check whether the results become better!
 
-##Step 5 - The optimum number of PCs to remove
-Prior to eQTL mapping, we would like to determine whether removing PCs increases power to detect *cis*- and *trans*-QTLs. For each PC removing step (during normalization), this method runs both *cis*- and *trans*-eQTLs mapping(to refresh your memory: [Step 3 - Phenotype data normalization](https://github.com/molgenis/systemsgenetics/wiki/MeQTL-mapping-documentation#step-3---phenotype-data-normalization)). 
+%%Completly rewrite this%%
+##Step 5 - Removing principal components
+Prior to QTL mapping, we would like to remove the first 25 components to increases power to detect *cis*- and *trans*-QTLs. For each PC removing step (during normalization), this method runs both *cis*- and *trans*-QTLs mapping to be sure that we do not remove components (to refresh your memory: [Step 3 - Phenotype data normalization](#step-3---methylation-data- normalization)). 
 
 1. To be able to determine the optimum number of PCs to remove, and to reduce calculation time, we ordinarily run the *cis*-analysis on a selection of about 300.000 SNPs (Illumina HumanHap 300K content) and the *trans*-analysis on a selection of about 5.000 SNPs (content of the GWAS database: Genome.gov/GWAS/). However, other selections of SNPs can be used as well as detailed below. At the end of the analyses, the program will produce a list with the number of significant *cis*- and *trans*-QTLs, for each increment of PC removal. Based on this list, a table will be created showing the optimum number of PCs to remove. **This analysis is optional**.
 2. Because we have seen that some PCs explain genetic variation, we perform an additional analysis to only adjust for PCs that have no genetic association. To identify the PCs that have no genetic association, we perform a QTL mapping on the principal component eigenvector matrix (PCAOverSamplesEigenvectorsTransposed.txt.gz). We call PCs genetically associated when they have a FDR of 0 (thus selecting truly significantly affected components only). Subsequently, we repeat the *cis*- and *trans*-QTL analyses, although this time we do not remove PCs that are genetically associated. Additionally, this second step also writes new PC Corrected phenotype files, although this time, excluding those compontents with a genetic association.
@@ -285,6 +292,8 @@ Additionally, at the end of the analyses, the program produces a table with the 
 Furthermore, the program will produce a number of scatterplots in the `outdir` (x-axis: z-score for eQTLs after number of PCs removed, y-axis: z-score of eQTLs when 0 PCs removed) and some summary files. In excel, you can easily plot those PCA optimum numbers for both analyzes. 
 
 Apart from QTL mapping results, the `--pcqtl` procedure will also produce new phenotype files in the same directory as your initial `traitfile`. These files have the suffix **-GeneticVectorsNotRemoved.txt.gz**. The format of these files is identical to the format of the input `traitfile` and can subsequently be used for QTL mapping.
+
+%%Completly rewrite this%%
 
 ##Step 6 - Perform the final QTL analysis
 In a single command, the final QTL mapping can be performed. Standard settings for both *cis*- and *trans*-QTL mapping are: HWEP > 0.0001, MAF > 0.05, and Call Rate > 0.95. For *cis*-QTL mapping, the maximum distance between the SNP and the middle of the probe is 250.000bp. For *trans*-QTL mapping, the minimum distance between the SNP and the middle of the probe equals 5.000.000bp. To control for multiple testing, we perform 10 permutations, thereby shuffling sample labels, to calculate the false discovery rate (FDR) at 0.05 for both the *cis*- and *trans*-analysis.
