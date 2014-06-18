@@ -35,17 +35,17 @@ You can contact the authors of this software at westra.harmjan @ gmail.com, bond
 You will need three programs for the complete analysis. 
 
 -  The software to process the methylation data. You can download the latest version of the 450K_DataProcessing R scripts [here](https://github.com/Bonder-MJ/450K_DataProcessing/archive/master.zip).
-- The software to process and convert the genotype data.
+- The software to process and convert the genotype data, [Genotype Harmonizer](https://github.com/molgenis/systemsgenetics/wiki/Genotype%20Harmonizer%20Download).
 - The actual QTL mapping software. You can download the latest version of the QTL mapping software [here](http://www.molgenis.org/jenkins/job/systemsgenetics/nl.systemsgenetics$eqtl-mapping-pipeline/lastBuild/).
 
 Additionaly you will need some reference files.
 
 - Giant genotype reference file, which can be downloaded [here](ftp://share.sph.umich.edu/1000genomes/fullProject/2012.03.14/GIANT.phase1_release_v3.20101123.snps_indels_svs.genotypes.refpanel.ALL.vcf.gz.tgz).
-- The annotation file for the 450K probes, which can be found here.
+- The annotation file for the 450K probes, which can be found [here]().
 
 
-NB: make sure to download `eqtl-mapping-pipeline-*-SNAPSHOT-dist.zip` or 
-`eqtl-mapping-pipeline-*-SNAPSHOT-dist.tar.gz`
+NB: make sure to download `eqtl-mapping-pipeline-1.2.0-SNAPSHOT-dist.zip` or 
+`eqtl-mapping-pipeline-1.2.0-SNAPSHOT-dist.tar.gz`
 
 Please note that this manual refers to eqtl-mapping-pipeline.jar, while the name of the package described above may be different (because of different version numbers etc).
 
