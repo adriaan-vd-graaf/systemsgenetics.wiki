@@ -1,9 +1,8 @@
 [Systems Genetics](Home)
 
 * QTL mapping pipeline
- * General documentation
-  * [File Type Descriptions](File descriptions)
-  * [Additional analyses and advanced settings](Additional analyses and advanced settings)
+ * [File Type Descriptions](File descriptions)
+ * [Additional analyses and advanced settings](Additional analyses and advanced settings)
 
 * Analysis plans
  * [eQTL mapping](eQTL mapping documentation)
