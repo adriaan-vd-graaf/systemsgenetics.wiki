@@ -2,20 +2,20 @@
 This is the cookbook for performing the meQTL analysis. This cookbook illustrates only a part of the capabilities of our software. [Additional analyses and advanced settings](https://github.com/molgenis/systemsgenetics/wiki/Additional-analyses-and-advanced-settings). 
 
 ##Questions or suggestions?
-You can contact the authors of this software at westra.harmjan @ gmail.com, bonder.m.j @ gmail.com or lude @ ludesign.nl for questions or suggestions regarding the software or the manual. This manual was written in cooperation with Natalia Tsernikova, Marjolein Peters and Joyce van Meurs.
+You can contact the authors of this software at westra.harmjan&nbsp;@&nbsp;gmail.com, bonder.m.j&nbsp;@&nbsp;gmail.com or lude&nbsp;@&nbsp;ludesign.nl for questions or suggestions regarding the software or the manual. This manual was written in cooperation with Natalia Tsernikova, Marjolein Peters and Joyce van Meurs.
 
 ##Manual contents
 
 1. [Downloading the software and reference data](#downloading-the-software-and-reference-data)
 2. [Before you start](#before-you-start)
 3. [Step by step QTL analysis](#step-by-step-eqtl-analysis)
-    * [Step 1 - Preparation phenotype data](#step-1---preparation-phenotype-data)
-    * [Step 2 - Preparation genotype data](#step-2---preparation-of-genotype-data)
+    * [Step 1 - Preparation of phenotype data](#step-1---preparation-phenotype-data)
+    * [Step 2 - Preparation of genotype data](#step-2---preparation-of-genotype-data)
     * [File Checklist](#file-checklist)
     * [Step 3 - Phenotype data normalization](#step-3---phenotype-data-normalization)
     * [Step 4 - MixupMapper](#step-4---mixupmapper)
-    * [Step 5 - Determining the optimum number of PCs to remove](#step-5---the-optimum-number-of-pcs-to-remove)
-    * [Step 6 - Perform the final QTL analysis](#step-6---perform-the-final-qtl-analysis)
+    * [Step 5 - Determination of the optimum number of PCs to remove](#step-5---the-optimum-number-of-pcs-to-remove) %%remove%%
+    * [Step 6 - Performing the final QTL analysis](#step-6---perform-the-final-qtl-analysis)
 4. [Additional analyses and advanced settings](#additional-analyses-and-advanced-settings)
     * [Cell type specificity analysis](#cell-type-specificity-analysis)
     * [Meta-analysis and settings file](#meta-analysis-and-settings-file)
@@ -32,14 +32,14 @@ You can contact the authors of this software at westra.harmjan @ gmail.com, bond
 7. [Frequently asked questions]()
 
 ##Downloading the software and reference data
-You will need four programs for the complete analysis. 
+You will need four programs to perform the QTL analysis. 
 
 - The software to process the methylation data. You can download the latest version of the 450K_DataProcessing R scripts [here](https://github.com/Bonder-MJ/450K_DataProcessing/archive/master.zip).
-- The plink toolcase, to calculate MDS components. %N%
+- The PLINK toolcase, to calculate MDS components.
 - The software to process and convert the genotype data, [Genotype Harmonizer](https://github.com/molgenis/systemsgenetics/wiki/Genotype%20Harmonizer%20Download).
 - The actual QTL mapping software. You can download the latest version of the QTL mapping software [here](http://www.molgenis.org/jenkins/job/systemsgenetics/nl.systemsgenetics$eqtl-mapping-pipeline/lastBuild/).
 
-Additionaly you will need some reference files.
+Additionaly you will need the following reference files:
 
 - Giant genotype reference file, which can be downloaded [here](ftp://share.sph.umich.edu/1000genomes/fullProject/2012.03.14/GIANT.phase1_release_v3.20101123.snps_indels_svs.genotypes.refpanel.ALL.vcf.gz.tgz).
 - The annotation file for the 450K probes, which can be found [here]().
@@ -51,26 +51,26 @@ NB: make sure to download `eqtl-mapping-pipeline-1.2.0-SNAPSHOT-dist.zip` or
 Please note that this manual refers to eqtl-mapping-pipeline.jar, while the name of the package described above may be different (because of different version numbers etc).
 
 ##Before you start
-In this manual we expect you have some basic knowledge on how to work with the java VM and how to work with the commandline. If youre not sure you actual know this, please have a look at our [introduction page](https://github.com/molgenis/systemsgenetics/wiki/CommandlineBasics). Please check the information about the java VM and the memory options necessary for the pipeline in all cases!
+In this manual we assume that you have basic knowledge on how to work with the java Virtual Machine (VM) and the command line. If you are not sure, please have a look at our [introduction page](https://github.com/molgenis/systemsgenetics/wiki/CommandlineBasics). Please check the information about the java VM and the memory options necessary for the pipeline in all cases!
 
-###General information about software
-* The QTL mapping pipeline is a command line program. In order to help you a bit, an overview of available switch options is displayed when a command is incomplete or incorrect. Furthermore, each mode of the program also has its own overview of available switches with a small description of its functionality. For example: ```java –jar eqtl-mapping-pipeline.jar``` produces a list of available modes, while each individual mode gives information how to use this specific mode.
-* The software is able to process GZipped text files for most of the input files (not files in .tar archives however), which allows you to save space on your hard drive.
+###General information about the software
+* The QTL mapping pipeline is a command line program. In order to help the user, an overview of available switch options is displayed when a command is incomplete or incorrect. Furthermore, each mode of the program also has its own overview of available switches with a short description of their functionality. For example, ```java –jar eqtl-mapping-pipeline.jar``` produces a list of available modes, while each individual mode gives information how to use it.
+* The software is able to process GZipped text files as input files (however, not files in .tar archives), which allows you to save space on your hard drive.
 
 #Step by step meQTL analysis
-This is a step by step guide which will guide you through the meQTL mapping process. Our general method consists of six steps described below:
+This is a step by step guide through the meQTL mapping process. Our general method consists of six steps described below:
 
-* [Step 1 - Preparation methylation data](#step-1---preparation-methylation-data)
-* [Step 2 - Preparation genotype data](#step-2---preparation-of-genotype-data)
+* [Step 1 - Preparation of methylation data](#step-1---preparation-methylation-data)
+* [Step 2 - Preparation of genotype data](#step-2---preparation-of-genotype-data)
 * [File Checklist](#file-checklist)
 * [Step 3 - Methylation normalization](#step-3---Methylation-data-normalization)
 * [Step 4 - MixupMapper](https://github.com/molgenis/systemsgenetics/wiki/MeQTL-mapping-documentation#step-4---mixupmapper)
-* [Step 5 - Determining the optimum number of PCs to remove](https://github.com/molgenis/systemsgenetics/wiki/MeQTL-mapping-documentation#step-5---the-optimum-number-of-pcs-to-remove)
-* [Step 6 - Perform the cis-QTL analysis](https://github.com/molgenis/systemsgenetics/wiki/MeQTL-mapping-documentation#step-6---perform-the-final-qtl-analysis)
-* [Step 7 - Perform the trans-QTL analysis](https://github.com/molgenis/systemsgenetics/wiki/MeQTL-mapping-documentation#step-7---perform-the-final-qtl-analysis)
+* [Step 5 - Determining the optimum number of PCs to remove]%%remove%%(https://github.com/molgenis/systemsgenetics/wiki/MeQTL-mapping-documentation#step-5---the-optimum-number-of-pcs-to-remove)
+* [Step 6 - Performing the cis-QTL analysis](https://github.com/molgenis/systemsgenetics/wiki/MeQTL-mapping-documentation#step-6---perform-the-final-qtl-analysis)
+* [Step 7 - Performing the trans-QTL analysis](https://github.com/molgenis/systemsgenetics/wiki/MeQTL-mapping-documentation#step-7---perform-the-final-qtl-analysis)
 
 ##Definitions
-Througout the manual, references to different full paths will be made. Here is an overview of these paths:
+Througout the manual, references to different files/folders will be made. Here is an overview of these items:
 
 * The methylation file will be referred to as `traitfile`
 * The methylation annotation file will be referred to as `annotationfile`
@@ -79,47 +79,46 @@ Througout the manual, references to different full paths will be made. Here is a
 
 Descriptions of each of these files and their usage is detailed below, and their formats are described in the data formats section which can be found in the general QTL mapping documentation.
 
-##Step 1 - Preparation methylation data
-Because our software uses a nonparametric test by default, you can use virtually any continuous data as trait values to map a variety of QTL effects. However, currently the normalization tools provided with this package are focused on array based (Illumina) expression data, preprocessed RNA-seq data (e.g. transcript level quantified data), (GC)-RMA processed Affymetrix data and includes some steps for the 450K methylation array. There for we first need to perform some of the normalization in a separate program.
+##Step 1 - Preparation of methylation data
+As our software uses a nonparametric test by default, you can use virtually any continuous data as trait values to map a variety of QTL effects. However, currently the normalization tools provided with this package are focused on array based (Illumina) expression data, preprocessed RNA-seq data (e.g. transcript level quantified data), (GC)-RMA processed Affymetrix data and include several steps for the 450K methylation array. Therefore we first need to perform a part of the normalization in a separate program.
 
 ###Illumina 450K array based methylation data
-%N%Here information on how to use the 450K_DataProcessing pipeline%.
+%%N%Here information on how to use the 450K_DataProcessing pipeline%.
 
-According to the cis- and trans- meQTL meta-analysis outline, 450K data normalisation should be performed using the DASEN normalisation.
+According to the cis- and trans- meQTL meta-analysis outline, 450K data normalization should be performed using the DASEN normalization.
 
 Please start processing your data using the [450K_DataProcessing](https://github.com/Bonder-MJ/450K_DataProcessing) pipeline.
-Download all files using option "Download ZIP"
+Download all files using the option "Download ZIP".
 
-Install all [required packages](https://github.com/Bonder-MJ/450K_DataProcessing/blob/master/whatToInstall.txt)
+Install all [required packages](https://github.com/Bonder-MJ/450K_DataProcessing/blob/master/whatToInstall.txt).
 
-Continue with the already designed [user-friendly script](https://github.com/Bonder-MJ/450K_DataProcessing/blob/master/Trans_meQTL_pipelineIlluminaMethylation.R)
+Continue with the already designed [user-friendly script](https://github.com/Bonder-MJ/450K_DataProcessing/blob/master/Trans_meQTL_pipelineIlluminaMethylation.R). 
+Comments in the script contain further descriptions of commands and information about running the script. Before you start the normalization, please read these instructions carefully.
 
-Before you run normalisation, please read up carefully instractions until "NOW YOU CAN SOURCE THIS SCRIPT !"
+450K data normalization script requires four separate folders:
+1. Folder with the raw methylation data;
+2. Folder for the normalized files created by the script;
+3. Folder with the source code (created automatically);
+4. Folder with the annotation files (created automatically).
 
-450K data normalisation script require four separate folder:
-1. Folder with the raw methylation data
-2. Folder that will have normalised files
-3. Folder that have source (created automaticly)
-4. Folder with annotation files (created automaticly)
-
-After processing the data from original .idat files using the 450K_DataProcessing pipeline to a'.txt' matrix with expression values, please continue to the next step.
+After processing the data from the original .idat files using the 450K_DataProcessing pipeline to a'.txt' matrix with expression values, please continue to the next step.
 
 
 ##Step 2 - Preparation of genotype data
-Our software is able to use both unimputed called genotypes, as well as imputed genotypes and their dosage values. The software does however requires these files to be in [TriTyper](http://genenetwork.nl/wordpress/trityper/) format. We do however supply [Genotype Harmonizer](https://github.com/molgenis/systemsgenetics/wiki/Genotype-Harmonizer) to harmonize and convert your genotype files.
+Our software is able to use both unimputed called genotypes, as well as imputed genotypes and their dosage values. The software, however, requires these files to be in [TriTyper](http://genenetwork.nl/wordpress/trityper/) format. We provide [Genotype Harmonizer](https://github.com/molgenis/systemsgenetics/wiki/Genotype-Harmonizer) to harmonize and convert your genotype files.
 
-%MDS%N%
-Correction for population stratification.
+%%MDS%N%
+###Correction for population stratification.
 
-We ask you to correct the methylation data for 4 MDS components.
-You can use simple command using PLINK to create multidimensional scaling matrix.
-Commandline will look like this:
+You will need to correct the methylation data for 4 MDS components.
+You can use a simple command using the PLINK tool to create a multidimensional scaling matrix.
+The command line will look like this:
 
 `plink --file mydata --read-genome plink.genome --cluster --mds-plot 4`
 
 This command takes a single parameter, the number of dimensions to be extracted, 4 in this case.
 
-This command creates the file plink.mds which contains one row prt individual with the fields:
+This command creates the file plink.mds which contains one row per individual with the following fields:
 
 FID		Family ID;
 IID		Individual ID;
@@ -136,7 +135,7 @@ NB! PLINK uses complete linkage agglomerative clustering, based on pairwise iden
 You can calculate it using the following command:
 
 `plink --file mydata --genome` which creates the file plink.genome. 
-This file will have as many rows as there are unique pairs of individuals in the sample. For large samples with thousands of individuals, this file will take considerable time to generate. 
+This file will have as many rows as there are unique pairs of individuals in the sample. For large samples with thousands of individuals, this file will take a considerable time to generate. 
 
 %Add the description on how to use GH, >Filter SNPs, Harmonize to Giant, Convert% 
 
@@ -147,25 +146,25 @@ This file will have as many rows as there are unique pairs of individuals in the
 %We should think about the sending of these files%
 
 #File Checklist
-Before you continue, this is a good time check whether your files are in the correct format and whether you have all the required files ready. After this all steps are performed using the 'eqtl-mapping-pipeline.jar'.
+Before continuing, now is a good time to check whether your files are in the correct format and whether you have all the required files ready. Please check the following:
 
-* Check whether all required TriTyper files are in your `genotypedir`.
-* Check whether the methylation file is properly formated.
-* Check whether you have an `annotationfile`, (you should have downloaded this at the start).
-* Check if the identifiers of samples is identicial in your methylation and genotype files. If not you should make a file to link the proper samples. This file is called a `genotypemethylationcoupling` file,  the format is described here: [Genotype - phenotype coupling](https://github.com/molgenis/systemsgenetics/wiki/File%20descriptions#genotype---phenotype-coupling). This file is optional, if the names are already matched this is not necessary. 
+* All required TriTyper files are in your `genotypedir`. %%names and number%%
+* The methylation files are formatted properly. %%names and number%%
+* You have an `annotationfile` (you should have downloaded this at the start).
+* The identifiers of samples are identicial in your methylation and genotype files. If not, you should make a file to link the proper samples. This file is called a `genotypemethylationcoupling` file,  the format is described here: [Genotype - phenotype coupling](https://github.com/molgenis/systemsgenetics/wiki/File%20descriptions#genotype---phenotype-coupling). This file is not necessary if the names are already matched.
 
 
-***Now we are switching to the 'eqtl-mapping-pipeline.jar' software***
+***Now we switch to the 'eqtl-mapping-pipeline.jar' software***
 
 ##Step 3 - Methylation data normalization
-Now we are going to some additional normalization, to normalize the methylation data to an optimal format for the meQTL mapping. For the methylation data we will perform the following steps:
+Now let's perform an additional normalization to normalize the methylation data to an optimal format for the meQTL mapping. For the methylation data we will perform the following steps:
 
 %MDS%MJ%
 
 1. Quantile normalization
-2. Probe centering and scaling (Z-transform): (Expression<sub>Probe,Sample</sub> = Expression<sub>Probe,Sample</sub> – MeanProbe) / Std.Dev.<sub>Probe</sub>
+2. Probe centering and scaling (Z-transformation): (Expression<sub>Probe,Sample</sub> = Expression<sub>Probe,Sample</sub> – MeanProbe) / Std.Dev.<sub>Probe</sub>
 
-We can run these normalizations by supplying the following command:
+Run these steps using the following command:
 
 ```
 java –jar eqtl-mapping-pipeline.jar --mode normalize --in traitfile --out outdir --qqnorm --centerscale
@@ -175,12 +174,12 @@ After these steps a tab-separated gzipped plaintext file is created with an iden
 
 
 ###Check your data
-Running the general normalization procedure yields a number of files in the directory of your `traitfile`, or in the `outdir` if you specified one. The default procedure will generate files suffixes listed below. Suffixes will be appended in the default order as described above. Selecting multiple normalization methods will add multiple suffixes. 
+Running the general normalization procedure yields a number of files in the directory of your `traitfile`, or in the `outdir` if you specified one. The default procedure will generate file suffixes listed below. Suffixes will be appended in the default order as described above. Selecting multiple normalization methods will add multiple suffixes. 
  
 
 |Suffix|Description|
 |----|-----------|
-|**QuantileNormalized**|Quantile Normalized trait data|
+|**QuantileNormalized**|Quantile Normalized trait data.|
 |**ProbesCentered**|Probes were centered.|
 |**SamplesZTransformed**|Samples were Z-transformed.|
 
@@ -211,7 +210,9 @@ The *MixupMapper* analysis can be run using the following command:
 java –jar eqtl-mapping-pipeline.jar --mode mixupmapper --in genotypedir --out outdir --inexp traitfile --inexpplatform platformidentifier --inexpannot annotationfile --gte genotypephenotypecoupling ```
 
 %fix this to the pcOpt cis SNPs%MJ%
-If you want to test a subset of SNPs, create a text file (`snpfile`) with one column, one SNP identifier per row, and append the command above with the following command line switch `--snps snpfile` (remember to use the full path).
+If you want to test a subset of SNPs, create a text file (`snpfile`) with one column, one SNP identifier per row, and append the command above with the following command line switch 
+
+`--snps snpfile` (remember to use the full path).
 
 %Fix THIS:%
 If you are running the software in a cluster environment, you can specificy the number of threads to use (`nrthreads`) by appending the command above with the following command line switch `--threads nrthreads` (nrthreads should be an integer).
@@ -412,4 +413,3 @@ This section describes the binary output files generated using the `--binary` co
 |excludedSNPsBySNPProbeCombinationFilter.txt.gz|There are no gene expression probes located within 250.000bp of this SNP position.|
 |ProbeQCLog.txt.gz|This file describes which probes have been excluded from analysis.|
 |SNPQCLog.txt.gz|This file contains QC information for all tested SNPs, including MAF, HWE-pvalue and call-rate (which is always 1.0 for imputed SNPs).|
-
