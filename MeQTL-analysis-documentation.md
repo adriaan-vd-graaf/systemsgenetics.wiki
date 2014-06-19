@@ -83,10 +83,24 @@ Descriptions of each of these files and their usage is detailed below, and their
 Because our software uses a nonparametric test by default, you can use virtually any continuous data as trait values to map a variety of QTL effects. However, currently the normalization tools provided with this package are focused on array based (Illumina) expression data, preprocessed RNA-seq data (e.g. transcript level quantified data), (GC)-RMA processed Affymetrix data and includes some steps for the 450K methylation array. There for we first need to perform some of the normalization in a separate program.
 
 ###Illumina 450K array based methylation data
+%N%Here information on how to use the 450K_DataProcessing pipeline%.
+
+According to the cis- and trans- meQTL meta-analysis outline, 450K data normalisation should be performed using the DASEN normalisation.
 
 Please start processing your data using the [450K_DataProcessing](https://github.com/Bonder-MJ/450K_DataProcessing) pipeline.
+Download all files using option "Download ZIP"
 
-%N%Here information on how to use the 450K_DataProcessing pipeline%.
+Install all [required packages](https://github.com/Bonder-MJ/450K_DataProcessing/blob/master/whatToInstall.txt)
+
+Continue with the already designed [user-friendly script](https://github.com/Bonder-MJ/450K_DataProcessing/blob/master/Trans_meQTL_pipelineIlluminaMethylation.R)
+
+Before you run normalisation, please read up carefully instractions until "NOW YOU CAN SOURCE THIS SCRIPT !"
+
+450K data normalisation script require four separate folder:
+1. Folder with the raw methylation data
+2. Folder that will have normalised files
+3. Folder that have source (created automaticly)
+4. Folder with annotation files (created automaticly)
 
 After processing the data from original .idat files using the 450K_DataProcessing pipeline to a'.txt' matrix with expression values, please continue to the next step.
 
@@ -95,6 +109,34 @@ After processing the data from original .idat files using the 450K_DataProcessin
 Our software is able to use both unimputed called genotypes, as well as imputed genotypes and their dosage values. The software does however requires these files to be in [TriTyper](http://genenetwork.nl/wordpress/trityper/) format. We do however supply [Genotype Harmonizer](https://github.com/molgenis/systemsgenetics/wiki/Genotype-Harmonizer) to harmonize and convert your genotype files.
 
 %MDS%N%
+Correction for population stratification.
+
+We ask you to correct the methylation data for 4 MDS components.
+You can use simple command using PLINK to create multidimensional scaling matrix.
+Commandline will look like this:
+
+`plink --file mydata --read-genome plink.genome --cluster --mds-plot 4`
+
+This command takes a single parameter, the number of dimensions to be extracted, 4 in this case.
+
+This command creates the file plink.mds which contains one row prt individual with the fields:
+
+FID		Family ID;
+IID		Individual ID;
+SOL		Assigned solution code;
+C1		Position on first dimension;
+C2 		Position on second dimension;
+C3		Position on third dimension;
+C4		Position on fourth dimension;
+
+You can find more information on [PLINK website](http://pngu.mgh.harvard.edu/~purcell/plink/strat.shtml)
+
+NB! PLINK uses complete linkage agglomerative clustering, based on pairwise identity-by-state (IBS) distance. 
+
+You can calculate it using the following command:
+
+`plink --file mydata --genome` which creates the file plink.genome. 
+This file will have as many rows as there are unique pairs of individuals in the sample. For large samples with thousands of individuals, this file will take considerable time to generate. 
 
 %Add the description on how to use GH, >Filter SNPs, Harmonize to Giant, Convert% 
 
@@ -370,5 +412,4 @@ This section describes the binary output files generated using the `--binary` co
 |excludedSNPsBySNPProbeCombinationFilter.txt.gz|There are no gene expression probes located within 250.000bp of this SNP position.|
 |ProbeQCLog.txt.gz|This file describes which probes have been excluded from analysis.|
 |SNPQCLog.txt.gz|This file contains QC information for all tested SNPs, including MAF, HWE-pvalue and call-rate (which is always 1.0 for imputed SNPs).|
-
 
