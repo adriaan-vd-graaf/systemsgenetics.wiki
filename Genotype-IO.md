@@ -58,9 +58,6 @@ Usage notes
 ------------------------
 
 ### VCF
-
-Currently, our VCF implementation only supports called genotypes and posterior probabilities. We will add support for dosage values in the near future.
-
 Only VCF files that are compressed using bgzip and indexed with a tabix are supported. This prevents having to read all data into memory.
 
 #### Installing tabix
@@ -272,9 +269,9 @@ RandomAccessGenotypeData randomAccessGenotypeDataVariantFilter2 = new VariantFil
 ````
 
 ####Autoloader and filters
-It is also possible to use the auto loader from the basicUsage examples in combination with filters. This is faster and more memory efficient for some filetypes, like TriTyper and in the futere (or now if this is not updated) also for ped_map and binary plink. I is posible to use this method also on the other files types altough it does not give increased performance. It is possible to set either the variant filter or the sample filter to `null` include all variants or samples.
+It is also possible to use the auto loader from the basicUsage examples in combination with filters. This is faster and more memory efficient for some filetypes, like TriTyper and in the future (or now if this is not updated) also for ped_map and binary plink. I is possible to use this method also on the other files types although it does not give increased performance. It is possible to set either the variant filter or the sample filter to `null` include all variants or samples.
 
-Note that samples are filtered first and then the variant filter is applied, so a when filtering on the minor allele frequency then it will be caculated only using the included samples.
+Note that samples are filtered first and then the variant filter is applied, so a when filtering on the minor allele frequency then it will be calculated only using the included samples.
 
 ```java
 RandomAccessGenotypeDataReaderFormats.VCF.createFilteredGenotypeData(datasetPath, 1000, combinedFilter, sampleFilter);
