@@ -9,7 +9,7 @@ A high speed QTL mapping [tool](https://github.com/molgenis/systemsgenetics/tree
 
 The [[Genotype Harmonizer]] (GH) is an easy to use command line tool that allows harmonization of genotype data stored using different file formats with different and potentially unknown strands.
 
-Linkage disequilibrium (LD) patterns are used to determine the correct strand GC and AT SNPs and by using the [[Genotype IO]] API we can import and export different file format.
+Linkage disequilibrium (LD) patterns are used to determine the correct strand GC and AT SNPs and by using the [[Genotype IO]] API we can import and export different file formats.
 
 More info can be found [here](Genotype Harmonizer)  
 The GH can be downloaded [here](Genotype Harmonizer Download)
