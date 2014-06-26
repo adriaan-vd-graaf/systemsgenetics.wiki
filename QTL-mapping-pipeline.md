@@ -1,0 +1,1 @@
+This software allows for QTL mapping using linear models and direct meta-analysis of such data through weighted Z-score analysis. It also has options to detect mixups, do normalization using PCA and to detect [[Allele Specific Expression]] (ASE)
