@@ -116,7 +116,7 @@ Arguments overview
 | -sf   | --sampleFilterList  | Path to file with variant IDs to include from input data. |
 | -vf   | --variantFilterList | Path to file with samples IDs to include from input data. For plink data only the sample id (column 2) is used |
 
-###Strand aligment options
+###Strand alignment options
 
 | Short | Long           | Description                                 |
 |-------|----------------|---------------------------------------------|
