@@ -22,3 +22,9 @@ Allele Specific Expression (ASE) mapping using the read count field in a VCF fil
 | -r    | --minReads     | Min number total reads for genotype |
 | -s    | --minNumSamples | Min number of samples per ASE effect |
 
+###Other options
+| Short | Long           | Description                                 |
+|-------|----------------|---------------------------------------------|
+| -f    | --gtf          | Optional .gtf file for annotations of ASE effects. Must be grouped by chromosome |
+| -t    | --threads      | Maximum number of threads to start for parallel reading of multiple VCF files. Defaults to number of cores. |
+| -d    | --debug        | Activate debug mode. This will result in a more verbose log file |
