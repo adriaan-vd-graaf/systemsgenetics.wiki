@@ -1,11 +1,35 @@
 Allele Specific Expression (ASE) mapping using the read count field in a VCF file. Can either use the genotypes in the same VCF file to select the heterozygous samples for a variant or use a secondary genotype file with high quality genotype calls.
 
-## Downloading the software
+## Getting started
+
+### Downloading the software
 You can download the latest version of the software here: [Latest version](http://www.molgenis.org/jenkins/job/systemsgenetics/nl.systemsgenetics$eqtl-mapping-pipeline/lastBuild/).
 
 Make sure to download `eqtl-mapping-pipeline-*.*.*-SNAPSHOT-dist.zip` or `eqtl-mapping-pipeline-*.*.*-SNAPSHOT-dist.tar.gz`
 
+### Running an ASE mapping
+
 You can run an ASE analysis using this command: `java -jar eqtl-mapping-pipeline.jar --mode ase` and the options described below. If you run into problems please have look at this page: [Basic introduction to commandline](CommandlineBasics)
+
+### Using VCF files
+Before VCF files can be used they need to be compressed using bgzip and indexed with a tabix. This prevents having to read all data into memory yet still allows quick access.
+
+#### Installing tabix and bgzip
+
+```bash
+wget http://sourceforge.net/projects/samtools/files/tabix/tabix-0.2.6.tar.bz2
+tar -jxvf tabix-0.2.6.tar.bz2
+cd tabix-0.2.6/
+make
+```
+
+#### Preparing a VCF file
+
+```bash
+bgzip -c example.vcf > example.vcf.gz
+tabix -p vcf example.vcf.gz
+```
+
 
 ## Options
 
