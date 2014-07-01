@@ -38,7 +38,7 @@ Pileup files can be created using mpileup, http://samtools.sourceforge.net/mpile
 
 *Use `-BQ0 -d10000000 -f ref.fa` if the purpose is to get the precise depth of coverage rather than call SNPs. Under this setting, mpileup will count low-quality bases, process all reads (by default the depth is capped at 8000), and skip the time-demanding BAQ calculation.* 
 
-To use these pileup files they need to be converted to VCF. This can be done using the command below, help will be provided. 
+To use these pileup files they need to be converted to VCF. This can be done using the command below, help will be provided when running the command. 
 
 `java -jar eqtl-mapping-pipeline.jar --mode pileupToVcf`
 
