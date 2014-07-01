@@ -33,7 +33,8 @@ make
 bgzip -c example.vcf > example.vcf.gz
 tabix -p vcf example.vcf.gz
 ```
-## Create VCF files from pileup file
+
+### Create VCF files from pileup file
 Pileup files can be created using mpileup, http://samtools.sourceforge.net/mpileup.shtml. Make sure to make note of the recommendation in the mpileup manual to get precise read depth:
 
 *Use `-BQ0 -d10000000 -f ref.fa` if the purpose is to get the precise depth of coverage rather than call SNPs. Under this setting, mpileup will count low-quality bases, process all reads (by default the depth is capped at 8000), and skip the time-demanding BAQ calculation.* 
