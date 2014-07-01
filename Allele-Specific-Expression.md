@@ -42,7 +42,7 @@ To use these pileup files they need to be converted to VCF. This can be done usi
 
 `java -jar eqtl-mapping-pipeline.jar --mode pileupToVcf`
 
-## Options
+## ASE mapping options
 
 ###Basic commands
 
