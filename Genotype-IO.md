@@ -17,8 +17,6 @@ http://www.molgenis.org/jenkins/job/systemsgenetics/lastBuild/nl.systemsgenetics
 
 Make sure to download the stand alone jar: `molgenis-genotype-reader-******-jar-with-dependencies`
 
-[![Build Status](http://www.molgenis.org/jenkins/buildStatus/icon?job=systemsgenetics)](http://www.molgenis.org/jenkins/job/systemsgenetics/)
-
 Features
 ------------------------
 ### Readers
