@@ -34,5 +34,3 @@ Added support for reading and writing oxford gen data.
 ### Last automatic build
 
 The last automatic build based on the current code-base can be downloaded here: http://www.molgenis.org/jenkins/job/systemsgenetics/nl.systemsgenetics$Genotype-Harmonizer/lastBuild/
-
-[![Build Status](http://www.molgenis.org/jenkins/buildStatus/icon?job=systemsgenetics)](http://www.molgenis.org/jenkins/job/systemsgenetics/)
