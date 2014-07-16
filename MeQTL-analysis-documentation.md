@@ -141,15 +141,15 @@ For the QTL mapping we need to data to  be in TriTyper format. Using [GenotypeHa
 
 Details on the flags: `-i` location of the input data, `-I` input type, `-o` output location, `-r` location of the refference data, `--refType` is the reference data, `-cf` is used for the callrate filter, `-hf` is used for the hardy weinberg equilibrium threshold,`-mf` is used for minor allel frequency threshold. See the Genotype Harmonization manual for further [details](https://github.com/molgenis/systemsgenetics/wiki/Genotype-Harmonizer#arguments-overview) on the input flags.
 
-%Add the description on how to use GH, >Filter SNPs, Harmonize to Giant, Convert% 
-
 **Check and send the log of Genotype Harmonizer!**
 
-If you ran the GH per chromosome you now need to merge all TriTyper folders per CHR to one TriTyper folder containig data from all chromosomes.
+If you ran the GH per chromosome you now need to merge all TriTyper folders per CHR to one TriTyper folder containig data from all chromosomes. By using the following comman you merge the individual TriTyper folders.
 
-%Merge using imputation tool?%
+`java -jar ./eqtl-mapping-pipeline.jar --imputationtool --mode concat --in {folder1;folder2;folder3;ETC} --out {OutputFolder} `
+ 
+`--in` is a tab-separated list of input TriTyper Folders with information per chromosome, `--out` is the output location of the merged TriTyper data.
 
-You now should have your genotype and methylation data ready to go!
+You now have your genotype and methylation data ready to go!
 
 #File Checklist
 Before continuing, now is a good time to check whether your files are in the correct format and whether you have all the required files ready. Please check the following:
