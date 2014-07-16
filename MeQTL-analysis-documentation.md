@@ -1,5 +1,5 @@
 #meQTL mapping analysis cookbook
-This is the cookbook for performing the meQTL analysis. This cookbook illustrates only a part of the capabilities of our software. [Additional analyses and advanced settings](https://github.com/molgenis/systemsgenetics/wiki/Additional-analyses-and-advanced-settings). 
+This is the cookbook for performing the meQTL analysis. This cookbook illustrates only a part of the capabilities of our software. See for other options the other parts of the [wiki](https://github.com/molgenis/systemsgenetics/wiki/Additional%20analyhttps://github.com/molgenis/systemsgenetics/wiki).
 
 ##Questions or suggestions?
 You can contact the authors of this software at westra.harmjan&nbsp;@&nbsp;gmail.com, bonder.m.j&nbsp;@&nbsp;gmail.com or lude&nbsp;@&nbsp;ludesign.nl for questions or suggestions regarding the software or the manual. This manual was written in cooperation with Natalia Tsernikova, Marjolein Peters and Joyce van Meurs.
@@ -35,7 +35,7 @@ You can contact the authors of this software at westra.harmjan&nbsp;@&nbsp;gmail
 You will need four programs to perform the QTL analysis. 
 
 - The software to process the methylation data. You can download the latest version of the 450K_DataProcessing R scripts [here](https://github.com/Bonder-MJ/450K_DataProcessing/archive/master.zip).
-- The PLINK toolcase, to calculate MDS components.
+- The [PLINK](http://pngu.mgh.harvard.edu/~purcell/plink/) toolcase, to calculate MDS components.
 - The software to process and convert the genotype data, [Genotype Harmonizer](https://github.com/molgenis/systemsgenetics/wiki/Genotype%20Harmonizer%20Download).
 - The actual QTL mapping software. You can download the latest version of the QTL mapping software [here](http://www.molgenis.org/jenkins/job/systemsgenetics/nl.systemsgenetics$eqtl-mapping-pipeline/lastBuild/).
 
@@ -45,8 +45,8 @@ Additionaly you will need the following reference files:
 - The annotation file for the 450K probes, which can be found [here]().
 
 
-NB: make sure to download `eqtl-mapping-pipeline-1.2.0-SNAPSHOT-dist.zip` or 
-`eqtl-mapping-pipeline-1.2.0-SNAPSHOT-dist.tar.gz`
+NB: make sure to download `eqtl-mapping-pipeline-1.2.*-SNAPSHOT-dist.zip` or 
+`eqtl-mapping-pipeline-1.2.*-SNAPSHOT-dist.tar.gz`
 
 Please note that this manual refers to eqtl-mapping-pipeline.jar, while the name of the package described above may be different (because of different version numbers etc).
 
@@ -64,10 +64,10 @@ This is a step by step guide through the meQTL mapping process. Our general meth
 * [Step 2 - Preparation of genotype data](#step-2---preparation-of-genotype-data)
 * [File Checklist](#file-checklist)
 * [Step 3 - Methylation normalization](#step-3---Methylation-data-normalization)
-* [Step 4 - MixupMapper](https://github.com/molgenis/systemsgenetics/wiki/MeQTL-mapping-documentation#step-4---mixupmapper)
-* [Step 5 - Determining the optimum number of PCs to remove]%%remove%%(https://github.com/molgenis/systemsgenetics/wiki/MeQTL-mapping-documentation#step-5---the-optimum-number-of-pcs-to-remove)
-* [Step 6 - Performing the cis-QTL analysis](https://github.com/molgenis/systemsgenetics/wiki/MeQTL-mapping-documentation#step-6---perform-the-final-qtl-analysis)
-* [Step 7 - Performing the trans-QTL analysis](https://github.com/molgenis/systemsgenetics/wiki/MeQTL-mapping-documentation#step-7---perform-the-final-qtl-analysis)
+* [Step 4 - MixupMapper](#step-4---mixupmapper)
+* [Step 5 - Determining PCs to remove](#step-5---the-optimum-number-of-pcs-to-remove)
+* [Step 6 - Performing the cis-QTL analysis](#step-6---perform-the-final-cis-qtl-analysis)
+* [Step 7 - Performing the trans-QTL analysis](#step-7---perform-the-final-trans-qtl-analysis)
 
 ##Definitions
 Througout the manual, references to different files/folders will be made. Here is an overview of these items:
@@ -83,9 +83,7 @@ Descriptions of each of these files and their usage is detailed below, and their
 As our software uses a nonparametric test by default, you can use virtually any continuous data as trait values to map a variety of QTL effects. However, currently the normalization tools provided with this package are focused on array based (Illumina) expression data, preprocessed RNA-seq data (e.g. transcript level quantified data), (GC)-RMA processed Affymetrix data and include several steps for the 450K methylation array. Therefore we first need to perform a part of the normalization in a separate program.
 
 ###Illumina 450K array based methylation data
-%%N%Here information on how to use the 450K_DataProcessing pipeline%.
-
-According to the cis- and trans- meQTL meta-analysis outline, 450K data normalization should be performed using the DASEN normalization.
+We chose to use "[DASEN](http://www.biomedcentral.com/1471-2164/14/293)" normalization for the big cis- and trans- meQTL meta-analysis, we provide an R pipe-line to process the  450K data and normalize the data as outlined in the analysis plan.
 
 Please start processing your data using the [450K_DataProcessing](https://github.com/Bonder-MJ/450K_DataProcessing) pipeline.
 Download all files using the option "Download ZIP".
@@ -101,13 +99,12 @@ Comments in the script contain further descriptions of commands and information 
 3. Folder with the source code (created automatically);
 4. Folder with the annotation files (created automatically).
 
-After processing the data from the original .idat files using the 450K_DataProcessing pipeline to a'.txt' matrix with expression values, please continue to the next step.
+After processing the data from the original .idat files using the 450K_DataProcessing pipeline to a'.txt' matrix with expression values. The methylation data is now ready to be used in step 3, please continue with pre-processing the genotype data.
 
 
 ##Step 2 - Preparation of genotype data
-Our software is able to use both unimputed called genotypes, as well as imputed genotypes and their dosage values. The software, however, requires these files to be in [TriTyper](http://genenetwork.nl/wordpress/trityper/) format. We provide [Genotype Harmonizer](https://github.com/molgenis/systemsgenetics/wiki/Genotype-Harmonizer) to harmonize and convert your genotype files.
+Our software is able to use both unimputed called genotypes, as well as imputed genotypes and their dosage values. The software, however, requires these files to be in [TriTyper](http://genenetwork.nl/wordpress/trityper/) format. We provide [Genotype Harmonizer](https://github.com/molgenis/systemsgenetics/wiki/Genotype-Harmonizer) to harmonize and convert your genotype files. However, we first need to calculate MDS components to correct the methylation data for population stratification.
 
-%%MDS%N%
 ###Correction for population stratification.
 
 You will need to correct the methylation data for 4 MDS components.
@@ -137,13 +134,22 @@ You can calculate it using the following command:
 `plink --file mydata --genome` which creates the file plink.genome. 
 This file will have as many rows as there are unique pairs of individuals in the sample. For large samples with thousands of individuals, this file will take a considerable time to generate. 
 
-%Add the description on how to use GH, >Filter SNPs, Harmonize to Giant, Convert% 
+###Convert data to the TriTyper fileformat.
+For the QTL mapping we need to data to  be in TriTyper format. Using [GenotypeHarmonizer](https://github.com/molgenis/systemsgenetics/wiki/Genotype%20Harmonizer%20Download) one can harmonize and convert genotype formats. In this step we will directly harmonize, filter and convert the genotype data. The data is harmonized to all be matched to the GIANT release of 1000G. You can either run this step per CHR, or for all chromosomes at once.
 
-%Merge using imputation tool?%
+`java -jar ./GenotypeHarmonizer.jar -i {locationOfInputData} -I {InputType} -o{Outputlocation} -r {locationOf100G-GaintVcfs} --refType VCF_FOLDER --update-id --keep -cf 0.95 -hf 0.0001 -mf 0.05`
+
+Details on the flags: `-i` location of the input data, `-I` input type, `-o` output location, `-r` location of the refference data, `--refType` is the reference data, `-cf` is used for the callrate filter, `-hf` is used for the hardy weinberg equilibrium threshold,`-mf` is used for minor allel frequency threshold. See the Genotype Harmonization manual for further [details](https://github.com/molgenis/systemsgenetics/wiki/Genotype-Harmonizer#arguments-overview) on the input flags.
+
+%Add the description on how to use GH, >Filter SNPs, Harmonize to Giant, Convert% 
 
 **Check and send the log of Genotype Harmonizer!**
 
-%We should think about the sending of these files%
+If you ran the GH per chromosome you now need to merge all TriTyper folders per CHR to one TriTyper folder containig data from all chromosomes.
+
+%Merge using imputation tool?%
+
+You now should have your genotype and methylation data ready to go!
 
 #File Checklist
 Before continuing, now is a good time to check whether your files are in the correct format and whether you have all the required files ready. Please check the following:
