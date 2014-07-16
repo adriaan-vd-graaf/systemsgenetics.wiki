@@ -14,7 +14,7 @@ You can contact the authors of this software at westra.harmjan&nbsp;@&nbsp;gmail
     * [File Checklist](#file-checklist)
     * [Step 3 - Phenotype data normalization](#step-3---phenotype-data-normalization)
     * [Step 4 - MixupMapper](#step-4---mixupmapper)
-    * [Step 5 - Determination of the optimum number of PCs to remove](#step-5---the-optimum-number-of-pcs-to-remove) %%remove%%
+    * [Step 5 - Determination PCs to remove](#step-5---the-optimum-number-of-pcs-to-remove)
     * [Step 6 - Performing the final QTL analysis](#step-6---perform-the-final-qtl-analysis)
 4. [Additional analyses and advanced settings](#additional-analyses-and-advanced-settings)
     * [Cell type specificity analysis](#cell-type-specificity-analysis)
