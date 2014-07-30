@@ -164,7 +164,7 @@ If you ran the GH per chromosome you now need to merge all TriTyper folders per 
  
 `--in` is a tab-separated list of input TriTyper Folders with information per chromosome, `--out` is the output location of the merged TriTyper data.
 
-You now have your genotype and expression data ready to go!
+You now have your genotype data ready to go!
 
 #File Checklist
 Before continuing, now is a good time to check whether your files are in the correct format and whether you have all the required files ready. Please check the following:
