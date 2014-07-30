@@ -10,7 +10,7 @@ You can contact the authors of this software at westra.harmjan@gmail.com, or lud
 2. [Before you start](https://github.com/molgenis/systemsgenetics/tree/master/eqtl-mapping-pipeline#before-you-start)
 3. [Step by step QTL analysis](https://github.com/molgenis/systemsgenetics/tree/master/eqtl-mapping-pipeline#step-by-step-eqtl-analysis)
     * [Step 1 - Preparation phenotype data](https://github.com/molgenis/systemsgenetics/tree/master/eqtl-mapping-pipeline#step-1---preparation-phenotype-data)
-    * [Step 2 - Preparation genotype data](https://github.com/molgenis/systemsgenetics/tree/master/eqtl-mapping-pipeline#step-2---preparation-of-genotype-data)
+    * [Step 2 - Preparation genotype data](https://github.com/molgenis/systemsgenetics/wiki/eQTL-mapping-documentation#step-2---preparation-of-genotype-data)
     * [File Checklist](https://github.com/molgenis/systemsgenetics/tree/master/eqtl-mapping-pipeline#file-checklist)
     * [Step 3 - Phenotype data normalization](https://github.com/molgenis/systemsgenetics/tree/master/eqtl-mapping-pipeline#step-3---phenotype-data-normalization)
     * [Step 4 - MixupMapper](https://github.com/molgenis/systemsgenetics/tree/master/eqtl-mapping-pipeline#step-4---mixupmapper)
