@@ -2,7 +2,7 @@
 This software allows for (e)QTL mapping using linear models and direct meta-analysis of such data through weighted Z-score analysis.
 
 ##Questions or suggestions?
-You can contact the authors of this software at natalia.tsernikova@gmail.com, ashazhernakova@gmail.com or marcj89@gmail.com for questions or suggestions regarding the software or the manual. This software and manual was written by Harm-Jan Westra, Marc Jan Bonder, Natalia Ternikova and Marjolein Peters.
+You can contact the authors of this software at natalia.tsernikova@gmail.com, dashazhernakova@gmail.com or marcj89@gmail.com for questions or suggestions regarding the software or the manual. This software and manual was written by Harm-Jan Westra, Marc Jan Bonder, Natalia Ternikova and Marjolein Peters.
 
 ##Manual contents
 
