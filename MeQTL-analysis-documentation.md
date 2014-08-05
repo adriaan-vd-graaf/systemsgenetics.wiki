@@ -135,7 +135,7 @@ You can calculate it using the following command:
 This file will have as many rows as there are unique pairs of individuals in the sample. For large samples with thousands of individuals, this file will take a considerable time to generate. 
 
 ###Convert data to the TriTyper fileformat.
-For the QTL mapping we need to data to  be in TriTyper format. Using [GenotypeHarmonizer](https://github.com/molgenis/systemsgenetics/wiki/Genotype%20Harmonizer%20Download) one can harmonize and convert genotype formats. In this step we will directly harmonize, filter and convert the genotype data. The data is harmonized to all be matched to the GIANT release of [1000G](ftp://share.sph.umich.edu/1000genomes/fullProject/2012.03.14/GIANT.phase1_release_v3.20101123.snps_indels_svs.genotypes.refpanel.ALL.vcf.gz.tgz). You can either run this step per CHR, or for all chromosomes at once.
+For the QTL mapping we need to data to  be in TriTyper format. Using [GenotypeHarmonizer](https://github.com/molgenis/systemsgenetics/wiki/Genotype%20Harmonizer%20Download) one can harmonize and convert genotype formats. In this step we will directly harmonize, filter and convert the genotype data. The data is harmonized to all be matched to the [GIANT release of 1000G](ftp://share.sph.umich.edu/1000genomes/fullProject/2012.03.14/GIANT.phase1_release_v3.20101123.snps_indels_svs.genotypes.refpanel.ALL.vcf.gz.tgz). You can either run this step per CHR, or for all chromosomes at once.
 
 `java -jar ./GenotypeHarmonizer.jar -i {locationOfInputData} -I {InputType} -o{Outputlocation} -r {locationOf100G-GaintVcfs} --refType VCF_FOLDER --update-id --keep -cf 0.95 -hf 0.0001 -mf 0.05`
 
