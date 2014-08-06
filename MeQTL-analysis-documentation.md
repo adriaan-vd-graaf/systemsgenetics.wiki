@@ -68,7 +68,7 @@ This is a step by step guide through the meQTL mapping process. Our general meth
 * [Step 5 - Determining PCs to remove](#step-5---the-optimum-number-of-pcs-to-remove)
 * [Step 6 - Performing the cis-QTL analysis](#step-6---perform-the-final-cis-qtl-analysis)
 * [Step 7 - Performing the trans-QTL analysis](#step-7---perform-the-final-trans-qtl-analysis)
-
+fde
 ##Definitions
 Througout the manual, references to different files/folders will be made. Here is an overview of these items:
 
@@ -139,28 +139,26 @@ For the QTL mapping we need to data to  be in TriTyper format. Using [GenotypeHa
 
 `java -jar ./GenotypeHarmonizer.jar -i {locationOfInputData} -I {InputType} -o{Outputlocation} -r {locationOf100G-GaintVcfs} --refType VCF_FOLDER --update-id --keep -cf 0.95 -hf 0.0001 -mf 0.05`
 
-Details on the flags: `-i` location of the input data, `-I` input type, `-o` output location, `-r` location of the refference data, `--refType` is the reference data, `-cf` is used for the callrate filter, `-hf` is used for the hardy weinberg equilibrium threshold,`-mf` is used for minor allel frequency threshold. See the Genotype Harmonization manual for further [details](https://github.com/molgenis/systemsgenetics/wiki/Genotype-Harmonizer#arguments-overview) on the input flags.
+Input arguments: `-i` location of the input data, `-I` input type, `-o` output location, `-r` location of the refference data, `--refType` is the reference data, `-cf` is used for the callrate filter, `-hf` is used for the hardy weinberg equilibrium threshold,`-mf` is used for minor allel frequency threshold. See the Genotype Harmonization manual for further [details](https://github.com/molgenis/systemsgenetics/wiki/Genotype-Harmonizer#arguments-overview) on the input flags.
 
-**Check and send the log of Genotype Harmonizer!**
+**Check and send the log(s) of Genotype Harmonizer!**
 
-If you ran the GH per chromosome you now need to merge all TriTyper folders per CHR to one TriTyper folder containig data from all chromosomes. By using the following comman you merge the individual TriTyper folders.
+If you ran the GH per chromosome you now need to merge all TriTyper folders per CHR to one TriTyper folder containig data from all chromosomes. By using the following command you merge the individual TriTyper folders.
 
 `java -jar ./eqtl-mapping-pipeline.jar --imputationtool --mode concat --in {folder1;folder2;folder3;ETC} --out {OutputFolder} `
  
-`--in` is a tab-separated list of input TriTyper Folders with information per chromosome, `--out` is the output location of the merged TriTyper data.
+Input arguments:`--in` is a tab-separated list of input TriTyper Folders with information per chromosome, `--out` is the output location of the merged TriTyper data.
 
 You now have your genotype and methylation data ready to go!
 
 #File Checklist
 Before continuing, now is a good time to check whether your files are in the correct format and whether you have all the required files ready. Please check the following:
 
-* All required TriTyper files are in your `genotypedir`. %%names and number%%
-* The methylation files are formatted properly. %%names and number%%
-* You have an `annotationfile` (you should have downloaded this at the start).
+* All required [TriTyper files](https://github.com/molgenis/systemsgenetics/wiki/File%20descriptions#trityper-genotype-data) are in your `genotypedir`.
+* The methylation files are formatted properly. (Check the "results" directory, for the "ILLUMINA450K_Mval.txt" file).
+* You have an [`annotationfile`](https://www.aerofs.com/l/dfa144c11f6f4645b6d0d9ba6257e213).
 * The identifiers of samples are identicial in your methylation and genotype files. If not, you should make a file to link the proper samples. This file is called a `genotypemethylationcoupling` file,  the format is described here: [Genotype - phenotype coupling](https://github.com/molgenis/systemsgenetics/wiki/File%20descriptions#genotype---phenotype-coupling). This file is not necessary if the names are already matched.
 
-
-***Now we switch to the 'eqtl-mapping-pipeline.jar' software***
 
 ##Step 3 - Methylation data normalization
 Now let's perform an additional normalization to normalize the methylation data to an optimal format for the meQTL mapping. For the methylation data we will perform the following steps:
