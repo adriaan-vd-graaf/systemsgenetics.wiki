@@ -3,6 +3,7 @@
  * [Basic introduction to commandline](CommandlineBasics)
  * [File Type Descriptions](File descriptions)
  * [Additional analyses and advanced settings](Additional analyses and advanced settings)
+ * [Mix-up Resolving](Resolving mixups)
  * [[Allele Specific Expression]]
 * [[Genotype Harmonizer]]
  * [Download](Genotype Harmonizer Download)
