@@ -249,7 +249,7 @@ Sample3		Sample3		-3.774			Sample5		-6.341	true
 Sample4		Sample4		-3.892			Sample6		-12.263	true
 </pre>
 
-If you don't have any mix-ups you are done, otherwise you need to resolve or remove these mix-ups. Please check [this](https://github.com/molgenis/systemsgenetics/wiki/Resolving-mixups) separate document for instructions on fixing mixups. 
+If you don't have any mix-ups you are done, otherwise you need to resolve or remove these mix-ups. Please check [this](https://https://github.com/molgenis/systemsgenetics/wiki/Resolving%20mixups) separate document for instructions on fixing mixups. 
 
 Always rerun the Sample Mix-up Mapper after removing or changing sample IDs and check if you actauly fix/removed mixups instead of creating more!
 
