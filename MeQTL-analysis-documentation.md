@@ -217,20 +217,15 @@ For details how this exactly works, please have a look at the paper.
 The *MixupMapper* analysis can be run using the following command:
 
 ```
-java –jar eqtl-mapping-pipeline.jar --mode mixupmapper --in genotypedir --out outdir --inexp traitfile --inexpplatform platformidentifier --inexpannot annotationfile --gte genotypephenotypecoupling ```
+java –jar eqtl-mapping-pipeline.jar --mode mixupmapper --in {genotypedir} --out {outdir} --inexp {traitfile} --inexpplatform gpl13534 --inexpannot {annotationfile} --snps {snpfile} (--testall) (--gte {genotypephenotypecoupling}) ```
 
-%fix this to the pcOpt cis SNPs%MJ%
-We want to test a subset of SNPs as testing a full 1000G imputed dataset will take a lot of time. To do so we can use [this]() file and the following flag:
-
-`--snps snpfile` (remember to use the full path).
-
-%Fix THIS:%
-If you are running the software in a cluster environment, you can specificy the number of threads to use (`nrthreads`) by appending the command above with the following command line switch `--threads nrthreads` (nrthreads should be an integer).
-%%%
+We want to test a subset of SNPs as testing a full 1000G imputed dataset will take a lot of time. To do so we can use [this snpfile](https://github.com/molgenis/systemsgenetics/raw/master/eqtl-mapping-pipeline/src/main/resources/cisSnps.txt.gz) and adding this flag: `--snps {snpfile}` (remember to use the full path).
 
 If youre genotypes and/or methylation data includes more samples than those who are matched based on sample names, it is beneficial to test all possible combinations. This can be performed using the following command line switch `--testall`.
 
-Note that the `--gte` switch is optional, and only applies if you are using a `genotypephenotypecoupling` file.
+If you are running the software in a cluster environment, you can specificy the number of threads to use (`nrthreads`) by appending the command above with the following command line switch `--threads nrthreads` (nrthreads should be an integer).
+
+Note that the `--gte` flag is optional, and only applies if you are using a `genotypephenotypecoupling` file.
 
 ###Check your data
 *MixupMapper* is a two stage approach. As such, the default procedure creates two directories in the `outdir` you specified: *cis*-eQTLs and MixupMapping. Both folders contain a different set of output files, described below.
