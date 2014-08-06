@@ -163,18 +163,21 @@ Before continuing, now is a good time to check whether your files are in the cor
 ##Step 3 - Methylation data normalization
 Now let's perform an additional normalization to normalize the methylation data to an optimal format for the meQTL mapping. For the methylation data we will perform the following steps:
 
-%MDS%MJ%
-
 1. Quantile normalization
 2. Probe centering and scaling (Z-transformation): (Expression<sub>Probe,Sample</sub> = Expression<sub>Probe,Sample</sub> – MeanProbe) / Std.Dev.<sub>Probe</sub>
+3. Removal of covariates - Correct gene expression data for first 4 MDS of the GWAS data – to remove possible population stratification
+	* We run a Generalized Linear Model with the probes as dependent variables, and the GWAS MDS as orthogonal covariates. For the remainder of the analysis, we use the residuals of this model.*
 
 Run these steps using the following command:
 
 ```
-java –jar eqtl-mapping-pipeline.jar --mode normalize --in traitfile --out outdir --qqnorm --centerscale
+java –jar eqtl-mapping-pipeline.jar --mode normalize --in traitfile --out outdir --qqnorm --centerscale --adjustcovariates --cov {covariatefile} --adjustPCA --maxnrpcaremoved 1 --stepsizepcaremoval 1
 ```
+For details on the covariate file [see](https://github.com/molgenis/systemsgenetics/wiki/File%20descriptions#phenotype-file-covariate-file), in this case the PLINK MDS matrix needs to be transposed, the  "FID" and "SOL" row needs to be removed and make sure the "IID" row is the top row and has the same names for the samples as your methylation data.
 
 After these steps a tab-separated gzipped plaintext file is created with an identical number of rows and columns as the input file. This means these files can subsequently be used during eQTL mapping.
+
+During this process we also calculate and output the first component. Please check this first components for outliers. If these are present please remove these samples from the subsequent analyses.
 
 
 ###Check your data
@@ -186,9 +189,12 @@ Running the general normalization procedure yields a number of files in the dire
 |**QuantileNormalized**|Quantile Normalized trait data.|
 |**ProbesCentered**|Probes were centered.|
 |**SamplesZTransformed**|Samples were Z-transformed.|
-
-
-%Check for samples which are not okay according to the first PC. If there are samples like this remove the samples from the original .txt matrix and repeat step 3%MJ%
+|**CovariatesRemoved**|Gene expression was adjusted for covariates.|
+|**PCAOverSamplesEigenvalues**|Eigenvalues created during eigenvalue decomposition of the gene expression sample correlation matrix (created from the Quantile Normalized, Log2 Transformed, Z-transformed data)|
+|**PCAOverSamplesEigenvectors**|Eigenvectors created during eigenvalue decomposition of the gene expression sample correlation matrix (created from the Quantile Normalized, Log2 Transformed, Z-transformed data)|
+|**PCAOverSamplesEigenvectorsTransposed**|Eigenvectors transposed|
+|**PCAOverSamplesPrincipalComponents**|Principal Components describing the sample correlation matrix (created from the Quantile Normalized, Log2 Transformed, Z-transformed data)|
+|**nPCAsOverSamplesRemoved**|Expression data, Quantile Normalized, Log2 Transformed, Z-transformed, with n Principal Components regressed out.|
 
 
 ##Step 4 - MixupMapper
@@ -214,7 +220,7 @@ The *MixupMapper* analysis can be run using the following command:
 java –jar eqtl-mapping-pipeline.jar --mode mixupmapper --in genotypedir --out outdir --inexp traitfile --inexpplatform platformidentifier --inexpannot annotationfile --gte genotypephenotypecoupling ```
 
 %fix this to the pcOpt cis SNPs%MJ%
-If you want to test a subset of SNPs, create a text file (`snpfile`) with one column, one SNP identifier per row, and append the command above with the following command line switch 
+We want to test a subset of SNPs as testing a full 1000G imputed dataset will take a lot of time. To do so we can use [this]() file and the following flag:
 
 `--snps snpfile` (remember to use the full path).
 
