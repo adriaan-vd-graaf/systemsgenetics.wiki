@@ -8,28 +8,15 @@ You can contact the authors of this software at westra.harmjan&nbsp;@&nbsp;gmail
 
 1. [Downloading the software and reference data](#downloading-the-software-and-reference-data)
 2. [Before you start](#before-you-start)
-3. [Step by step QTL analysis](#step-by-step-eqtl-analysis)
-    * [Step 1 - Preparation of phenotype data](#step-1---preparation-phenotype-data)
-    * [Step 2 - Preparation of genotype data](#step-2---preparation-of-genotype-data)
-    * [File Checklist](#file-checklist)
-    * [Step 3 - Phenotype data normalization](#step-3---phenotype-data-normalization)
-    * [Step 4 - MixupMapper](#step-4---mixupmapper)
-    * [Step 5 - Determination PCs to remove](#step-5---the-optimum-number-of-pcs-to-remove)
-    * [Step 6 - Performing the final QTL analysis](#step-6---perform-the-final-qtl-analysis)
-4. [Additional analyses and advanced settings](#additional-analyses-and-advanced-settings)
-    * [Cell type specificity analysis](#cell-type-specificity-analysis)
-    * [Meta-analysis and settings file](#meta-analysis-and-settings-file)
-5. [File formats](#file-formats)
-    * [Probe annotation file](#probe-annotation-file)
-    * [Phenotype file, covariate file](#phenotype-file-covariate-file)
-    * [Genotype - phenotype coupling](#genotype---phenotype-coupling)
-    * [TriTyper genotype data](#trityper-genotype-data)
-6. [General software information](#general-software-information) 
-    * [QTL Mapping](#qtl-mapping)
-    * [Meta-analysis](#meta-analysis)
-    * [Multiple testing correction](#multiple-testing-correction)
-    * [MixupMapper](#mixupmapper)
-7. [Frequently asked questions]()
+3. [Step by step meQTL analysis](#step-by-step-meqtl-analysis)
+  * [Step 1 - Preparation of methylation data](#step-1---preparation-of-methylation-data)
+  * [Step 2 - Preparation of genotype data](#step-2---preparation-of-genotype-data)
+  * [File Checklist](#file-checklist)
+  * [Step 3 - Methylation normalization](#step-3---Methylation-data-normalization)
+  * [Step 4 - MixupMapper](#step-4---mixupmapper)
+  * [Step 5 - Determining PCs to remove](#step-5---the-optimum-number-of-pcs-to-remove)
+  * [Step 6 - Performing the cis-QTL analysis](#step-6---perform-the-final-cis-qtl-analysis)
+  * [Step 7 - Performing the trans-QTL analysis](#step-7---perform-the-final-trans-qtl-analysis)
 
 ##Downloading the software and reference data
 You will need four programs to perform the QTL analysis. 
@@ -60,7 +47,7 @@ In this manual we assume that you have basic knowledge on how to work with the j
 #Step by step meQTL analysis
 This is a step by step guide through the meQTL mapping process. Our general method consists of six steps described below:
 
-* [Step 1 - Preparation of methylation data](#step-1---preparation-methylation-data)
+* [Step 1 - Preparation of methylation data](#step-1---preparation-of-methylation-data)
 * [Step 2 - Preparation of genotype data](#step-2---preparation-of-genotype-data)
 * [File Checklist](#file-checklist)
 * [Step 3 - Methylation normalization](#step-3---Methylation-data-normalization)
@@ -68,7 +55,7 @@ This is a step by step guide through the meQTL mapping process. Our general meth
 * [Step 5 - Determining PCs to remove](#step-5---the-optimum-number-of-pcs-to-remove)
 * [Step 6 - Performing the cis-QTL analysis](#step-6---perform-the-final-cis-qtl-analysis)
 * [Step 7 - Performing the trans-QTL analysis](#step-7---perform-the-final-trans-qtl-analysis)
-fde
+
 ##Definitions
 Througout the manual, references to different files/folders will be made. Here is an overview of these items:
 
