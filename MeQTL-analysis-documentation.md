@@ -42,7 +42,7 @@ You will need four programs to perform the QTL analysis.
 Additionaly you will need the following reference files:
 
 - Giant genotype reference file, which can be downloaded [here](ftp://share.sph.umich.edu/1000genomes/fullProject/2012.03.14/GIANT.phase1_release_v3.20101123.snps_indels_svs.genotypes.refpanel.ALL.vcf.gz.tgz).
-- The annotation file for the 450K probes, which can be found [here]().
+- The annotation file for the 450K probes, which can be found [here](https://www.aerofs.com/l/dfa144c11f6f4645b6d0d9ba6257e213).
 
 
 NB: make sure to download `eqtl-mapping-pipeline-1.2.*-SNAPSHOT-dist.zip` or 
