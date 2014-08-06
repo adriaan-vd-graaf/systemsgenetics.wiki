@@ -14,9 +14,9 @@ You can contact the authors of this software at westra.harmjan&nbsp;@&nbsp;gmail
   * [File Checklist](#file-checklist)
   * [Step 3 - Methylation normalization](#step-3---methylation-data-normalization)
   * [Step 4 - MixupMapper](#step-4---mixupmapper)
-  * [Step 5 - Determining PCs to remove](#step-5---the-optimum-number-of-pcs-to-remove)
-  * [Step 6 - Performing the cis-QTL analysis](#step-6---perform-the-final-cis-qtl-analysis)
-  * [Step 7 - Performing the trans-QTL analysis](#step-7---perform-the-final-trans-qtl-analysis)
+  * [Step 5 - Determining PCs to remove](#step-5---removing-principal-components)
+  * [Step 6 - Performing the cis-QTL analysis](#step-6---perform-the-cis-qtl-analysis)
+  * [Step 7 - Performing the trans-QTL analysis](#step-7---perform-the-trans-qtl-analysis)
 
 ##Downloading the software and reference data
 You will need four programs to perform the QTL analysis. 
@@ -52,9 +52,9 @@ This is a step by step guide through the meQTL mapping process. Our general meth
 * [File Checklist](#file-checklist)
 * [Step 3 - Methylation normalization](#step-3---methylation-data-normalization)
 * [Step 4 - MixupMapper](#step-4---mixupmapper)
-* [Step 5 - Determining PCs to remove](#step-5---the-optimum-number-of-pcs-to-remove)
-* [Step 6 - Performing the cis-QTL analysis](#step-6---perform-the-final-cis-qtl-analysis)
-* [Step 7 - Performing the trans-QTL analysis](#step-7---perform-the-final-trans-qtl-analysis)
+* [Step 5 - Determining PCs to remove](#step-5---removing-principal-components)
+* [Step 6 - Performing the cis-QTL analysis](#step-6---perform-the-cis-qtl-analysis)
+* [Step 7 - Performing the trans-QTL analysis](#step-7---perform-the-trans-qtl-analysis)
 
 ##Definitions
 Througout the manual, references to different files/folders will be made. Here is an overview of these items:
@@ -333,7 +333,7 @@ Apart from QTL mapping results, the `--pcqtl` procedure will also produce new ph
 
 %%AFter the other things to do, fix Step6 and introduce step7%%
 
-##Step 6 - Perform the final QTL analysis
+##Step 6 - Perform the cis-QTL analysis
 In a single command, the final QTL mapping can be performed. Standard settings for both *cis*- and *trans*-QTL mapping are: HWEP > 0.0001, MAF > 0.05, and Call Rate > 0.95. For *cis*-QTL mapping, the maximum distance between the SNP and the middle of the probe is 250.000bp. For *trans*-QTL mapping, the minimum distance between the SNP and the middle of the probe equals 5.000.000bp. To control for multiple testing, we perform 10 permutations, thereby shuffling sample labels, to calculate the false discovery rate (FDR) at 0.05 for both the *cis*- and *trans*-analysis.
 
 ###Preparations
@@ -405,3 +405,5 @@ This section describes the binary output files generated using the `--binary` co
 |excludedSNPsBySNPProbeCombinationFilter.txt.gz|There are no gene expression probes located within 250.000bp of this SNP position.|
 |ProbeQCLog.txt.gz|This file describes which probes have been excluded from analysis.|
 |SNPQCLog.txt.gz|This file contains QC information for all tested SNPs, including MAF, HWE-pvalue and call-rate (which is always 1.0 for imputed SNPs).|
+
+##Step 7 - Perform the trans-QTL analysis
