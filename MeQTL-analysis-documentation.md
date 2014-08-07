@@ -209,9 +209,9 @@ java –jar eqtl-mapping-pipeline.jar --mode mixupmapper --in {genotypedir} --ou
 
 We want to test a subset of SNPs as testing a full 1000G imputed dataset will take a lot of time. To do so we can use [this snpfile](https://github.com/molgenis/systemsgenetics/raw/master/eqtl-mapping-pipeline/src/main/resources/cisSnps.txt.gz) and adding this flag: `--snps {snpfile}` (remember to use the full path).
 
-If your genotypes and/or methylation data includes more samples than those who are matched based on sample names, it is beneficial to test all possible combinations. This can be performed using the following command line switch `--testall`.
+If your genotypes and/or methylation data include more samples than those who are matched based on sample names, it is beneficial to test all possible combinations. This can be performed using the following command line switch `--testall`.
 
-If you are running the software in a cluster environment, you can specificy the number of threads to use (`nrthreads`) by appending the command above with the following command line switch `--threads nrthreads` (nrthreads should be an integer).
+If you are running the software in a cluster environment, you can specify the number of threads to use (`nrthreads`) by appending the command above with the following command line switch `--threads nrthreads` (nrthreads should be an integer).
 
 Note that the `--gte` flag is optional, and only applies if you are using a `genotypephenotypecoupling` file.
 
@@ -236,7 +236,7 @@ In the BestMatchPerGenotype.txt and BestMatchPerTrait.txt files, you can find th
 *   1st column = genotyped sample ID, or trait sample ID dependent on file chosen (see above)
 *	2nd column = trait sample originally linked to genotype sample ID in column 1, or genotype sample originally linked with trait sample in column 1
 *	3rd column = the MixupMapper Z-score for the link between the samples in column 1 and 2
-*	4rd column = best matching trait (for BestMatchPerGenotype.txt) or best matching genotype (for BestMatchPerTrait.txt)
+*	4th column = best matching trait (for BestMatchPerGenotype.txt) or best matching genotype (for BestMatchPerTrait.txt)
 *	5th column = the MixupMapper Z-score for the link between the samples in column 1 and 4
 *	6th column = this column determines whether the best matching trait or genotype is identical to the sample found in column 2
 
@@ -251,14 +251,14 @@ Sample4		Sample4		-3.892			Sample6		-12.263	true
 
 If you don't have any mix-ups you are done, otherwise you need to resolve or remove these mix-ups. Please check [this](https://https://github.com/molgenis/systemsgenetics/wiki/Resolving%20mixups) separate document for instructions on fixing mixups. 
 
-Always rerun the Sample Mix-up Mapper after removing or changing sample IDs and check if you actauly fix/removed mixups instead of creating more!
+Always rerun the Sample Mix-up Mapper after removing or changing sample IDs and check if you actauly fixed/removed mixups instead of creating more!
 
 ##Step 5 - Removing principal components
-Prior to QTL mapping, we would like to remove the first 25 components to increases power to detect *cis*- and *trans*-QTLs. Befor
-Because we have seen that some PCs explain genetic variation, we perform our analysis on data only adjusted for PCs which explain no genetic variation. To identify the PCs that have no genetic association, we perform a QTL mapping on the principal component eigenvector matrix (PCAOverSamplesEigenvectorsTransposed.txt.gz). We call PCs genetically associated when they have a FDR of 0 (thus selecting truly significantly affected components only). 
+Prior to QTL mapping, we would like to remove the first 25 components to increases power to detect *cis*- and *trans*-QTLs. 
+As we have seen that some PCs explain genetic variation, we perform our analysis on data only adjusted for PCs which explain no genetic variation. To identify the PCs that have no genetic association, we perform a QTL mapping on the principal component eigenvector matrix (PCAOverSamplesEigenvectorsTransposed.txt.gz). We call PCs genetically associated when they have a FDR of 0 (thus selecting truly significantly affected components only). 
 
 ###Preparations
-1. Note down the full path to your TriTyper genotype data directory. We will refer to this directory `genotypedir`. 
+1. Note down the full path to your TriTyper genotype data directory. We will refer to this directory as `genotypedir`. 
 2. Determine the full path of the trait data you want to use, this will be the file created in [step 3](#step-3---methylation-data-normalization) before PC correction. File name will end with "CovariatesRemoved.txt.gz". 
 3. (Optional) Locate your `genotypephenotypecoupling` if you have such a file. You can also use this file to test specific combinations of genotype and phenotype individuals. 
 4. Find a location on your hard drive to store the output. We will refer to this directory as `outputdir`.
@@ -274,16 +274,16 @@ java –jar eqtl-mapping-pipeline.jar --metamode nongeneticPcaCorrection --in {T
 Note that the `--gte` switch only applies if you want to use a `genotypephenotype` coupling file, like the `--snpselectionlist` this is also optional.
 
 ###Check your data
-After running the nongeneticPcaCorrection command, the `outdir` will contain the output of a full QTL mapping on the eigenvectors for your dataset. After this the programm checked for eigenvector QTLs with a FDR of 0, these components are skipped out on in the subsequent regression of the components from the data. The output of the pc correction is written in the same folder as the trait files are located. If everything has finished succesfully there should be a new file which ends on "25PCAsOverSamplesRemoved-GeneticVectorsNotRemoved.txt.gz". This is the traitfile which we are going to use in the subsequent cis-QTL mapping.
+After running the nongeneticPcaCorrection command, the `outdir` will contain the output of a full QTL mapping on the eigenvectors for your dataset. After this the programm checked for eigenvector QTLs with a FDR of 0, these components are skipped in the subsequent regression of the components from the data. The output of the pc correction is written in the same folder as the trait files are located. If the process has finished succesfully there should be a new file which ends on "25PCAsOverSamplesRemoved-GeneticVectorsNotRemoved.txt.gz". This is the traitfile which we are going to use in the subsequent cis-QTL mapping.
 
 %%Completly rewrite this%%MJ%
 ##Step 6 - Perform the cis-QTL analysis
-In a single command, the cis-QTL mapping can be performed. Standard settings for the *cis*-QTL mapping are: HWEP > 0.0001, MAF > 0.05, and Call Rate > 0.95. For *cis*-QTL mapping, the maximum distance between the SNP and the middle of the probe is 250.000bp. To control for multiple testing, we perform 10 permutations, thereby shuffling sample labels, to calculate the false discovery rate (FDR) at 0.05.
+The cis-QTL mapping can be performed in a single command. Standard settings for the *cis*-QTL mapping are: HWEP > 0.0001, MAF > 0.05, and Call Rate > 0.95. For *cis*-QTL mapping, the maximum distance between the SNP and the middle of the probe is 250.000bp. To control for multiple testing, we perform 10 permutations, thereby shuffling sample labels, to calculate the false discovery rate (FDR) at 0.05.
 
 ###Preparations
-1. Note down the full path to your TriTyper genotype data directory. We will refer to this directory `genotypedir`. 
+1. Note down the full path to your TriTyper genotype data directory. We will refer to this directory as `genotypedir`. 
 2. Determine the full path of the trait data you want to use, created in [step 5](#step-5---removing-principal-components).We will refer to this path as `traitfile`. 
-3. Locate your phenotype annotation file: `annotationfile`. Also note down the platform identifier `platformidentifier`.
+3. Locate your phenotype annotation file: `annotationfile`. Also note down the `platformidentifier`.
 4. (Optional) Locate your `genotypephenotypecoupling` if you have such a file. You can also use this file to test specific combinations of genotype and phenotype individuals. 
 5. Find a location on your hard drive to store the output. We will refer to this directory as `outputdir`.
 
@@ -295,7 +295,7 @@ The command needed to be issued for this *cis*-QTL analysis:
 java –jar eqtl-mapping-pipeline.jar --mode metaqtl --in {genotypedir} --out {outdir} --inexp traitfile --inexpplatform GPL13534 --inexpannot {annotationfile} --cis --binary --perm 10
 ```
 
-If you are running the software in a cluster or a multithreaded environment, you can specificy the number of threads to use (`nrthreads`) by appending the command above with the following command line switch `--threads nrthreads` (nrthreads should be an integer).
+If you are running the software in a cluster or a multithreaded environment, you can specify the number of threads to use (`nrthreads`) by appending the command above with the following command line switch `--threads nrthreads` (nrthreads should be an integer).
 
 Note that you should apply the `--gte` switch if you are using a `genotypephenotype` coupling file.
 
@@ -316,7 +316,7 @@ This section describes the binary output files generated using the `--binary` co
 |SNPQCLog.txt.gz|This file contains QC information for all tested SNPs, including MAF, HWE-pvalue and call-rate (which is always 1.0 for imputed SNPs).|
 |UsedSettings|This file the settings used for the meQTL mapping.|
 
-Please contact once you are done with these steps, to be able to upload the output of the cis-meQTL mapping.
+Please contact the contact persons once you are done with these steps, to be able to upload the output of the cis-meQTL mapping.
 
 
 ##Step 7 - Perform the trans-QTL analysis
