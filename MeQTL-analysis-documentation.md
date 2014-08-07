@@ -86,7 +86,7 @@ Comments in the script contain further descriptions of commands and information 
 3. Folder with the source code (created automatically);
 4. Folder with the annotation files (created automatically).
 
-After processing the data from the original .idat files using the 450K_DataProcessing pipeline to a'.txt' matrix with expression values. The methylation data is now ready to be used in step 3, please continue with pre-processing the genotype data.
+After processing the data from the original .idat files using the 450K_DataProcessing pipeline to a'.txt' matrix with methylation values. The methylation data is now ready to be used in step 3, please continue with pre-processing the genotype data.
 
 
 ##Step 2 - Preparation of genotype data
@@ -152,7 +152,7 @@ Now let's perform an additional normalization to normalize the methylation data 
 
 1. Quantile normalization
 2. Probe centering and scaling (Z-transformation): (Methylation<sub>Probe,Sample</sub> = Methylation<sub>Probe,Sample</sub> – MeanProbe) / Std.Dev.<sub>Probe</sub>
-3. Removal of covariates - Correct gene expression data for first 4 MDS of the GWAS data – to remove possible population stratification
+3. Removal of covariates - Correct gene methylation data for first 4 MDS of the GWAS data – to remove possible population stratification
 	* We run a Generalized Linear Model with the probes as dependent variables, and the GWAS MDS as orthogonal covariates. For the remainder of the analysis, we use the residuals of this model.*
 
 Run these steps using the following command:
@@ -164,11 +164,11 @@ For details on the covariate file [see](https://github.com/molgenis/systemsgenet
 
 After these steps a tab-separated gzipped plaintext file is created with an identical number of rows and columns as the input file. This means these files can subsequently be used during eQTL mapping.
 
-During this process we also calculate and output the first component. Please check this first components for outliers. If these are present please remove these samples from the subsequent analyses.
+During this process we also calculate and output the first component. Please check this first components for outliers. If these are present please remove these samples and repeat this step.
 
 
 ###Check your data
-Running the general normalization procedure yields a number of files in the directory of your `traitfile`, or in the `outdir` if you specified one. The default procedure will generate file suffixes listed below. Suffixes will be appended in the default order as described above. Selecting multiple normalization methods will add multiple suffixes. 
+Running the general normalization procedure yields a number of files in the directory of your `traitfile`, or in the `outdir` if you specified one. The default procedure will generate file suffixes listed below. Suffixes will be appended in the default order as described above. Selecting multiple normalization methods will add multiple suffixes. Please do not remove or replace ANY intermediate file as they can be used in subsequent steps.
  
 
 |Suffix|Description|
@@ -176,16 +176,16 @@ Running the general normalization procedure yields a number of files in the dire
 |**QuantileNormalized**|Quantile Normalized trait data.|
 |**ProbesCentered**|Probes were centered.|
 |**SamplesZTransformed**|Samples were Z-transformed.|
-|**CovariatesRemoved**|Gene expression was adjusted for covariates.|
-|**PCAOverSamplesEigenvalues**|Eigenvalues created during eigenvalue decomposition of the gene expression sample correlation matrix (created from the Quantile Normalized, Log2 Transformed, Z-transformed data)|
-|**PCAOverSamplesEigenvectors**|Eigenvectors created during eigenvalue decomposition of the gene expression sample correlation matrix (created from the Quantile Normalized, Log2 Transformed, Z-transformed data)|
+|**CovariatesRemoved**|Methylation data was adjusted for covariates.|
+|**PCAOverSamplesEigenvalues**|Eigenvalues created during eigenvalue decomposition of the methylation sample correlation matrix (created from the Quantile Normalized, Log2 Transformed, Z-transformed data)|
+|**PCAOverSamplesEigenvectors**|Eigenvectors created during eigenvalue decomposition of the methylation sample correlation matrix (created from the Quantile Normalized, Log2 Transformed, Z-transformed data)|
 |**PCAOverSamplesEigenvectorsTransposed**|Eigenvectors transposed|
 |**PCAOverSamplesPrincipalComponents**|Principal Components describing the sample correlation matrix (created from the Quantile Normalized, Log2 Transformed, Z-transformed data)|
-|**nPCAsOverSamplesRemoved**|Expression data, Quantile Normalized, Log2 Transformed, Z-transformed, with n Principal Components regressed out.|
+|**nPCAsOverSamplesRemoved**|Methylation data, Quantile Normalized, Log2 Transformed, Z-transformed, with n Principal Components regressed out.|
 
 
 ##Step 4 - MixupMapper
-We have shown in a paper published in Bioinformatics ([Westra et al.: *MixupMapper: correcting sample mix-ups in genome-wide datasets increases power to detect small genetic effects*](http://bioinformatics.oxfordjournals.org/content/27/15/2104)), that sample mix-ups often occur in genetical genomics datasets (i.e. datasets with both genotype and gene expression data). Therefore, we developed a method called *MixupMapper*, which is implemented in the QTL Mapping Pipeline. This program performs the following steps:
+We have shown in a paper published in Bioinformatics ([Westra et al.: *MixupMapper: correcting sample mix-ups in genome-wide datasets increases power to detect small genetic effects*](http://bioinformatics.oxfordjournals.org/content/27/15/2104)), that sample mix-ups often occur in genetical genomics datasets (i.e. datasets with both genotype and methylation data). Therefore, we developed a method called *MixupMapper*, which is implemented in the QTL Mapping Pipeline. This program performs the following steps:
 
 1. At first a *cis*-eQTL analysis is conducted on the dataset:
     -	using a 250 kb window between the SNP and the mid-probe position
@@ -216,7 +216,7 @@ If you are running the software in a cluster environment, you can specificy the 
 Note that the `--gte` flag is optional, and only applies if you are using a `genotypephenotypecoupling` file.
 
 ###Check your data
-*MixupMapper* is a two stage approach. As such, the default procedure creates two directories in the `outdir` you specified: *cis*-eQTLs and MixupMapping. Both folders contain a different set of output files, described below.
+*MixupMapper* is a two stage approach. As such, the default procedure creates two directories in the `outdir` you specified: *cis*-meQTLs and MixupMapping. Both folders contain a different set of output files, described below.
 
 ####*cis*-eQTLs directory
 This directory contains output from a default *cis*-eQTL mapping approach. However we are not interested in this folder, these files are just necessary to create the actual mixupmapping output which can be found in the MixupMapping directory.
@@ -226,7 +226,7 @@ This directory contains output from a default *cis*-eQTL mapping approach. Howev
 
 |File|Description|
 |----|-----------|
-|Heatmap.pdf|Visualization of overall Z-scores per assessed pair of samples. The genotyped samples are plotted on the X-axis, and the gene expression samples are plotted on the Y-axis. The brightness of each box corresponds to the height of the overall Z-score, with lower values having brighter colours. Samples are sorted alphabetically on both axes.|
+|Heatmap.pdf|Visualization of overall Z-scores per assessed pair of samples. The genotyped samples are plotted on the X-axis, and the methylation samples are plotted on the Y-axis. The brightness of each box corresponds to the height of the overall Z-score, with lower values having brighter colours. Samples are sorted alphabetically on both axes.|
 |BestMatchPerGenotype.txt|This file shows the best matching trait samples per genotype: the result matrix (MixupMapperScores.txt) is not symmetrical. As such, scanning for the best sample per genotype may yield other results than scanning for the best sample per trait.|
 |BestMatchPerTrait.txt|This file shows the best matching genotype sample per trait sample.|
 |MixupMapperScores.txt|A matrix showing the scores per pair of samples (combinations of traits and genotypes). |
@@ -253,51 +253,30 @@ If you don't have any mix-ups you are done, otherwise you need to resolve or rem
 
 Always rerun the Sample Mix-up Mapper after removing or changing sample IDs and check if you actauly fix/removed mixups instead of creating more!
 
-%%Completly rewrite this%%MJ%
 ##Step 5 - Removing principal components
-Prior to QTL mapping, we would like to remove the first 25 components to increases power to detect *cis*- and *trans*-QTLs. For each PC removing step (during normalization), this method runs both *cis*- and *trans*-QTLs mapping to be sure that we do not remove components (to refresh your memory: [Step 3 - Phenotype data normalization](#step-3---methylation-data- normalization)). 
-
-1. To be able to determine the optimum number of PCs to remove, and to reduce calculation time, we ordinarily run the *cis*-analysis on a selection of about 300.000 SNPs (Illumina HumanHap 300K content) and the *trans*-analysis on a selection of about 5.000 SNPs (content of the GWAS database: Genome.gov/GWAS/). However, other selections of SNPs can be used as well as detailed below. At the end of the analyses, the program will produce a list with the number of significant *cis*- and *trans*-QTLs, for each increment of PC removal. Based on this list, a table will be created showing the optimum number of PCs to remove. **This analysis is optional**.
-2. Because we have seen that some PCs explain genetic variation, we perform an additional analysis to only adjust for PCs that have no genetic association. To identify the PCs that have no genetic association, we perform a QTL mapping on the principal component eigenvector matrix (PCAOverSamplesEigenvectorsTransposed.txt.gz). We call PCs genetically associated when they have a FDR of 0 (thus selecting truly significantly affected components only). Subsequently, we repeat the *cis*- and *trans*-QTL analyses, although this time we do not remove PCs that are genetically associated. Additionally, this second step also writes new PC Corrected phenotype files, although this time, excluding those compontents with a genetic association.
+Prior to QTL mapping, we would like to remove the first 25 components to increases power to detect *cis*- and *trans*-QTLs. Befor
+Because we have seen that some PCs explain genetic variation, we perform our analysis on data only adjusted for PCs which explain no genetic variation. To identify the PCs that have no genetic association, we perform a QTL mapping on the principal component eigenvector matrix (PCAOverSamplesEigenvectorsTransposed.txt.gz). We call PCs genetically associated when they have a FDR of 0 (thus selecting truly significantly affected components only). 
 
 ###Preparations
 1. Note down the full path to your TriTyper genotype data directory. We will refer to this directory `genotypedir`. 
-2. Determine the full path of the trait data you want to use, and make sure this data is normalized (e.g. use Quantile Normalized, Log<sub>2</sub> transformed Illumina gene expression data). We will refer to this path as `traitfile`. 
-3. Locate your phenotype annotation file: `annotationfile`. Also note down the platform identifier `platformidentifier`.
-4. (Optional) Locate your `genotypephenotypecoupling` if you have such a file. You can also use this file to test specific combinations of genotype and phenotype individuals. 
-5. Find a location on your hard drive to store the output. We will refer to this directory as `outputdir`.
-6. Create (or download) a list of SNPs to use for the *cis*- and *trans*-QTL analyses, and save this in (a) text-file(s). Use a single column, and one line per SNP identifier. We will refer to these files as `cissnpfile` and `transsnpfile`. As with *MixupMapper*, SNPs will only be tested with a minor allele frequency of > 0.05, a Hardy-Weinberg P-value > 0.001 and a call-rate > 0.95. Examples of these files can be found here: [resources](https://github.com/molgenis/systemsgenetics/wiki/MeQTL-mapping-documentation/src/main/resources)
+2. Determine the full path of the trait data you want to use, this will be the file created in step 3 before PC correction. File name will end with "CovariatesRemoved.txt.gz". 
+3. (Optional) Locate your `genotypephenotypecoupling` if you have such a file. You can also use this file to test specific combinations of genotype and phenotype individuals. 
+4. Find a location on your hard drive to store the output. We will refer to this directory as `outputdir`.
+5. (Optional) Download a list of SNPs to use for the [analysis](https://github.com/molgenis/systemsgenetics/raw/master/eqtl-mapping-pipeline/src/main/resources/cisSnps.txt.gz). As with *MixupMapper*, SNPs will only be tested with a minor allele frequency of > 0.05, a Hardy-Weinberg P-value > 0.001 and a call-rate > 0.95. Examples of these files can be found here: [resources](https://github.com/molgenis/systemsgenetics/wiki/MeQTL-mapping-documentation/src/main/resources)
 
 ###Commands to be issued
-To run the analysis, not taking into account the genetic association of PCs with SNPs, use the following command:
+To run the mapping on the eigenvectors and to subsequently remove the PCs which are not under genetic control, use the following command:
 
 ```
-java –jar eqtl-mapping-pipeline.jar --mode pcaoptimum --in genotypedir --out outdir --inexp traitfile --inexpplatform platformidentifier --inexpannot annotationfile --gte genotypephenotypecoupling --cissnps cissnpfile --transsnps transsnpfile
+java –jar eqtl-mapping-pipeline.jar --metamode nongeneticPcaCorrection --in {TriTyper location}  --inexp {traitfile} (--gte {gtefile}) --out {outdir} --adjustPCA --stepsizepcaremoval 25 --maxnrpcaremoved 25 (--snpselectionlist {snpselectionfile})
 ```
 
-If you want to run this analysis specifically for *cis*-QTLs, you can omit the `--transsnps transsnpfile` part of the command. Conversely, if you only want to run the *trans*-QTL analysis, you can omit the `--cissnps cissnpfile` part of the command.
-
-To run the same analysis, taking the genetic association of PCs with SNPs into account (and to create the phenotype files that have been corrected with this approach), append the command above with the command line switch `--pcqtl`. 
-
-If you are running the software in a cluster environment, you can specificy the number of threads to use (`nrthreads`) by appending the command above with the following command line switch `--threads nrthreads` (nrthreads should be an integer).
-
-By default, the software uses 10 permutations to determine the False Discovery Rate (FDR) p-value threshold during the *cis*-eQTL mapping step. If you want to change the number of permutations (`nrperm`), you can append the command above with the following command line switch `--perm nrperm` (nrperm should be an integer).
-
-Note that the `--gte` switch only applies if you are using a `genotypephenotype` coupling file.
+Note that the `--gte` switch only applies if you want to use a `genotypephenotype` coupling file, like the `--snpselectionlist` this is also optional.
 
 ###Check your data
-After running the pcaoptimum command (both variants), the `outdir` will contain a number of directories from the performed QTL analyse. These folders will be named **Cis-nPCAsRemoved-GeneticVectorsNotRemoved** and **Trans-nPCAsRemoved-GeneticVectorsNotRemoved** (one folder per iteration of n PCs removed). The contents of these directories are detailed here: [QTL Mapping output - Text mode](https://github.com/molgenis/systemsgenetics/wiki/MeQTL-mapping-documentation#qtl-mapping-output---text-mode). If you have run the `--pcqtl` variant of this method, an additional folder will be created in the `outdir`, containing the QTL mapping on the PC eigenvectors. 
+After running the nongeneticPcaCorrection command, the `outdir` will contain the output of a full QTL mapping on the eigenvectors for your dataset. After this the programm checked for eigenvector QTLs with a FDR of 0, these components are skipped out on in the subsequent regression of the components from the data. The output of the pc correction is written in the same folder as the trait files are located. If everything has finished succesfully there should be a new file which ends on "25PCAsOverSamplesRemoved-GeneticVectorsNotRemoved.txt.gz". This is the traitfile which we are going to use in the subsequent cis-QTL mapping.
 
-Additionally, at the end of the analyses, the program produces a table with the number of significant *cis*- and *trans*-QTLs for each increment of PC removal, the number of shared QTLs, and the number of QTLs with a different allelic direction compared to the number of detected QTLs using your input `traitfile` (this output will be printed on your screen). 
-
-Furthermore, the program will produce a number of scatterplots in the `outdir` (x-axis: z-score for eQTLs after number of PCs removed, y-axis: z-score of eQTLs when 0 PCs removed) and some summary files. In excel, you can easily plot those PCA optimum numbers for both analyzes. 
-
-Apart from QTL mapping results, the `--pcqtl` procedure will also produce new phenotype files in the same directory as your initial `traitfile`. These files have the suffix **-GeneticVectorsNotRemoved.txt.gz**. The format of these files is identical to the format of the input `traitfile` and can subsequently be used for QTL mapping.
-
-%%Completly rewrite this%%
-
-%%AFter the other things to do, fix Step6 and introduce step7%%
-
+%%Completly rewrite this%%MJ%
 ##Step 6 - Perform the cis-QTL analysis
 In a single command, the final QTL mapping can be performed. Standard settings for both *cis*- and *trans*-QTL mapping are: HWEP > 0.0001, MAF > 0.05, and Call Rate > 0.95. For *cis*-QTL mapping, the maximum distance between the SNP and the middle of the probe is 250.000bp. For *trans*-QTL mapping, the minimum distance between the SNP and the middle of the probe equals 5.000.000bp. To control for multiple testing, we perform 10 permutations, thereby shuffling sample labels, to calculate the false discovery rate (FDR) at 0.05 for both the *cis*- and *trans*-analysis.
 
