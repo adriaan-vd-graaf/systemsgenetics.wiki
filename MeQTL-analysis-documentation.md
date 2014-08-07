@@ -122,21 +122,21 @@ You can calculate it using the following command:
 This file will have as many rows as there are unique pairs of individuals in the sample. For large samples with thousands of individuals, this file will take a considerable time to generate. 
 
 ###Convert data to the TriTyper fileformat.
-For the QTL mapping we need to data to  be in TriTyper format. Using [GenotypeHarmonizer](https://github.com/molgenis/systemsgenetics/wiki/Genotype%20Harmonizer%20Download) one can harmonize and convert genotype formats. In this step we will directly harmonize, filter and convert the genotype data. The data is harmonized to all be matched to the [GIANT release of 1000G](ftp://share.sph.umich.edu/1000genomes/fullProject/2012.03.14/GIANT.phase1_release_v3.20101123.snps_indels_svs.genotypes.refpanel.ALL.vcf.gz.tgz). You can either run this step per CHR, or for all chromosomes at once.
+For the QTL mapping the data needs to be in TriTyper format. Using [GenotypeHarmonizer](https://github.com/molgenis/systemsgenetics/wiki/Genotype%20Harmonizer%20Download) one can harmonize and convert genotype formats. In this step we will directly harmonize, filter and convert the genotype data. The data is harmonized to be matched to the [GIANT release of 1000G](ftp://share.sph.umich.edu/1000genomes/fullProject/2012.03.14/GIANT.phase1_release_v3.20101123.snps_indels_svs.genotypes.refpanel.ALL.vcf.gz.tgz). You can either run this step per each chromosome separately or for all chromosomes at once.
 
 `java -jar ./GenotypeHarmonizer.jar -i {locationOfInputData} -I {InputType} -o{Outputlocation} -O TRITYPER -r {locationOf100G-GaintVcfs} --refType VCF_FOLDER --update-id --keep -cf 0.95 -hf 0.0001 -mf 0.05`
 
-Input arguments: `-i` location of the input data, `-I` input type, `-o` output location, `-O` output type TRITYPER, `-r` location of the refference data, `--refType` is the reference data, `-cf` is used for the callrate filter, `-hf` is used for the hardy weinberg equilibrium threshold,`-mf` is used for minor allel frequency threshold. See the Genotype Harmonization manual for further [details](https://github.com/molgenis/systemsgenetics/wiki/Genotype-Harmonizer#arguments-overview) on the input flags.
+Input arguments: `-i` location of the input data, `-I` input type, `-o` output location, `-O` output type TRITYPER, `-r` location of the reference data, `--refType` is the reference data, `-cf` is used for the callrate filter, `-hf` is used for the Hardy-Weinberg equilibrium threshold,`-mf` is used for minor allele frequency threshold. See the Genotype Harmonization manual for further [details](https://github.com/molgenis/systemsgenetics/wiki/Genotype-Harmonizer#arguments-overview) on the input flags.
 
-**Check and send the log(s) of Genotype Harmonizer!**
+**Check and send the log(s) of Genotype Harmonizer to the contact persons!**
 
-If you ran the GH per chromosome you now need to merge all TriTyper folders per CHR to one TriTyper folder containig data from all chromosomes. By using the following command you merge the individual TriTyper folders.
+If you ran the GenotypeHarmonizer per chromosome you now need to merge all TriTyper folders per chromosome to one TriTyper folder containig data from all chromosomes. By using the following command you merge the individual TriTyper folders.
 
 `java -jar ./eqtl-mapping-pipeline.jar --imputationtool --mode concat --in {folder1;folder2;folder3;ETC} --out {OutputFolder} `
  
 Input arguments:`--in` is a semicolon-separated list of input TriTyper Folders with information per chromosome, `--out` is the output location of the merged TriTyper data.
 
-You now have your genotype and methylation data ready to go!
+Great! You now have your genotype and methylation data ready to go!
 
 #File Checklist
 Before continuing, now is a good time to check whether your files are in the correct format and whether you have all the required files ready. Please check the following:
@@ -160,15 +160,15 @@ Run these steps using the following command:
 ```
 java –jar eqtl-mapping-pipeline.jar --mode normalize --in traitfile --out outdir --qqnorm --centerscale --adjustcovariates --cov {covariatefile} --adjustPCA --maxnrpcaremoved 1 --stepsizepcaremoval 1
 ```
-For details on the covariate file [see](https://github.com/molgenis/systemsgenetics/wiki/File%20descriptions#phenotype-file-covariate-file), in this case the PLINK MDS matrix needs to be transposed, the  "FID" and "SOL" row needs to be removed and make sure the "IID" row is the top row and has the same names for the samples as your methylation data.
+For details on the covariate file [see this link](https://github.com/molgenis/systemsgenetics/wiki/File%20descriptions#phenotype-file-covariate-file). In this case the PLINK MDS matrix needs to be transposed, the  "FID" and "SOL" rows need to be removed and make sure the "IID" row is the top row and has the same names for the samples as your methylation data.
 
 After these steps a tab-separated gzipped plaintext file is created with an identical number of rows and columns as the input file. This means these files can subsequently be used during eQTL mapping.
 
-During this process we also calculate and output the first component. Please check this first components for outliers. If these are present please remove these samples and repeat this step.
+During this process we also calculate and output the first component. Please check this first component for outliers. If these are present please remove these samples and repeat this step.
 
 
 ###Check your data
-Running the general normalization procedure yields a number of files in the directory of your `traitfile`, or in the `outdir` if you specified one. The default procedure will generate file suffixes listed below. Suffixes will be appended in the default order as described above. Selecting multiple normalization methods will add multiple suffixes. Please do not remove or replace ANY intermediate file as they can be used in subsequent steps.
+Running the general normalization procedure yields a number of files in the directory of your `traitfile`, or in the `outdir` if you specified one. The default procedure will generate file suffixes listed below. Suffixes will be appended in the default order as described above. Selecting multiple normalization methods will add multiple suffixes. Please do not remove or replace ANY intermediate files as they may be used in subsequent steps.
  
 
 |Suffix|Description|
@@ -194,9 +194,9 @@ We have shown in a paper published in Bioinformatics ([Westra et al.: *MixupMapp
 For details how this exactly works, please have a look at the paper. 
 
 ###Preparations/variables
-1. Note down the full path to your TriTyper genotype data directory. We will refer to this directory `genotypedir`. 
+1. Note down the full path to your TriTyper genotype data directory. We will refer to this directory as `genotypedir`. 
 2. Determine the full path of the methylation data produced in step 3. We will refer to this path as `traitfile`. 
-3. Locate your annotation file: `annotationfile`. Also note down the platform identifier `platformidentifier`, which will be GPL13534 for the methylation 450K array.
+3. Locate your `annotationfile`. Also note down the `platformidentifier`, which will be GPL13534 for the methylation 450K array.
 4. (Optional) Locate your `genotypemethylationcoupling` if you have such a file. You can also use this file to test specific combinations of genotype and phenotype individuals. 
 5. Find a location on your hard drive to store the output. We will refer to this directory as `outputdir`.
 
