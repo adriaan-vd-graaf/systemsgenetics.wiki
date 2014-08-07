@@ -304,17 +304,19 @@ This section describes the binary output files generated using the `--binary` co
 
 |File|Description|
 |-----|----------|
-|Dataset.dat|This file contains the basic description of the tested probes: chromosome, chromosome position, probename and gene symbol. This file defines the order of probes in the ZscoreMatrix described below.|
-|Dataset.SNPSummary.dat|This file contains basic information on the tested SNPs: chromosome, chromosome position, minor allele frequency, HWE, call-rate, minor allele, the assessed allele, the number of samples for which there were genotypes available, and the position in the ZscoreMatrix|
-|Dataset.ZscoreMatrix.dat|This file contains a matrix the size of the number of probes in Dataset.ProbeSummary x Dataset.SnpSummary. The binary contents (1 floating point value per probe) are gzipped per SNP, which makes fast random access possible.|
-|Dataset-PermutationRound-n.SNPSummary.dat|SNP Summary for the permuted data analysis|
-|Dataset-PermutationRound-n.ZScoreMatrix.dat|Zscore matrix for the permuted data analysis|
+|Dataset.dat|Zscore matrix for the data analysis.|
+|Dataset-ColNames.txt.gz|Column names for the Zscore matrix.|
+|Dataset-RowNames.txt.gz|Row names for the Zscore matrix.|
+|Dataset-PermutationRound-n.dat|Zscore matrix for the permuted data analysis|
+|Dataset-PermutationRound-n-ColNames.txt|Column names for the permuted Zscore matrix.|
+|Dataset-PermutationRound-n-RowNames.txt|Row names for the permuted Zscore matrix.|
 |excludedSNPsBySNPFilter.txt.gz|These SNPs are excluded by the user.|
 |excludedSNPsBySNPProbeCombinationFilter.txt.gz|There are no gene expression probes located within 250.000bp of this SNP position.|
 |ProbeQCLog.txt.gz|This file describes which probes have been excluded from analysis.|
 |SNPQCLog.txt.gz|This file contains QC information for all tested SNPs, including MAF, HWE-pvalue and call-rate (which is always 1.0 for imputed SNPs).|
+|UsedSettings|This file the settings used for the meQTL mapping.|
 
-Please contact 
+Please contact once you are done with these steps, to be able to upload the output of the cis-meQTL mapping.
 
 
 ##Step 7 - Perform the trans-QTL analysis
