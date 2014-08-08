@@ -19,7 +19,7 @@ java -jar eqtl-mapping-pipeline.jar --mode metaqtl --inexp /path/to/traitfile.tx
 ###Java Virtual Machine
 Our QTL mapping software is written in Java, which makes the software both fast and portable across multiple operating systems. Executing a java program is similar to executing a normal program or app, although there are some considerations:
 
-* QTL mapping heavily relies on available memory. Make sure your machine is 64-bit and has lots of memory installed (at least 40Gb). 
+* QTL mapping heavily relies on available memory. Make sure your machine is 64-bit and has lots of memory installed (at least 20Gb). 
 
 * Please make sure your version of java is up-to-date. Use at least the 64-bit version of Java version 6 (also called version 1.6.0). The software should also work on version 7 and higher. If you are running on Windows, you can download the so-called Java Runtime Environment (JRE) from: http://www.java.com. If you are running Linux, the virtual machine may be present in the proprietary section of your package manager, or may be available via http://www.java.com.
 
