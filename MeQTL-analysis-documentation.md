@@ -162,7 +162,7 @@ java –jar eqtl-mapping-pipeline.jar --mode normalize --in traitfile --out outd
 ```
 For details on the covariate file [see this link](https://github.com/molgenis/systemsgenetics/wiki/File%20descriptions#phenotype-file-covariate-file). In this case the PLINK MDS matrix needs to be transposed, the  "FID" and "SOL" rows need to be removed and make sure the "IID" row is the top row and has the same names for the samples as your methylation data.
 
-After these steps a tab-separated gzipped plaintext file is created with an identical number of rows and columns as the input file. This means these files can subsequently be used during eQTL mapping.
+After these steps a tab-separated gzipped plaintext file is created with an identical number of rows and columns as the input file. This means these files can subsequently be used during meQTL mapping.
 
 During this process we also calculate and output the first component. Please check this first component for outliers. If these are present please remove these samples and repeat this step.
 
@@ -187,7 +187,7 @@ Running the general normalization procedure yields a number of files in the dire
 ##Step 4 - MixupMapper
 We have shown in a paper published in Bioinformatics ([Westra et al.: *MixupMapper: correcting sample mix-ups in genome-wide datasets increases power to detect small genetic effects*](http://bioinformatics.oxfordjournals.org/content/27/15/2104)), that sample mix-ups often occur in genetical genomics datasets (i.e. datasets with both genotype and methylation data). Therefore, we developed a method called *MixupMapper*, which is implemented in the QTL Mapping Pipeline. This program performs the following steps:
 
-1. At first a *cis*-eQTL analysis is conducted on the dataset:
+1. At first a *cis*-meQTL analysis is conducted on the dataset:
     -	using a 250 kb window between the SNP and the mid-probe position
     -	performing 10 permutations to control the false discovery rate (FDR) at 0.05
 2. Calculate how well the methylation data matches the genotype data. 
@@ -218,8 +218,8 @@ Note that the `--gte`, `--threads` and `--snps` flags are optional, `--gte` only
 ###Check your data
 *MixupMapper* is a two stage approach. As such, the default procedure creates two directories in the `outdir` you specified: *cis*-meQTLs and MixupMapping. Both folders contain a different set of output files, described below.
 
-####*cis*-eQTLs directory
-This directory contains output from a default *cis*-eQTL mapping approach. However we are not interested in this folder, these files are just necessary to create the actual mixupmapping output which can be found in the MixupMapping directory.
+####*cis*-meQTLs directory
+This directory contains output from a default *cis*-meQTL mapping approach. However we are not interested in this folder, these files are just necessary to create the actual mixupmapping output which can be found in the MixupMapping directory.
 
 ####MixupMapping directory
 
@@ -274,7 +274,7 @@ java –jar eqtl-mapping-pipeline.jar --metamode nongeneticPcaCorrection --in {T
 Note that the `--gte` switch only applies if you want to use a `genotypephenotype` coupling file, like the `--snpselectionlist` this is also optional.
 
 ###Check your data
-After running the nongeneticPcaCorrection command, the `outdir` will contain the output of a full QTL mapping on the eigenvectors for your dataset. At the location of your input expression data the program has written a new PC corrected methylation file, which was corrected for all components but the once under genetic control (FDR 0). So if the process has finished succesfully there should be a new file which ends on "25PCAsOverSamplesRemoved-GeneticVectorsNotRemoved.txt.gz". This is the traitfile which we are going to use in the subsequent cis-QTL mapping.
+After running the nongeneticPcaCorrection command, the `outdir` will contain the output of a full QTL mapping on the eigenvectors for your dataset. At the location of your input methylation data the program has written a new PC corrected methylation file, which was corrected for all components but the once under genetic control (FDR 0). So if the process has finished succesfully there should be a new file which ends on "25PCAsOverSamplesRemoved-GeneticVectorsNotRemoved.txt.gz". This is the traitfile which we are going to use in the subsequent cis-QTL mapping.
 
 ##Step 6 - Perform the cis-QTL analysis
 The cis-QTL mapping can be performed in a single command. Standard settings for the *cis*-QTL mapping are: HWEP > 0.0001, MAF > 0.05, and Call Rate > 0.95. For *cis*-QTL mapping, the maximum distance between the SNP and the middle of the probe is 250.000bp. To control for multiple testing, we perform 10 permutations, thereby shuffling sample labels, to calculate the false discovery rate (FDR) controled at 0.05.
@@ -310,7 +310,7 @@ This section describes the binary output files generated using the `--binary` co
 |Dataset-PermutationRound-n-ColNames.txt|Column names for the permuted Zscore matrix.|
 |Dataset-PermutationRound-n-RowNames.txt|Row names for the permuted Zscore matrix.|
 |excludedSNPsBySNPFilter.txt.gz|These SNPs are excluded by the user.|
-|excludedSNPsBySNPProbeCombinationFilter.txt.gz|There are no gene expression probes located within 250.000bp of this SNP position.|
+|excludedSNPsBySNPProbeCombinationFilter.txt.gz|There are no gene methylation probes located within 250.000bp of this SNP position.|
 |ProbeQCLog.txt.gz|This file describes which probes have been excluded from analysis.|
 |SNPQCLog.txt.gz|This file contains QC information for all tested SNPs, including MAF, HWE-pvalue and call-rate (which is always 1.0 for imputed SNPs).|
 |UsedSettings|This file the settings used for the meQTL mapping.|
