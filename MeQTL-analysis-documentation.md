@@ -2,7 +2,7 @@
 This is the cookbook for performing the meQTL analysis. This cookbook illustrates only a part of the capabilities of our software. See for other options the other parts of the [wiki](https://github.com/molgenis/systemsgenetics/wiki/Additional%20analyhttps://github.com/molgenis/systemsgenetics/wiki).
 
 ##Questions or suggestions?
-You can contact the authors of this software at westra.harmjan&nbsp;@&nbsp;gmail.com, bonder.m.j&nbsp;@&nbsp;gmail.com or lude&nbsp;@&nbsp;ludesign.nl for questions or suggestions regarding the software or the manual. This manual was written in cooperation with Natalia Tsernikova, Marjolein Peters and Joyce van Meurs.
+You can contact the authors of this manual and software at natalia.tsernikova&nbsp;@&nbsp;gmail.com, bonder.m.j&nbsp;@&nbsp;gmail.com, westra.harmjan&nbsp;@&nbsp;gmail.com, dashazhernakova&nbsp;@&nbsp;gmail.com or lude&nbsp;@&nbsp;ludesign.nl for questions or suggestions regarding the software or the manual. This manual was written in cooperation with Marjolein Peters and Joyce van Meurs.
 
 ##Manual contents
 
@@ -38,7 +38,7 @@ NB: make sure to download `eqtl-mapping-pipeline-1.2.*-SNAPSHOT-dist.zip` or
 Please note that this manual refers to eqtl-mapping-pipeline.jar, while the name of the package described above may be different (because of different version numbers etc).
 
 ##Before you start
-In this manual we assume that you have basic knowledge on how to work with the java Virtual Machine (VM) and the command line. If you are not sure, please have a look at our [introduction page](https://github.com/molgenis/systemsgenetics/wiki/CommandlineBasics). Please check the information about the java VM and the memory options necessary for the pipeline in all cases!
+In this manual we assume that you have basic knowledge on how to work with the java Virtual Machine (VM) and the command line. If you are not sure, please have a look at our [introduction page](https://github.com/molgenis/systemsgenetics/wiki/CommandlineBasics). Please check the information about the [Java VM](https://github.com/molgenis/systemsgenetics/wiki/CommandlineBasics#java-virtual-machine) and the memory options necessary for the pipeline in all cases!
 
 ###General information about the software
 * The QTL mapping pipeline is a command line program. In order to help the user, an overview of available switch options is displayed when a command is incomplete or incorrect. Furthermore, each mode of the program also has its own overview of available switches with a short description of their functionality. For example, ```java –jar eqtl-mapping-pipeline.jar``` produces a list of available modes, while each individual mode gives information how to use it.
@@ -190,12 +190,12 @@ We have shown in a paper published in Bioinformatics ([Westra et al.: *MixupMapp
 1. At first a *cis*-eQTL analysis is conducted on the dataset:
     -	using a 250 kb window between the SNP and the mid-probe position
     -	performing 10 permutations to control the false discovery rate (FDR) at 0.05
-2. Calculate how well the methylation data matches the genotype array. 
+2. Calculate how well the methylation data matches the genotype data. 
 For details how this exactly works, please have a look at the paper. 
 
 ###Preparations/variables
 1. Note down the full path to your TriTyper genotype data directory. We will refer to this directory as `genotypedir`. 
-2. Determine the full path of the methylation data produced in step 3. We will refer to this path as `traitfile`. 
+2. Determine the full path of the methylation data produced in step 3, the file ending with "CovariatesRemoved.txt.gz". We will refer to this path as `traitfile`. 
 3. Locate your `annotationfile`. Also note down the `platformidentifier`, which will be GPL13534 for the methylation 450K array.
 4. (Optional) Locate your `genotypemethylationcoupling` if you have such a file. You can also use this file to test specific combinations of genotype and phenotype individuals. 
 5. Find a location on your hard drive to store the output. We will refer to this directory as `outputdir`.
@@ -213,7 +213,7 @@ If your genotypes and/or methylation data include more samples than those who ar
 
 If you are running the software in a cluster environment, you can specify the number of threads to use (`nrthreads`) by appending the command above with the following command line switch `--threads nrthreads` (nrthreads should be an integer).
 
-Note that the `--gte` flag is optional, and only applies if you are using a `genotypephenotypecoupling` file.
+Note that the `--gte`, `--threads` and `--snps` flags are optional, `--gte` only applies if you are using a `genotypephenotypecoupling` file.
 
 ###Check your data
 *MixupMapper* is a two stage approach. As such, the default procedure creates two directories in the `outdir` you specified: *cis*-meQTLs and MixupMapping. Both folders contain a different set of output files, described below.
@@ -245,11 +245,11 @@ In the BestMatchPerGenotype.txt and BestMatchPerTrait.txt files, you can find th
 Trait   OriginalLinkedGenotype  OriginalLinkedGenotypeScore     BestMatchingGenotype    BestMatchingGenotypeScore       Mixup
 Sample1		Sample1		-11.357			Sample1		-11.357	false
 Sample2		Sample2		-15.232			Sample2		-15.232	false
-Sample3		Sample3		-3.774			Sample5		-6.341	true
-Sample4		Sample4		-3.892			Sample6		-12.263	true
+Sample3		Sample3		-3.774			Sample4		-6.341	true
+Sample4		Sample4		-3.892			Sample3		-12.263	true
 </pre>
 
-If you don't have any mix-ups you are done, otherwise you need to resolve or remove these mix-ups. Please check [this](https://https://github.com/molgenis/systemsgenetics/wiki/Resolving%20mixups) separate document for instructions on fixing mixups. 
+In case of the example there are two mixups indentified. If you don't have any mix-ups you are done, otherwise you need to resolve or remove these mix-ups. Please check [this](https://https://github.com/molgenis/systemsgenetics/wiki/Resolving%20mixups) separate document for instructions on fixing mixups. 
 
 Always rerun the Sample Mix-up Mapper after removing or changing sample IDs and check if you actauly fixed/removed mixups instead of creating more!
 
@@ -274,11 +274,10 @@ java –jar eqtl-mapping-pipeline.jar --metamode nongeneticPcaCorrection --in {T
 Note that the `--gte` switch only applies if you want to use a `genotypephenotype` coupling file, like the `--snpselectionlist` this is also optional.
 
 ###Check your data
-After running the nongeneticPcaCorrection command, the `outdir` will contain the output of a full QTL mapping on the eigenvectors for your dataset. After this the programm checked for eigenvector QTLs with a FDR of 0, these components are skipped in the subsequent regression of the components from the data. The output of the pc correction is written in the same folder as the trait files are located. If the process has finished succesfully there should be a new file which ends on "25PCAsOverSamplesRemoved-GeneticVectorsNotRemoved.txt.gz". This is the traitfile which we are going to use in the subsequent cis-QTL mapping.
+After running the nongeneticPcaCorrection command, the `outdir` will contain the output of a full QTL mapping on the eigenvectors for your dataset. At the location of your input expression data the program has written a new PC corrected methylation file, which was corrected for all components but the once under genetic control (FDR 0). So if the process has finished succesfully there should be a new file which ends on "25PCAsOverSamplesRemoved-GeneticVectorsNotRemoved.txt.gz". This is the traitfile which we are going to use in the subsequent cis-QTL mapping.
 
-%%Completly rewrite this%%MJ%
 ##Step 6 - Perform the cis-QTL analysis
-The cis-QTL mapping can be performed in a single command. Standard settings for the *cis*-QTL mapping are: HWEP > 0.0001, MAF > 0.05, and Call Rate > 0.95. For *cis*-QTL mapping, the maximum distance between the SNP and the middle of the probe is 250.000bp. To control for multiple testing, we perform 10 permutations, thereby shuffling sample labels, to calculate the false discovery rate (FDR) at 0.05.
+The cis-QTL mapping can be performed in a single command. Standard settings for the *cis*-QTL mapping are: HWEP > 0.0001, MAF > 0.05, and Call Rate > 0.95. For *cis*-QTL mapping, the maximum distance between the SNP and the middle of the probe is 250.000bp. To control for multiple testing, we perform 10 permutations, thereby shuffling sample labels, to calculate the false discovery rate (FDR) controled at 0.05.
 
 ###Preparations
 1. Note down the full path to your TriTyper genotype data directory. We will refer to this directory as `genotypedir`. 
