@@ -50,7 +50,7 @@ This is a step by step guide through the meQTL mapping process. Our general meth
 * [Step 1 - Preparation of methylation data](#step-1---preparation-of-methylation-data)
 * [Step 2 - Preparation of genotype data](#step-2---preparation-of-genotype-data)
 * [File Checklist](#file-checklist)
-* [Step 3 - Methylation normalization](#step-3---methylation-data-normalization)
+* [Step 3 - Methylation data normalization](#step-3---methylation-data-normalization)
 * [Step 4 - MixupMapper](#step-4---mixupmapper)
 * [Step 5 - Determining PCs to remove](#step-5---removing-principal-components)
 * [Step 6 - Performing the cis-QTL analysis](#step-6---perform-the-cis-qtl-analysis)
@@ -99,6 +99,8 @@ You can use a simple command using the PLINK tool to create a multidimensional s
 The command line will look like this:
 
 `plink --file mydata --read-genome plink.genome --cluster --mds-plot 4`
+
+This command expect two files: in this case, mydata.ped and mydata.map.
 
 This command takes a single parameter, the number of dimensions to be extracted, 4 in this case.
 
