@@ -100,7 +100,7 @@ The command line will look like this:
 
 `plink --file mydata --read-genome plink.genome --cluster --mds-plot 4`
 
-This command expect two files: in this case, mydata.ped and mydata.map.
+This command expects two files: in this case, mydata.ped and mydata.map.
 
 This command takes a single parameter, the number of dimensions to be extracted, 4 in this case.
 
