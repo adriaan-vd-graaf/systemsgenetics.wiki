@@ -1,5 +1,11 @@
 The [[Genotype Harmonizer]] releases can be downloaded here. On the bottom of the page there is also a link to the latest snap-shot version. Usage information can be found [here](Genotype Harmonizer)
 
+### Version 1.4.5 (28-08-2014)
+Some very minor improvements
+
+* [GenotypeHarmonizer-1.4.5-dist.zip](http://www.molgenis.org/downloads/GenotypeHarmonizer/GenotypeHarmonizer-1.4.5-dist.zip)
+* [GenotypeHarmonizer-1.4.5-dist.tar.gz](http://www.molgenis.org/downloads/GenotypeHarmonizer/GenotypeHarmonizer-1.4.5-dist.tar.gz)
+
 ### Version 1.4.1 (18-06-2014)
 New much faster VCF reader, fixed bug combining sample filter and MAF filter, improved logging of excluded and swapped SNPs
 
