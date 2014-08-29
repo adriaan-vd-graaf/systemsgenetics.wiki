@@ -13,7 +13,13 @@ You can run an ASE analysis using this command:
 
 `java -jar eqtl-mapping-pipeline.jar --mode ase` 
 
-and the options described below. If you run into problems please have look at this page: [Basic introduction to commandline](CommandlineBasics)
+and the options described below. 
+
+In the case of an out of memory exception you need to allocate more memory to java like this:
+
+`java -Xmx10g -Xms10g -jar eqtl-mapping-pipeline.jar --mode ase` 
+
+If you run into problems please have look at this page: [Basic introduction to commandline](CommandlineBasics)
 
 ### Using VCF files
 Before VCF files can be used they need to be compressed using bgzip and indexed with a tabix. This prevents having to read all data into memory yet still allows quick access.
