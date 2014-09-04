@@ -1,4 +1,4 @@
-This is the cookbook for performing the eQTL analysis. This software allows for eQTL mapping using linear models and direct meta-analysis of such data through weighted Z-score analysis. This cookbook illustrates only a part of the capabilities of our software. See for other options the other parts of the [wiki](https://github.com/molgenis/systemsgenetics/wiki/Additional%20analyhttps://github.com/molgenis/systemsgenetics/wiki).
+This is the cookbook for performing the eQTL analysis. This software allows for eQTL mapping using linear models and direct meta-analysis of such data through weighted Z-score analysis. This cookbook illustrates only a part of the capabilities of our software. See for other options the other parts of the [wiki](https://github.com/molgenis/systemsgenetics/wiki/Additional-analyses-and-advanced-settings).
 
 
 ##Questions or suggestions?
@@ -87,17 +87,21 @@ Use the GenomeStudio files of your expression arrays. **Note:** Please do not us
 
 
 ##Step 2 - Preparation of genotype data
-Our software is able to use both unimputed called genotypes, as well as imputed genotypes and their dosage values. The software, however, requires these files to be in [TriTyper](http://genenetwork.nl/wordpress/trityper/) format. We provide [Genotype Harmonizer](https://github.com/molgenis/systemsgenetics/wiki/Genotype-Harmonizer) to harmonize and convert your genotype files. However, we first need to calculate MDS components to correct the expression data for population stratification.
+Our software is able to use both unimputed called genotypes, as well as imputed genotypes and their dosage values. The software, however, requires these files to be in [TriTyper](https://github.com/molgenis/systemsgenetics/wiki/File%20descriptions#trityper-genotype-data) format. We provide [Genotype Harmonizer](https://github.com/molgenis/systemsgenetics/wiki/Genotype-Harmonizer) to harmonize and convert your genotype files. However, we first need to calculate MDS components to correct the expression data for population stratification.
 
 ###Correction for population stratification.
 
-You will need to correct the expression data for 4 MDS components during the gene expression normalization step. To obtain these MDS components, you can use a simple command using the PLINK tool to create a multidimensional scaling matrix. The command line will look like this:
+You will need to correct the expression data for 4 MDS components during the gene expression normalization step. First we need to get our data into the PLINK format, it is recommend to use the binary PLINK format and you should therefore have these files: mydata.bed, mydata.fam and mydata.bim. **Note** this step should be performed using the **non** imputed data. If you run into problems feel free to contact patrickdeelen@gmail.com for advice.
 
-`plink --file mydata --read-genome plink.genome --cluster --mds-plot 4`
+Because PLINK uses complete linkage agglomerative clustering, based on pairwise identity-by-state (IBS) distance we first need to execute this command:
 
-This command expects two files: in this case, mydata.ped and mydata.map.
+`plink --bfile mydata --genome` which creates the file plink.genome. 
 
-This command takes a single parameter, the number of dimensions to be extracted, 4 in this case.
+This file will have as many rows as there are unique pairs of individuals in the sample. For large samples with thousands of individuals, this file will take a considerable time to generate. 
+
+To obtain these MDS components, you can use a simple command using the PLINK tool to create a multidimensional scaling matrix. The command line will look like this:
+
+`plink --bfile mydata --read-genome plink.genome --cluster --mds-plot 4`
 
 This command creates the file plink.mds which contains one row per individual with the following fields:
 
@@ -111,18 +115,14 @@ This command creates the file plink.mds which contains one row per individual wi
 
 You can find more information on [PLINK website](http://pngu.mgh.harvard.edu/~purcell/plink/strat.shtml)
 
-NB! PLINK uses complete linkage agglomerative clustering, based on pairwise identity-by-state (IBS) distance. You can calculate it using the following command:
-
-`plink --file mydata --genome` which creates the file plink.genome. 
-
-This file will have as many rows as there are unique pairs of individuals in the sample. For large samples with thousands of individuals, this file will take a considerable time to generate. 
-
 ###Convert data to the TriTyper fileformat.
 For the eQTL mapping the data needs to be in TriTyper format. Using [GenotypeHarmonizer](https://github.com/molgenis/systemsgenetics/wiki/Genotype%20Harmonizer%20Download) one can harmonize and convert genotype formats. In this step we will directly harmonize, filter and convert the genotype data. The data is harmonized to be matched to the [GIANT release of 1000G](ftp://share.sph.umich.edu/1000genomes/fullProject/2012.03.14/GIANT.phase1_release_v3.20101123.snps_indels_svs.genotypes.refpanel.ALL.vcf.gz.tgz). You can either run this step per each chromosome separately or for all chromosomes at once.
 
-`java -jar ./GenotypeHarmonizer.jar -i {locationOfInputData} -I {InputType} -o {Outputlocation} -O TRITYPER -r {locationOf1000G-GiantVcfs} --refType VCF_FOLDER --update-id --keep -cf 0.95 -hf 0.0001 -mf 0.05`
+**Important** when you are using imputed genotypes make sure to use as an input format a file that contains the probabilities or dosages and not just genotype calls. In case of doubt please contact patrickdeelen@gmail.com
 
-Input arguments: `-i` location of the input data, `-I` input type, `-o` output location, `-O` output type TRITYPER, `-r` location of the reference data, `--refType` is the reference data, `-cf` is used for the callrate filter, `-hf` is used for the Hardy-Weinberg equilibrium threshold,`-mf` is used for minor allele frequency threshold. See the Genotype Harmonization manual for further [details](https://github.com/molgenis/systemsgenetics/wiki/Genotype-Harmonizer#arguments-overview) on the input flags. 
+`java -jar ./GenotypeHarmonizer.jar -i {locationOfInputData} -I {InputType} -o {Outputlocation} -O TRITYPER -r {locationOf1000G-GiantVcfs} --refType VCF_FOLDER --update-id -cf 0.95 -hf 0.0001 -mf 0.05`
+
+Input arguments: `-i` location of the input data, `-I` [input type](https://github.com/molgenis/systemsgenetics/wiki/Genotype-Harmonizer#--inputetype---reftype-options), `-o` output location, `-O` output type TRITYPER, `-r` location of the reference data, `--refType` is the reference data, `-cf` is used for the callrate filter, `-hf` is used for the Hardy-Weinberg equilibrium threshold,`-mf` is used for minor allele frequency threshold. See the Genotype Harmonization manual for further [details](https://github.com/molgenis/systemsgenetics/wiki/Genotype-Harmonizer#arguments-overview) on the input flags. 
 
 **Check and send the log(s) of Genotype Harmonizer to the contact persons!**
 
@@ -130,7 +130,7 @@ If you ran the GenotypeHarmonizer per chromosome you now need to merge all TriTy
 
 `java -jar ./eqtl-mapping-pipeline.jar --imputationtool --mode concat --in {folder1;folder2;folder3;ETC} --out {OutputFolder} `
  
-Input arguments:`--in` is a semicolon-separated list of input TriTyper folders with information per chromosome, `--out` is the output location of the merged TriTyper data.
+Input arguments:`--in` is a semicolon-separated list of input TriTyper folders with information per chromosome, `--out` is the output location of the merged TriTyper data. Note: in case of problems try putting quotes (`"`) around your list of input folders
 
 Great! You now have your genotype and expression data ready to go!
 
@@ -152,9 +152,9 @@ Our general normalization strategy for Illumina array-based expression data cons
 2. Log<sub>2</sub> transformation
 3. Probe centering and scaling (Z-transform): (Expression<sub>Probe,Sample</sub> = Expression<sub>Probe,Sample</sub> – MeanProbe) / Std.Dev.<sub>Probe</sub>
 4. Removal of covariates - Correct gene expression data for first 4 MDS of the GWAS data – to remove possible population stratification
-    * We run a Generalized Linear Model with the probes as dependent variables, and the GWAS PCs as orthogonal covariates. For the remainder of the analysis, we use the residuals of this model.*
+    * We run a Generalized Linear Model with the probes as dependent variables, and the GWAS PCs as orthogonal covariates. For the remainder of the analysis, we use the residuals of this model.
 5. Principal component adjustment
-    * In the Principal Component Analysis, the software tries to convert the normalized and standardized expression results into a set of values of uncorrelated variables, called Principal Components (PCs). The number of PCs is equal to the number of samples, and the first PCs explain a higher variance than the last PCs. By adjusting the normalized and standardized expression data for a set of PCs (like we did with the removal of the covariates – use of a Generalized Linear Model), we try to remove batch effects in the data. By removing them in an incremental way, we try to find the optimal number of PCs to remove.*
+    * In the Principal Component Analysis, the software tries to convert the normalized and standardized expression results into a set of values of uncorrelated variables, called Principal Components (PCs). The number of PCs is equal to the number of samples, and the first PCs explain a higher variance than the last PCs. By adjusting the normalized and standardized expression data for a set of PCs (like we did with the removal of the covariates – use of a Generalized Linear Model), we try to remove batch effects in the data. By removing them in an incremental way, we try to find the optimal number of PCs to remove.
 
 Run these steps using the following command:
 
@@ -165,10 +165,10 @@ For details on the covariate file [see this link](https://github.com/molgenis/sy
 
 After probe centering, sample z-transformation, and removal of covariates, a tab-separated gzipped plaintext file is created with an identical number of rows and columns as the input file. This means these files can subsequently be used during eQTL mapping.
 
-During this process we aldo calculate and output the first component. Please check this fisrt component for outliers. If these are present please remove these samples and repeat this step.
+During this process we aldo calculate and output the first component. Please check this first component for outliers. If these are present please remove these samples and repeat this step.
 
 ###Check your data
-Running the general normalization procedure yields a number of files in the directory of your `traitfile`, or in the `outdir` if you specified one. The default procedure will generate file suffixes listed below. Suffixes will be appended in the default order as described above. Selecting multiple normalization methods will add multiple suffixes. Please do not remove or replace ANY intermediate files as they may be used in subsequent steps.
+Running the general normalization procedure yields a number of files in the directory of your `traitfile`, or in the `outdir` if you specified one. The default procedure will generate file suffixes listed below. Suffixes will be appended in the default order as described above. Selecting multiple normalization methods will add multiple suffixes. Please do **not** remove or replace ANY intermediate files as they may be used in subsequent steps.
  
 
 |Suffix|Description|
@@ -204,9 +204,7 @@ For details how this exactly works, please have a look at the paper.
 ###Commands to be issued
 The *MixupMapper* analysis can be run using the following command:
 
-```
-java –jar eqtl-mapping-pipeline.jar --mode mixupmapper --in {genotypedir} --out {outdir} --inexp {traitfile} --inexpplatform {platformidentifier} --inexpannot {annotationfile} --snps {snpfile} (--testall) (--gte {genotypeexpressioncoupling}) 
-```
+`java –jar eqtl-mapping-pipeline.jar --mode mixupmapper --in {genotypedir} --out {outdir} --inexp {traitfile} --inexpplatform {platformidentifier} --inexpannot {annotationfile} --snps {snpfile} (--testall) (--gte {genotypeexpressioncoupling})`
 
 We want to test a subset of SNPs as testing a full 1000G imputed dataset will take a lot of time. To do so we can use [this snpfile](https://github.com/molgenis/systemsgenetics/raw/master/eqtl-mapping-pipeline/src/main/resources/cisSnps.txt.gz) and adding this flag: `--snps {snpfile}` (remember to use the full path).
 
@@ -250,12 +248,12 @@ Sample3		Sample3		-3.774			Sample4		-6.341	true
 Sample4		Sample4		-3.892			Sample3		-12.263	true
 </pre>
 
-In case of the example there are two mix-ups indentified. If you don't have any mix-ups you are done, otherwise you need to resolve or remove these mix-ups. Please check [this](https://https://github.com/molgenis/systemsgenetics/wiki/Resolving%20mixups) separate document for instructions on fixing mix-ups. 
+In case of the example there are two mix-ups indentified. If you don't have any mix-ups you are done, otherwise you need to resolve or remove these mix-ups. Please check [this](https://github.com/molgenis/systemsgenetics/wiki/Resolving-mixups) separate document for instructions on fixing mix-ups. 
 
-Always rerun the sample Mix-up Mapper after removing or changing sample IDs and check if you actauly fixed/removed mix-ups instead of creating more!
+Always rerun the sample Mix-up Mapper after removing or changing sample IDs and check if you actually fixed/removed mix-ups instead of creating more!
 
 ##Step 5 - Removing principal components
-Prior to QTL mapping, we would like to remove the first 25 components to increases power to detect *cis*- and *trans*-QTLs. 
+Prior to QTL mapping, we would like to remove the first expression 25 components to increases power to detect *cis*- and *trans*-QTLs. 
 As we have seen that some PCs explain genetic variation, we perform our analysis on data only adjusted for PCs which explain no genetic variation. To identify the PCs that have no genetic association, we perform a QTL mapping on the principal component eigenvector matrix (PCAOverSamplesEigenvectorsTransposed.txt.gz). We call PCs genetically associated when they have a FDR of 0 (thus selecting truly significantly affected components only). 
 
 ###Preparations
