@@ -11,5 +11,5 @@
  * [[Genotype IO & R]]
 
 **Analysis plans**
-* [eQTL mapping](eQTL_mapping_analysis_cookbook)
+* [eQTL mapping](eQTL%20mapping%20analysis%20cookbook)
 * [MeQTL mapping](meQTL-mapping-analysis-cookbook)
