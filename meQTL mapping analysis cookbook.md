@@ -154,7 +154,9 @@ Now let's perform an additional normalization to normalize the methylation data 
 1. Quantile normalization
 2. Probe centering and scaling (Z-transformation): (Methylation<sub>Probe,Sample</sub> = Methylation<sub>Probe,Sample</sub> – MeanProbe) / Std.Dev.<sub>Probe</sub>
 3. Removal of covariates - Correct gene methylation data for first 4 MDS of the GWAS data – to remove possible population stratification
-	* We run a Generalized Linear Model with the probes as dependent variables, and the GWAS MDS as orthogonal covariates. For the remainder of the analysis, we use the residuals of this model.*
+	* We run a Generalized Linear Model with the probes as dependent variables, and the GWAS MDS as 
+4. Principal component adjustment
+    * In the Principal Component Analysis, the software tries to convert the normalized and standardized expression results into a set of values of uncorrelated variables, called Principal Components (PCs). The number of PCs is equal to the number of samples, and the first PCs explain a higher variance than the last PCs. By adjusting the normalized and standardized expression data for a set of PCs (like we did with the removal of the covariates – use of a Generalized Linear Model), we try to remove batch effects in the data. By removing them in an incremental way, we try to find the optimal number of PCs to remove.*
 
 Run these steps using the following command:
 
