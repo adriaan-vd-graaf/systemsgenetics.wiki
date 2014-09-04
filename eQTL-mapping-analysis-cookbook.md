@@ -34,9 +34,6 @@ Additionaly you will need the following reference files:
 - Giant genotype reference file, which can be downloaded [here](ftp://share.sph.umich.edu/1000genomes/fullProject/2012.03.14/GIANT.phase1_release_v3.20101123.snps_indels_svs.genotypes.refpanel.ALL.vcf.gz.tgz).
 - The annotation files for the expression probes.
 
-
-Please note that this manual refers to eqtl-mapping-pipeline.jar, while the name of the package described above may be different (because of different version numbers etc).
-
 ##Before you start
 
 In this manual we assume that you have basic knowledge on how to work with the java Virtual Machine (VM) and the command line. If you are not sure, please have a look at our [introduction page](https://github.com/molgenis/systemsgenetics/wiki/CommandlineBasics). Please check the information about the [Java VM](https://github.com/molgenis/systemsgenetics/wiki/CommandlineBasics#java-virtual-machine) and the memory options necessary for the pipeline in all cases!
