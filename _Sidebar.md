@@ -12,4 +12,4 @@
 
 **Analysis plans**
 * [eQTL mapping](https://github.com/molgenis/systemsgenetics/wiki/eQTL-mapping-analysis-cookbook)
-* [MeQTL mapping](meQTL-mapping-analysis-cookbook)
+* [MeQTL mapping](https://github.com/molgenis/systemsgenetics/wiki/meQTL-mapping-analysis-cookbook)
