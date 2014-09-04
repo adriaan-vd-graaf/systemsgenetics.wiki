@@ -11,5 +11,5 @@
  * [[Genotype IO & R]]
 
 **Analysis plans**
-* [eQTL mapping](eQTL%20mapping%20analysis%20cookbook)
+* [eQTL mapping](https://github.com/molgenis/systemsgenetics/wiki/eQTL-mapping-analysis-cookbook)
 * [MeQTL mapping](meQTL-mapping-analysis-cookbook)
