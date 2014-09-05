@@ -39,7 +39,7 @@ Additionaly you will need the following reference files:
 In this manual we assume that you have basic knowledge on how to work with the java Virtual Machine (VM) and the command line. If you are not sure, please have a look at our [introduction page](https://github.com/molgenis/systemsgenetics/wiki/CommandlineBasics). Please check the information about the [Java VM](https://github.com/molgenis/systemsgenetics/wiki/CommandlineBasics#java-virtual-machine) and the memory options necessary for the pipeline in all cases!
 
 ###General information about the software
-* The QTL mapping pipeline is a command line program. In order to help the user, an overview of available switch options is displayed when a command is incomplete or incorrect. Furthermore, each mode of the program also has its own overview of available switches with a short description of their functionality. For example, ```java –jar eqtl-mapping-pipeline.jar``` produces a list of available modes, while each individual mode gives information how to use it.
+* The QTL mapping pipeline is a command line program. In order to help the user, an overview of available switch options is displayed when a command is incomplete or incorrect. Furthermore, each mode of the program also has its own overview of available switches with a short description of their functionality. For example, `java –jar eqtl-mapping-pipeline.jar` produces a list of available modes, while each individual mode gives information how to use it.
 * The software is able to process GZipped text files as input files (however, not files in .tar archives), which allows you to save space on your hard drive.
 
 ##Step-by-step eQTL analysis
@@ -158,9 +158,8 @@ Our general normalization strategy for Illumina array-based expression data cons
 
 Run these steps using the following command:
 
-```
-java –jar eqtl-mapping-pipeline.jar --mode normalize --in traitfile --out outdir --qqnorm --centerscale --adjustcovariates --cov {covariatefile} --adjustPCA --maxnrpcaremoved 1 --stepsizepcaremoval 1
-```
+`java –jar eqtl-mapping-pipeline.jar --mode normalize --in traitfile --out outdir --qqnorm --centerscale --adjustcovariates --cov {covariatefile} --adjustPCA --maxnrpcaremoved 1 --stepsizepcaremoval 1`
+
 For details on the covariate file [see this link](https://github.com/molgenis/systemsgenetics/wiki/File%20descriptions#phenotype-file-covariate-file). In this case the PLINK MDS matrix needs to be transposed, the  "FID" and "SOL" rows need to be removed and make sure the "IID" row is the top row and has the same names for the samples as your expression data.
 
 After probe centering, sample z-transformation, and removal of covariates, a tab-separated gzipped plaintext file is created with an identical number of rows and columns as the input file. This means these files can subsequently be used during eQTL mapping.
