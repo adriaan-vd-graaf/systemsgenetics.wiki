@@ -5,6 +5,9 @@ This Systems Genetics repository contains several of the tools developed by the 
 
 A high speed QTL mapping [tool](https://github.com/molgenis/systemsgenetics/tree/master/eqtl-mapping-pipeline) allowing large scale meta-analysis
 
+* Analysis plan eQTL meta analysis: [[eQTL mapping analysis cookbook]]
+* Analysis plan eQTL meta analysis: [[meQTL mapping analysis cookbook]]
+
 ## Genotype Harmonizer
 
 The [[Genotype Harmonizer]] (GH) is an easy to use command line tool that allows harmonization of genotype data stored using different file formats with different and potentially unknown strands.
