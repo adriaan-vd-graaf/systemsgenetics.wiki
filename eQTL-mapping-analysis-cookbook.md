@@ -134,7 +134,7 @@ Input arguments:`--in` is a semicolon-separated list of input TriTyper folders w
 
 Great! You now have your genotype and expression data ready to go!
 
-#File Checklist
+##File Checklist
 Before continuing, now is a good time to check whether your files are in the correct format and whether you have all the required files ready. Please check the following:
 
 * All required [TriTyper files](https://github.com/molgenis/systemsgenetics/wiki/File%20descriptions#trityper-genotype-data) are in your `genotypedir`.
