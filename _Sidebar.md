@@ -1,4 +1,4 @@
-[Systems Genetics](Home)
+[Systems Genetics](https://github.com/molgenis/systemsgenetics/wiki/Home)
 * [[QTL mapping pipeline]]
  * [Basic introduction to commandline](CommandlineBasics)
  * [File Type Descriptions](File descriptions)
@@ -6,7 +6,7 @@
  * [Resolving mix-ups](Resolving mixups)
  * [[Allele Specific Expression]]
 * [[Genotype Harmonizer]]
- * [Download](Genotype Harmonizer Download)
+ * [Download](https://github.com/molgenis/systemsgenetics/wiki/Genotype-Harmonizer-Download)
 * [[Genotype IO]]
  * [[Genotype IO & R]]
 
