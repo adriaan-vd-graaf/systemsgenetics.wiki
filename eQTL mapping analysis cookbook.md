@@ -324,11 +324,11 @@ This section describes the binary output files generated using the `--binary` co
 |SNPQCLog.txt.gz|This file contains QC information for all tested SNPs, including MAF, HWE-pvalue and call-rate (which is always 1.0 for imputed SNPs).|
 |UsedSettings|This file the settings used for the eQTL mapping.|
 
-Please contact the contact persons once you are done with these steps, to be able to upload the output of the cis-eQTL mapping.
+:tada:You are done with the cis-eQTL analysis. Please upload your data and your logs and drop a mail to patrickdeelen@gmail.com
 
 
 ##Step 7 - Performing the trans-eQTL analysis
-Step 7 will be available once step 6 is finished for all datasets.
+:construction:Step 7 will be available once step 6 is finished for all datasets.
 
 <!--- here are some pieces to use later on --->
 <!--- In a single command, the trans-eQTL mapping can be performed. Standard settings for the *trans*-eQTL mapping are: HWEP > 0.0001, MAF > 0.01, and Call Rate > 0.95. For *trans*-eQTL mapping, the minimum distance between the SNP and the middle of the probe equals 5,000,000bp. To control for multiple testing, we perform 10 permutations, thereby shuffling sample labels, to calculate the false discovery rate (FDR) at 0.05.  step 7 (Optional) We have found that removing *cis* effects greatly enhances the power to detect *trans* effects. Consequently, our software provides a way to correct your `traitfile` data for *cis* effects. Note down the full path of the file containing the *cis*-QTL effects to be removed. We will refer to this file as `qtlfile`. The format of this file is identical to the [QTL file](https://github.com/molgenis/systemsgenetics/wiki/MeQTL-mapping-documentation#qtl-file). 
