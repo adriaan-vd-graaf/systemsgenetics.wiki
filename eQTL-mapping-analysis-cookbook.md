@@ -11,7 +11,6 @@ You can contact the authors of this manual and software at patrickdeelen@gmail.c
 3. [Step-by-step eQTL analysis](#step-by-step-eqtl-analysis)
   * [Step 1 - Preparation of expression data](#step-1---preparation-of-expression-data)
   * [Step 2 - Preparation of genotype data](#step-2---preparation-of-genotype-data)
-  * [File Checklist](#file-checklist)
   * [Step 3 - Expression data normalization](#step-3---expression-data-normalization)
   * [Step 4 - MixupMapper](#step-4---mixupmapper)
   * [Step 5 - Removing principal components](#step-5---removing-principal-components)
@@ -29,7 +28,7 @@ You will need three programs to perform the QTL analysis.
 NB: make sure to download `eqtl-mapping-pipeline-1.2.*-SNAPSHOT-dist.zip` or 
 `eqtl-mapping-pipeline-1.2.*-SNAPSHOT-dist.tar.gz`
 
-Additionaly you will need the following reference files:
+Additionally you will need the following reference files:
 
 - Giant genotype reference file, which can be downloaded [here](ftp://share.sph.umich.edu/1000genomes/fullProject/2012.03.14/GIANT.phase1_release_v3.20101123.snps_indels_svs.genotypes.refpanel.ALL.vcf.gz.tgz).
 - The annotation files for the expression probes.
@@ -42,12 +41,14 @@ In this manual we assume that you have basic knowledge on how to work with the j
 * The QTL mapping pipeline is a command line program. In order to help the user, an overview of available switch options is displayed when a command is incomplete or incorrect. Furthermore, each mode of the program also has its own overview of available switches with a short description of their functionality. For example, `java –jar eqtl-mapping-pipeline.jar` produces a list of available modes, while each individual mode gives information how to use it.
 * The software is able to process GZipped text files as input files (however, not files in .tar archives), which allows you to save space on your hard drive.
 
+##Uploading the results
+You either already have or you will receive information on how to upload your results. Please make sure to also upload the log files of the steps where asked.
+
 ##Step-by-step eQTL analysis
 This is a step-by-step guide which will guide you through the eQTL mapping process using our software. Our general method consists of six steps described below:
 
 * [Step 1 - Preparation of expression data](#step-1---preparation-of-expression-data)
 * [Step 2 - Preparation of genotype data](#step-2---preparation-of-genotype-data)
-* [File Checklist](#file-checklist)
 * [Step 3 - Expression data normalization](#step-3---expression-data-normalization)
 * [Step 4 - MixupMapper](#step-4---mixupmapper)
 * [Step 5 - Removing principal components](#step-5---removing-principal-components)
@@ -115,16 +116,20 @@ This command creates the file plink.mds which contains one row per individual wi
 
 You can find more information on [PLINK website](http://pngu.mgh.harvard.edu/~purcell/plink/strat.shtml)
 
+:white_check_mark: Please upload your log file to the central server.
+
 ###Convert data to the TriTyper fileformat.
 For the eQTL mapping the data needs to be in TriTyper format. Using [GenotypeHarmonizer](https://github.com/molgenis/systemsgenetics/wiki/Genotype%20Harmonizer%20Download) one can harmonize and convert genotype formats. In this step we will directly harmonize, filter and convert the genotype data. The data is harmonized to be matched to the [GIANT release of 1000G](ftp://share.sph.umich.edu/1000genomes/fullProject/2012.03.14/GIANT.phase1_release_v3.20101123.snps_indels_svs.genotypes.refpanel.ALL.vcf.gz.tgz). You can either run this step per each chromosome separately or for all chromosomes at once.
 
-**Important** when you are using imputed genotypes make sure to use as an input format a file that contains the probabilities or dosages and not just genotype calls. In case of doubt please contact patrickdeelen@gmail.com
+:exclamation:**Important** when you are using imputed genotypes make sure to use as an input format a file that contains the probabilities or dosages and not just genotype calls. In case of doubt please contact patrickdeelen@gmail.com
 
-`java -jar ./GenotypeHarmonizer.jar -i {locationOfInputData} -I {InputType} -o {Outputlocation} -O TRITYPER -r {locationOf1000G-GiantVcfs} --refType VCF_FOLDER --update-id -cf 0.95 -hf 0.0001 -mf 0.05`
+:pushpin:Note: please make sure to use verion 1.4.5 of the Genotype Harmoinzer.
+
+`java -jar ./GenotypeHarmonizer.jar -i {locationOfInputData} -I {InputType} -o {Outputlocation} -O TRITYPER -r {locationOf1000G-GiantVcfs} --refType VCF_FOLDER --update-id -cf 0.95 -hf 0.0001 -mf 0.01`
 
 Input arguments: `-i` location of the input data, `-I` [input type](https://github.com/molgenis/systemsgenetics/wiki/Genotype-Harmonizer#--inputetype---reftype-options), `-o` output location, `-O` output type TRITYPER, `-r` location of the reference data, `--refType` is the reference data, `-cf` is used for the callrate filter, `-hf` is used for the Hardy-Weinberg equilibrium threshold,`-mf` is used for minor allele frequency threshold. See the Genotype Harmonization manual for further [details](https://github.com/molgenis/systemsgenetics/wiki/Genotype-Harmonizer#arguments-overview) on the input flags. 
 
-**Check and send the log(s) of Genotype Harmonizer to the contact persons!**
+:white_check_mark: Please upload your logs file to the central server.
 
 If you ran the GenotypeHarmonizer per chromosome you now need to merge all TriTyper folders per chromosome to one TriTyper folder containig data from all chromosomes. By using the following command you merge the individual TriTyper folders.
 
@@ -160,11 +165,11 @@ Run these steps using the following command:
 
 `java –jar eqtl-mapping-pipeline.jar --mode normalize --in traitfile --out outdir --qqnorm --centerscale --adjustcovariates --cov {covariatefile} --adjustPCA --maxnrpcaremoved 1 --stepsizepcaremoval 1`
 
-For details on the covariate file [see this link](https://github.com/molgenis/systemsgenetics/wiki/File%20descriptions#phenotype-file-covariate-file). In this case the PLINK MDS matrix needs to be transposed, the  "FID" and "SOL" rows need to be removed and make sure the "IID" row is the top row and has the same names for the samples as your expression data.
+For details on the covariate file [see this link](https://github.com/molgenis/systemsgenetics/wiki/File%20descriptions#phenotype-file-covariate-file). We want to use the Plink MDS results as confounders for our analysis. Before we can use the plink mds results we need to run this command: `awk '{print $2,$4,$5,$6,$7}' < plink.mds > plinkMds.txt`. Please make sure that the samples names in this file correspond to the sample names in the expression data. 
 
 After probe centering, sample z-transformation, and removal of covariates, a tab-separated gzipped plaintext file is created with an identical number of rows and columns as the input file. This means these files can subsequently be used during eQTL mapping.
 
-During this process we aldo calculate and output the first component. Please check this first component for outliers. If these are present please remove these samples and repeat this step.
+During this process we also calculate and output the first component. Please plot this principal component. At most you might observe a few clear outliers, please remove these samples from the analysis. In case of doubt feel free to contact patrickdeelen@gmail.com for support, please provide a plot of the first component.
 
 ###Check your data
 Running the general normalization procedure yields a number of files in the directory of your `traitfile`, or in the `outdir` if you specified one. The default procedure will generate file suffixes listed below. Suffixes will be appended in the default order as described above. Selecting multiple normalization methods will add multiple suffixes. Please do **not** remove or replace ANY intermediate files as they may be used in subsequent steps.
@@ -271,11 +276,13 @@ java –jar eqtl-mapping-pipeline.jar --metamode nongeneticPcaCorrection --in {T
 
 Note that the `--gte` switch only applies if you want to use a `genotypeexpressioncoupling` file, like the `--snpselectionlist` this is also optional.
 
+:white_check_mark: Please upload your log file to the central server.
+
 ###Check your data
 After running the nongeneticPcaCorrection command, the `outdir` will contain the output of a full QTL mapping on the eigenvectors for your dataset. At the location of your input expression data the program has written a new PC corrected expression file, which was corrected for all components but the ones under genetic control (FDR 0). So if the process has finished succesfully there should be a new file which ends on "25PCAsOverSamplesRemoved-GeneticVectorsNotRemoved.txt.gz". This is the `traitfile` which we are going to use in the subsequent *cis*-QTL mapping.
 
 ##Step 6 - Performing the cis-eQTL analysis
-The *cis*-QTL mapping can be performed in a single command. Standard settings for the *cis*-eQTL mapping are: HWEP > 0.0001, MAF > 0.05, and Call Rate > 0.95. For *cis*-eQTL mapping, the maximum distance between the SNP and the middle of the probe is 250,000 bp. To control for multiple testing, we perform 10 permutations, thereby shuffling sample labels, to calculate the false discovery rate (FDR) controled at 0.05.
+The *cis*-QTL mapping can be performed in a single command. Standard settings for the *cis*-eQTL mapping are: HWEP > 0.0001, MAF > 0.01, and Call Rate > 0.95. For *cis*-eQTL mapping, the maximum distance between the SNP and the middle of the probe is 250,000 bp. To control for multiple testing, we perform 10 permutations, thereby shuffling sample labels, to calculate the false discovery rate (FDR) controled at 0.05.
 
 ###Preparations
 1. Note down the full path to your TriTyper genotype data directory. We will refer to this directory as `genotypedir`. 
@@ -320,7 +327,7 @@ Please contact the contact persons once you are done with these steps, to be abl
 Step 7 will be available once step 6 is finished for all datasets.
 
 <!--- here are some pieces to use later on --->
-<!--- In a single command, the trans-eQTL mapping can be performed. Standard settings for the *trans*-eQTL mapping are: HWEP > 0.0001, MAF > 0.05, and Call Rate > 0.95. For *trans*-eQTL mapping, the minimum distance between the SNP and the middle of the probe equals 5,000,000bp. To control for multiple testing, we perform 10 permutations, thereby shuffling sample labels, to calculate the false discovery rate (FDR) at 0.05.  step 7 (Optional) We have found that removing *cis* effects greatly enhances the power to detect *trans* effects. Consequently, our software provides a way to correct your `traitfile` data for *cis* effects. Note down the full path of the file containing the *cis*-QTL effects to be removed. We will refer to this file as `qtlfile`. The format of this file is identical to the [QTL file](https://github.com/molgenis/systemsgenetics/wiki/MeQTL-mapping-documentation#qtl-file). 
+<!--- In a single command, the trans-eQTL mapping can be performed. Standard settings for the *trans*-eQTL mapping are: HWEP > 0.0001, MAF > 0.01, and Call Rate > 0.95. For *trans*-eQTL mapping, the minimum distance between the SNP and the middle of the probe equals 5,000,000bp. To control for multiple testing, we perform 10 permutations, thereby shuffling sample labels, to calculate the false discovery rate (FDR) at 0.05.  step 7 (Optional) We have found that removing *cis* effects greatly enhances the power to detect *trans* effects. Consequently, our software provides a way to correct your `traitfile` data for *cis* effects. Note down the full path of the file containing the *cis*-QTL effects to be removed. We will refer to this file as `qtlfile`. The format of this file is identical to the [QTL file](https://github.com/molgenis/systemsgenetics/wiki/MeQTL-mapping-documentation#qtl-file). 
     - **Note:** Removing QTL effects only properly works on imputed genotype data. The program will not remove QTL effects when imputation dosages are not available.
 
 If you want to remove QTL effects before your analysis, append the command with `--reqressouteqtls qtlfile`.
