@@ -77,7 +77,9 @@ eQTL mapping will require an annotation of the probes/traits/genes in your `trai
 
 Because Illumina has several ways to annotate and preprocess their gene expression arrays, we provide a detailed instruction below, that will yield raw, untouched gene expression levels.
 
-Use the GenomeStudio files of your expression arrays. **Note:** Please do not use any normalization, transformation, imputation, or background correction method that is offered by Illumina’s GenomeStudio! Just load your raw data, without doing any normalization, transformation, or background correction.
+Use the GenomeStudio files of your expression arrays. 
+
+:exclamation:**Important** Please do not use any normalization, transformation, imputation, or background correction method that is offered by Illumina’s GenomeStudio! Just load your raw data, without doing any normalization, transformation, or background correction.
 
 * Export a so-called ‘Final Report’ using GenomeStudio, including array_address_id (as the probe identifier) and the average expression signals per sample for all probes (click 'Analysis' in the top menu bar, then 'Reports').
 * If you create more than one Final Report, merge the Final Reports, so that all data will be combined in one Expression Matrix File
