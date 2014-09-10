@@ -79,7 +79,7 @@ Because Illumina has several ways to annotate and preprocess their gene expressi
 
 Use the GenomeStudio files of your expression arrays. 
 
-:exclamation:**Important** Please do not use any normalization, transformation, imputation, or background correction method that is offered by Illumina’s GenomeStudio! Just load your raw data, without doing any normalization, transformation, or background correction.
+:exclamation: **Important** Please do not use any normalization, transformation, imputation, or background correction method that is offered by Illumina’s GenomeStudio! Just load your raw data, without doing any normalization, transformation, or background correction.
 
 * Export a so-called ‘Final Report’ using GenomeStudio, including array_address_id (as the probe identifier) and the average expression signals per sample for all probes (click 'Analysis' in the top menu bar, then 'Reports').
 * If you create more than one Final Report, merge the Final Reports, so that all data will be combined in one Expression Matrix File
@@ -96,7 +96,7 @@ Our software is able to use both unimputed called genotypes, as well as imputed 
 
 You will need to correct the expression data for 4 MDS components during the gene expression normalization step. First we need to get our data into the PLINK format, it is recommend to use the binary PLINK format and you should therefore have these files: mydata.bed, mydata.fam and mydata.bim. 
 
-:pushpin:Note: this step should be performed using the **non** imputed data. If you run into problems feel free to contact patrickdeelen@gmail.com for advice.
+:pushpin: Note: this step should be performed using the **non** imputed data. If you run into problems feel free to contact patrickdeelen@gmail.com for advice.
 
 Because PLINK uses complete linkage agglomerative clustering, based on pairwise identity-by-state (IBS) distance we first need to execute this command:
 
@@ -125,9 +125,9 @@ You can find more information on [PLINK website](http://pngu.mgh.harvard.edu/~pu
 ###Convert data to the TriTyper fileformat.
 For the eQTL mapping the data needs to be in TriTyper format. Using [GenotypeHarmonizer](https://github.com/molgenis/systemsgenetics/wiki/Genotype%20Harmonizer%20Download) one can harmonize and convert genotype formats. In this step we will directly harmonize, filter and convert the genotype data. The data is harmonized to be matched to the [GIANT release of 1000G](ftp://share.sph.umich.edu/1000genomes/fullProject/2012.03.14/GIANT.phase1_release_v3.20101123.snps_indels_svs.genotypes.refpanel.ALL.vcf.gz.tgz). You can either run this step per each chromosome separately or for all chromosomes at once.
 
-:exclamation:**Important** when you are using imputed genotypes make sure to use as an input format a file that contains the probabilities or dosages and not just genotype calls. In case of doubt please contact patrickdeelen@gmail.com
+:exclamation: **Important** when you are using imputed genotypes make sure to use as an input format a file that contains the probabilities or dosages and not just genotype calls. In case of doubt please contact patrickdeelen@gmail.com
 
-:pushpin:Note: please make sure to use verion 1.4.5 of the Genotype Harmoinzer.
+:pushpin: Note: please make sure to use verion 1.4.5 of the Genotype Harmoinzer.
 
 `java -jar ./GenotypeHarmonizer.jar -i {locationOfInputData} -I {InputType} -o {Outputlocation} -O TRITYPER -r {locationOf1000G-GiantVcfs} --refType VCF_FOLDER --update-id -cf 0.95 -hf 0.0001 -mf 0.01`
 
@@ -300,7 +300,7 @@ The *cis*-QTL mapping can be performed in a single command. Standard settings fo
 The command needed to be issued for this *cis*-QTL analysis:
 
 `
-java –jar eqtl-mapping-pipeline.jar --mode metaqtl --in {genotypedir} --out {outdir} --inexp traitfile --inexpplatform {platformidentifier} --inexpannot {annotationfile} --cis --binary --perm 10
+java –jar eqtl-mapping-pipeline.jar --mode metaqtl --in {genotypedir} --out {outdir} --inexp traitfile --inexpplatform {platformidentifier} --inexpannot {annotationfile} --cis --binary --perm 10 --maf 0.01
 `
 
 If you are running the software in a cluster or a multithreaded environment, you can specify the number of threads to use (`nrthreads`) by appending the command above with the following command line switch `--threads nrthreads` (nrthreads should be an integer).
@@ -331,11 +331,11 @@ To make sure that we can later validate that an eQTL is not an artefact of a pro
 
 ###Cis-eQTL mapping completed
 
-:tada:You are done with the cis-eQTL analysis. Please upload your results, the validCombinations file and your logs and drop a mail to patrickdeelen@gmail.com
+:tada: You are done with the cis-eQTL analysis. Please upload your results, the validCombinations file and your logs and drop a mail to patrickdeelen@gmail.com
 
 
 ##Step 7 - Performing the trans-eQTL analysis
-:construction:Step 7 will be available once step 6 is finished for all datasets.
+:construction: Step 7 will be available once step 6 is finished for all datasets.
 
 <!--- here are some pieces to use later on --->
 <!--- In a single command, the trans-eQTL mapping can be performed. Standard settings for the *trans*-eQTL mapping are: HWEP > 0.0001, MAF > 0.01, and Call Rate > 0.95. For *trans*-eQTL mapping, the minimum distance between the SNP and the middle of the probe equals 5,000,000bp. To control for multiple testing, we perform 10 permutations, thereby shuffling sample labels, to calculate the false discovery rate (FDR) at 0.05.  step 7 (Optional) We have found that removing *cis* effects greatly enhances the power to detect *trans* effects. Consequently, our software provides a way to correct your `traitfile` data for *cis* effects. Note down the full path of the file containing the *cis*-QTL effects to be removed. We will refer to this file as `qtlfile`. The format of this file is identical to the [QTL file](https://github.com/molgenis/systemsgenetics/wiki/MeQTL-mapping-documentation#qtl-file). 
