@@ -274,9 +274,7 @@ As we have seen that some PCs explain genetic variation, we perform our analysis
 ###Commands to be issued
 To run the mapping on the eigenvectors and to subsequently remove the PCs which are not under genetic control, use the following command:
 
-```
-java –jar eqtl-mapping-pipeline.jar --metamode nongeneticPcaCorrection --in {TriTyper location}  --inexp {traitfile} (--gte {gtefile}) --out {outdir} --adjustPCA --stepsizepcaremoval 25 --maxnrpcaremoved 25 (--snpselectionlist {snpselectionfile})
-```
+`java –jar eqtl-mapping-pipeline.jar --metamode nongeneticPcaCorrection --in {TriTyper location}  --inexp {traitfile} (--gte {gtefile}) --out {outdir} --adjustPCA --stepsizepcaremoval 25 --maxnrpcaremoved 25 (--snpselectionlist {snpselectionfile})`
 
 Note that the `--gte` switch only applies if you want to use a `genotypeexpressioncoupling` file, like the `--snpselectionlist` this is also optional.
 
@@ -299,9 +297,7 @@ The *cis*-QTL mapping can be performed in a single command. Standard settings fo
 
 The command needed to be issued for this *cis*-QTL analysis:
 
-`
-java –jar eqtl-mapping-pipeline.jar --mode metaqtl --in {genotypedir} --out {outdir} --inexp traitfile --inexpplatform {platformidentifier} --inexpannot {annotationfile} --cis --binary --perm 10 --maf 0.01
-`
+`java –jar eqtl-mapping-pipeline.jar --mode metaqtl --in {genotypedir} --out {outdir} --inexp traitfile --inexpplatform {platformidentifier} --inexpannot {annotationfile} --cis --binary --perm 10 --maf 0.01`
 
 If you are running the software in a cluster or a multithreaded environment, you can specify the number of threads to use (`nrthreads`) by appending the command above with the following command line switch `--threads nrthreads` (nrthreads should be an integer).
 
