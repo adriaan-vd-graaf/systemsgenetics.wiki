@@ -299,9 +299,9 @@ The *cis*-QTL mapping can be performed in a single command. Standard settings fo
 
 The command needed to be issued for this *cis*-QTL analysis:
 
-```
+`
 java –jar eqtl-mapping-pipeline.jar --mode metaqtl --in {genotypedir} --out {outdir} --inexp traitfile --inexpplatform {platformidentifier} --inexpannot {annotationfile} --cis --binary --perm 10
-```
+`
 
 If you are running the software in a cluster or a multithreaded environment, you can specify the number of threads to use (`nrthreads`) by appending the command above with the following command line switch `--threads nrthreads` (nrthreads should be an integer).
 
@@ -324,7 +324,10 @@ This section describes the binary output files generated using the `--binary` co
 |SNPQCLog.txt.gz|This file contains QC information for all tested SNPs, including MAF, HWE-pvalue and call-rate (which is always 1.0 for imputed SNPs).|
 |UsedSettings|This file the settings used for the eQTL mapping.|
 
-:tada:You are done with the cis-eQTL analysis. Please upload your data and your logs and drop a mail to patrickdeelen@gmail.com
+###Checking probes for 
+`java -jar eqtl-mapping-pipeline.jar --metamode determineSnpProbList -dp 0.2 -r 0.2 -mf 0.01 -vc 0.75 -ri {genotypedir} -rt TRITYPER -pm 1 -i {annotationfile} -o {outdir}/validCombinations.txt`
+
+:tada:You are done with the cis-eQTL analysis. Please upload your results and your logs and drop a mail to patrickdeelen@gmail.com
 
 
 ##Step 7 - Performing the trans-eQTL analysis
