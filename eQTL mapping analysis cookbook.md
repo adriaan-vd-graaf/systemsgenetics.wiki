@@ -324,10 +324,14 @@ This section describes the binary output files generated using the `--binary` co
 |SNPQCLog.txt.gz|This file contains QC information for all tested SNPs, including MAF, HWE-pvalue and call-rate (which is always 1.0 for imputed SNPs).|
 |UsedSettings|This file the settings used for the eQTL mapping.|
 
-###Checking probes for 
+###Checking SNPs with proxies within a probe
+To make sure that we can later validate that an eQTL is not an artefact of a proxy SNPs within the probe binding region we run the script below. The validCombinations file contains all SNP-probe combinations that are save to analyse. 
+
 `java -jar eqtl-mapping-pipeline.jar --metamode determineSnpProbList -dp 0.2 -r 0.2 -mf 0.01 -vc 0.75 -ri {genotypedir} -rt TRITYPER -pm 1 -i {annotationfile} -o {outdir}/validCombinations.txt`
 
-:tada:You are done with the cis-eQTL analysis. Please upload your results and your logs and drop a mail to patrickdeelen@gmail.com
+###Cis-eQTL mapping completed
+
+:tada:You are done with the cis-eQTL analysis. Please upload your results, the validCombinations file and your logs and drop a mail to patrickdeelen@gmail.com
 
 
 ##Step 7 - Performing the trans-eQTL analysis
