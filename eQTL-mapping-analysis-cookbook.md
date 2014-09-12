@@ -23,7 +23,7 @@ You will need three programs to perform the QTL analysis.
 
 - The [PLINK](http://pngu.mgh.harvard.edu/~purcell/plink/) toolcase, to calculate MDS components.
 - The software to process and convert the genotype data, please download version **1.4.6**: [Genotype Harmonizer](https://github.com/molgenis/systemsgenetics/wiki/Genotype%20Harmonizer%20Download).
-- The actual QTL mapping software. You can download version **1.2.4** version of the software here: [Version 1.2.4](http://www.molgenis.org/jenkins/job/systemsgenetics/nl.systemsgenetics$eqtl-mapping-pipeline/lastBuild/) or from the FTP server.
+- The actual QTL mapping software. You can download version **1.2.4** of the software here: [Version 1.2.4](http://www.molgenis.org/jenkins/job/systemsgenetics/nl.systemsgenetics$eqtl-mapping-pipeline/lastBuild/) or from the FTP server.
 
 NB: make sure to download `eqtl-mapping-pipeline-1.2.4-SNAPSHOT-dist.zip` or 
 `eqtl-mapping-pipeline-1.2.4-SNAPSHOT-dist.tar.gz`
