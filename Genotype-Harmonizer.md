@@ -4,7 +4,7 @@ stored using different file formats with different and potentially unknown stran
 Linkage disequilibrium (LD) patterns are used to determine the correct strand GC and AT SNPs and by using 
 the [[Genotype IO]] package we can import and export different file formats.
 
-Note: this manual is for version 1.4.5 of the Genotype Harmonizer. 
+Note: this manual is for version 1.4.6 of the Genotype Harmonizer. 
 
 Content
 ----------------
@@ -113,8 +113,9 @@ Arguments overview
 | -ch   | --chrFilter         | Filter input data on chromosome |
 | -hf   | --hweFilter     | The minimum hardy weinberg equilibrium p-value to include variant from input data |
 | -mf   | --mafFilter         | The minimum minor allele frequency to include variant from input data |
-| -sf   | --sampleFilterList  | Path to file with variant IDs to include from input data. |
-| -vf   | --variantFilterList | Path to file with samples IDs to include from input data. For plink data only the sample id (column 2) is used |
+| -sf   | --sampleFilterList  | Path to file with samples IDs to include from input data. For plink data only the sample id (column 2) is used |
+| -vf   | --variantFilterList | Path to file with variant IDs to include from input data. |
+| -mrf  | --machR2Filter      | The minimum MACH R2 measure to include SNPs. | 
 
 ###Strand alignment options
 
