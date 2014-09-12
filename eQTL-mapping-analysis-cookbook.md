@@ -35,11 +35,7 @@ Additionally you will need the following reference files:
 
 ##Before you start
 
-In this manual we assume that you have basic knowledge on how to work with the java Virtual Machine (VM) and the command line. If you are not sure, please have a look at our [introduction page](https://github.com/molgenis/systemsgenetics/wiki/CommandlineBasics). Please check the information about the [Java VM](https://github.com/molgenis/systemsgenetics/wiki/CommandlineBasics#java-virtual-machine) and the memory options necessary for the pipeline in all cases!
-
-###General information about the software
-* The QTL mapping pipeline is a command line program. In order to help the user, an overview of available switch options is displayed when a command is incomplete or incorrect. Furthermore, each mode of the program also has its own overview of available switches with a short description of their functionality. For example, `java –jar eqtl-mapping-pipeline.jar` produces a list of available modes, while each individual mode gives information how to use it.
-* The software is able to process GZipped text files as input files (however, not files in .tar archives), which allows you to save space on your hard drive.
+In this manual we assume that you have basic knowledge on how to work with the java Virtual Machine (VM) and the command line. If you are not sure about working command line, please have a look at our [introduction page](https://github.com/molgenis/systemsgenetics/wiki/CommandlineBasics) and/or check the information about the [Java VM](https://github.com/molgenis/systemsgenetics/wiki/CommandlineBasics#java-virtual-machine) (including the Java memory options). If you run into any problems with heapspace or out of memory errors please supply the `-Xmx` and `-Xms` command, see Java VM information.  
 
 ##Uploading the results
 We use an FTP server to collect all the results and log files. You can obtain an account via patrickdeelen@gmail.com. If you need any advice how to work with a FTP server feel free to ask for help. Please make sure to also upload the log files of the steps where asked.
@@ -129,7 +125,7 @@ For the eQTL mapping the data needs to be in TriTyper format. Using [GenotypeHar
 
 :pushpin: Note: please make sure to use verion 1.4.6 of the Genotype Harmoinzer.
 
-`java -jar ./GenotypeHarmonizer.jar -i {locationOfInputData} -I {InputType} -o {Outputlocation} -O TRITYPER -r {locationOf1000G-GiantVcfs} --refType VCF_FOLDER --update-id -cf 0.95 -hf 0.0001 -mf 0.01 -mrf 0.5 -ip 0`
+`java -Xmx10g -Xms10g -jar ./GenotypeHarmonizer.jar -i {locationOfInputData} -I {InputType} -o {Outputlocation} -O TRITYPER -r {locationOf1000G-GiantVcfs} --refType VCF_FOLDER --update-id -cf 0.95 -hf 0.0001 -mf 0.01 -mrf 0.5 -ip 0`
 
 Input arguments: `-i` location of the input data, `-I` [input type](https://github.com/molgenis/systemsgenetics/wiki/Genotype-Harmonizer#--inputetype---reftype-options), `-o` output location, `-O` output type TRITYPER, `-r` location of the reference data, `--refType` is the type of reference data. See the Genotype Harmonization manual for further [details](https://github.com/molgenis/systemsgenetics/wiki/Genotype-Harmonizer#arguments-overview) on the input flags. 
 
@@ -137,7 +133,7 @@ Input arguments: `-i` location of the input data, `-I` [input type](https://gith
 
 If you ran the GenotypeHarmonizer per chromosome you now need to merge all TriTyper folders per chromosome to one TriTyper folder containig data from all chromosomes. By using the following command you merge the individual TriTyper folders.
 
-`java -jar ./eqtl-mapping-pipeline.jar --imputationtool --mode concat --in {folder1;folder2;folder3;ETC} --out {OutputFolder} `
+`java -Xmx2g -Xms2g -jar ./eqtl-mapping-pipeline.jar --imputationtool --mode concat --in {folder1;folder2;folder3;ETC} --out {OutputFolder} `
  
 Input arguments:`--in` is a semicolon-separated list of input TriTyper folders with information per chromosome, `--out` is the output location of the merged TriTyper data. Note: in case of problems try putting quotes (`"`) around your list of input folders
 
@@ -167,7 +163,7 @@ Our general normalization strategy for Illumina array-based expression data cons
 
 Run these steps using the following command:
 
-`java –jar eqtl-mapping-pipeline.jar --mode normalize --in traitfile --out outdir --qqnorm --centerscale --adjustcovariates --cov {covariatefile} --adjustPCA --maxnrpcaremoved 0 --stepsizepcaremoval 0`
+`java -Xmx10g -Xms10g –jar eqtl-mapping-pipeline.jar --mode normalize --in traitfile --out outdir --qqnorm --centerscale --adjustcovariates --cov {covariatefile} --adjustPCA --maxnrpcaremoved 0 --stepsizepcaremoval 0`
 
 For details on the covariate file [see this link](https://github.com/molgenis/systemsgenetics/wiki/File%20descriptions#phenotype-file-covariate-file). We want to use the Plink MDS results as confounders for our analysis. Before we can use the plink mds results we need to run this command: `awk '{print $2,$4,$5,$6,$7}' < plink.mds > plinkMds.txt`. Please make sure that the samples names in this file correspond to the sample names in the expression data. 
 
@@ -214,7 +210,7 @@ For details how this exactly works, please have a look at the paper.
 ###Commands to be issued
 The *MixupMapper* analysis can be run using the following command:
 
-`java –jar eqtl-mapping-pipeline.jar --mode mixupmapper --in {genotypedir} --out {outdir} --inexp {traitfile} --inexpplatform {platformidentifier} --inexpannot {annotationfile} --snps {snpfile} (--testall) (--gte {genotypeexpressioncoupling})`
+`java -Xmx10g -Xms10g -XX:StringTableSize=5003 –jar eqtl-mapping-pipeline.jar --mode mixupmapper --in {genotypedir} --out {outdir} --inexp {traitfile} --inexpplatform {platformidentifier} --inexpannot {annotationfile} --snps {snpfile} (--testall) (--gte {genotypeexpressioncoupling})`
 
 We want to test a subset of SNPs as testing a full 1000G imputed dataset will take a lot of time. To do so we can use [this snpfile](https://github.com/molgenis/systemsgenetics/raw/master/eqtl-mapping-pipeline/src/main/resources/cisSnps.txt.gz) and adding this flag: `--snps {snpfile}` (remember to use the full path).
 
@@ -276,7 +272,7 @@ As we have seen that some PCs explain genetic variation, we perform our analysis
 ###Commands to be issued
 To run the mapping on the eigenvectors and to subsequently remove the PCs which are not under genetic control, use the following command:
 
-`java –jar eqtl-mapping-pipeline.jar --metamode nongeneticPcaCorrection --in {TriTyper location}  --inexp {traitfile} (--gte {gtefile}) --out {outdir} --adjustPCA --stepsizepcaremoval 25 --maxnrpcaremoved 25 (--snpselectionlist {snpselectionfile})`
+`java -Xmx10g -Xms10g -XX:StringTableSize=5003 –jar eqtl-mapping-pipeline.jar --metamode nongeneticPcaCorrection --in {TriTyper location}  --inexp {traitfile} (--gte {gtefile}) --out {outdir} --adjustPCA --stepsizepcaremoval 25 --maxnrpcaremoved 25 (--snpselectionlist {snpselectionfile})`
 
 Note that the `--gte` switch only applies if you want to use a `genotypeexpressioncoupling` file, like the `--snpselectionlist` this is also optional.
 
@@ -299,7 +295,7 @@ The *cis*-QTL mapping can be performed in a single command. Standard settings fo
 
 The command needed to be issued for this *cis*-QTL analysis:
 
-`java –jar eqtl-mapping-pipeline.jar --mode metaqtl --in {genotypedir} --out {outdir} --inexp traitfile --inexpplatform {platformidentifier} --inexpannot {annotationfile} --cis --binary --perm 10 --maf 0.01`
+`java –jar -Xmx40g -Xms20g -XX:StringTableSize=10000019 -XX:MaxPermSize=512m eqtl-mapping-pipeline.jar --mode metaqtl --in {genotypedir} --out {outdir} --inexp traitfile --inexpplatform {platformidentifier} --inexpannot {annotationfile} --cis --binary --perm 10 --maf 0.01`
 
 If you are running the software in a cluster or a multithreaded environment, you can specify the number of threads to use (`nrthreads`) by appending the command above with the following command line switch `--threads nrthreads` (nrthreads should be an integer).
 
@@ -325,7 +321,7 @@ This section describes the binary output files generated using the `--binary` co
 ###Checking SNPs with proxies within a probe
 To make sure that we can later validate that an eQTL is not an artefact of a proxy SNPs within the probe binding region we run the script below. The validCombinations file contains all SNP-probe combinations that are save to analyse. 
 
-`java -jar eqtl-mapping-pipeline.jar --metamode determineSnpProbList -dp 0.2 -r 0.2 -ri {genotypedir} -rt TRITYPER -pm 1 -i {annotationfile} -o {outdir}/validCombinations.txt`
+`java -jar -Xmx10g -Xms10g eqtl-mapping-pipeline.jar --metamode determineSnpProbList -dp 0.2 -r 0.2 -ri {genotypedir} -rt TRITYPER -pm 1 -i {annotationfile} -o {outdir}/validCombinations.txt`
 
 ###Cis-eQTL mapping completed
 
