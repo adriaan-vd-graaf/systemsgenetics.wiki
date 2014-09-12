@@ -31,7 +31,7 @@ NB: make sure to download `eqtl-mapping-pipeline-1.2.4-SNAPSHOT-dist.zip` or
 Additionally you will need the following reference files:
 
 - Giant genotype reference file, which can be downloaded [here](ftp://share.sph.umich.edu/1000genomes/fullProject/2012.03.14/GIANT.phase1_release_v3.20101123.snps_indels_svs.genotypes.refpanel.ALL.vcf.gz.tgz).
-- The annotation files for the expression probes.
+- The annotation files for the expression probes, which can be downloaded from the FTP.
 
 ##Before you start
 
@@ -131,7 +131,7 @@ For the eQTL mapping the data needs to be in TriTyper format. Using [GenotypeHar
 
 `java -jar ./GenotypeHarmonizer.jar -i {locationOfInputData} -I {InputType} -o {Outputlocation} -O TRITYPER -r {locationOf1000G-GiantVcfs} --refType VCF_FOLDER --update-id -cf 0.95 -hf 0.0001 -mf 0.01 -mrf 0.5 -ip 0`
 
-Input arguments: `-i` location of the input data, `-I` [input type](https://github.com/molgenis/systemsgenetics/wiki/Genotype-Harmonizer#--inputetype---reftype-options), `-o` output location, `-O` output type TRITYPER, `-r` location of the reference data, `--refType` is the reference data. See the Genotype Harmonization manual for further [details](https://github.com/molgenis/systemsgenetics/wiki/Genotype-Harmonizer#arguments-overview) on the input flags. 
+Input arguments: `-i` location of the input data, `-I` [input type](https://github.com/molgenis/systemsgenetics/wiki/Genotype-Harmonizer#--inputetype---reftype-options), `-o` output location, `-O` output type TRITYPER, `-r` location of the reference data, `--refType` is the type of reference data. See the Genotype Harmonization manual for further [details](https://github.com/molgenis/systemsgenetics/wiki/Genotype-Harmonizer#arguments-overview) on the input flags. 
 
 :white_check_mark: Please upload your logs file to the central server.
 
@@ -148,7 +148,7 @@ Before continuing, now is a good time to check whether your files are in the cor
 
 * All required [TriTyper files](https://github.com/molgenis/systemsgenetics/wiki/File%20descriptions#trityper-genotype-data) are in your `genotypedir`.
 * The expression files are formatted properly.
-* You have an `annotationfile` (you should have downloaded this at the start).
+* You have an `annotationfile` (you should have downloaded this from the FTP at the start).
 * The identifiers of samples are identicial in your expression and genotype files. If not, you should make a file to link the proper samples. This file is called a `genotypeexpressioncoupling` file,  the format is described here: [Genotype - phenotype coupling](https://github.com/molgenis/systemsgenetics/wiki/File%20descriptions#genotype---phenotype-coupling). This file is not necessary if the names are already matched.
 
 
@@ -207,7 +207,7 @@ For details how this exactly works, please have a look at the paper.
 ###Preparations/variables
 1. Note down the full path to your TriTyper genotype data directory. We will refer to this directory as `genotypedir`. 
 2. Determine the full path of the expression data produced in step 3, the file ending with "CovariatesRemoved.txt.gz". We will refer to this path as `traitfile`. 
-3. Locate your `annotationfile`. Also note down the `platformidentifier`, which is written in the first column of the `annotationfile`.
+3. Locate your `annotationfile`. Also note down the `platformidentifier`, which is written in the first column of the `annotationfile`. Illumina HT12-V3: "GPL6947", Illumina HT12-V4: "GPL10558"
 4. (Optional) Locate your `genotypeexpressioncoupling` if you have such a file. You can also use this file to test specific combinations of genotype and expression individuals. 
 5. Find a location on your hard drive to store the output. We will refer to this directory as `outputdir`.
 
@@ -264,10 +264,10 @@ Always rerun the sample Mix-up Mapper after removing or changing sample IDs and 
 
 ##Step 5 - Removing principal components
 Prior to QTL mapping, we would like to remove the first expression 25 components to increases power to detect *cis*- and *trans*-QTLs. 
-As we have seen that some PCs explain genetic variation, we perform our analysis on data only adjusted for PCs which explain no genetic variation. To identify the PCs that have no genetic association, we perform a QTL mapping on the principal component eigenvector matrix (PCAOverSamplesEigenvectorsTransposed.txt.gz). We call PCs genetically associated when they have a FDR of 0 (thus selecting truly significantly affected components only). 
+As we have seen that some PCs explain genetic variation, we perform our analysis on data only adjusted for PCs which explain no genetic variation. To identify the PCs that have no genetic association, we perform a QTL mapping on the principal component eigenvector matrix (PCAOverSamplesEigenvectorsTransposed.txt.gz). We call PCs genetically associated when they have a FDR of 0 (thus selecting highly significantly affected components only). 
 
 ###Preparations
-1. Note down the full path to your TriTyper genotype data directory. We will refer to this directory as `genotypedir`. 
+1. Note down the full path to your TriTyper genotype data directory, created in [step 2](#step-2---preparation-of-genotype-data). We will refer to this directory as `genotypedir`. 
 2. Determine the full path of the expression data you want to use, this will be the file created in [step 3](#step-3---expression-data-normalization) before PC correction. File name will end with "CovariatesRemoved.txt.gz". 
 3. (Optional) Locate your `genotypeexpressioncoupling` if you have such a file. You can also use this file to test specific combinations of genotype and expression individuals. 
 4. Find a location on your hard drive to store the output. We will refer to this directory as `outputdir`.
@@ -283,15 +283,15 @@ Note that the `--gte` switch only applies if you want to use a `genotypeexpressi
 :white_check_mark: Please upload your log file to the central server.
 
 ###Check your data
-After running the nongeneticPcaCorrection command, the `outdir` will contain the output of a full QTL mapping on the eigenvectors for your dataset. At the location of your input expression data the program has written a new PC corrected expression file, which was corrected for all components but the ones under genetic control (FDR 0). So if the process has finished succesfully there should be a new file which ends on "25PCAsOverSamplesRemoved-GeneticVectorsNotRemoved.txt.gz". This is the `traitfile` which we are going to use in the subsequent *cis*-QTL mapping.
+After running the nongeneticPcaCorrection command, the `outdir` will contain the output of a full QTL mapping on the eigenvectors for your dataset. At the location of your input expression data the program has written a new PC corrected expression file, which was corrected for all components but the ones under genetic control (FDR 0). So if the process has finished succesfully there should be a new file which ends with "25PCAsOverSamplesRemoved-GeneticVectorsNotRemoved.txt.gz". This is the `traitfile` which we are going to use in the subsequent *cis*-QTL mapping.
 
 ##Step 6 - Performing the cis-eQTL analysis
 The *cis*-QTL mapping can be performed in a single command. Standard settings for the *cis*-eQTL mapping are: HWEP > 0.0001, MAF > 0.01, and Call Rate > 0.95. For *cis*-eQTL mapping, the maximum distance between the SNP and the middle of the probe is 250,000 bp. To control for multiple testing, we perform 10 permutations, thereby shuffling sample labels, to calculate the false discovery rate (FDR) controled at 0.05.
 
 ###Preparations
-1. Note down the full path to your TriTyper genotype data directory. We will refer to this directory as `genotypedir`. 
+1. Note down the full path to your TriTyper genotype data directory, created in [step 2](#step-2---preparation-of-genotype-data). We will refer to this directory as `genotypedir`. 
 2. Determine the full path of the trait data you want to use, created in [step 5](#step-5---removing-principal-components). We will refer to this path as `traitfile`. 
-3. Locate your expression probe annotation file: `annotationfile`. Also note down the `platformidentifier`.
+3. Locate your expression probe annotation file: `annotationfile`. Also note down the `platformidentifier`. Illumina HT12-V3: "GPL6947", Illumina HT12-V4: "GPL10558"
 4. (Optional) Locate your `genotypeexpressioncoupling` if you have such a file. You can also use this file to test specific combinations of genotype and expression individuals. 
 5. Find a location on your hard drive to store the output. We will refer to this directory as `outputdir`.
 
@@ -325,7 +325,7 @@ This section describes the binary output files generated using the `--binary` co
 ###Checking SNPs with proxies within a probe
 To make sure that we can later validate that an eQTL is not an artefact of a proxy SNPs within the probe binding region we run the script below. The validCombinations file contains all SNP-probe combinations that are save to analyse. 
 
-`java -jar eqtl-mapping-pipeline.jar --metamode determineSnpProbList -dp 0.2 -r 0.2 -mf 0.01 -vc 0.75 -ri {genotypedir} -rt TRITYPER -pm 1 -i {annotationfile} -o {outdir}/validCombinations.txt`
+`java -jar eqtl-mapping-pipeline.jar --metamode determineSnpProbList -dp 0.2 -r 0.2 -ri {genotypedir} -rt TRITYPER -pm 1 -i {annotationfile} -o {outdir}/validCombinations.txt`
 
 ###Cis-eQTL mapping completed
 
