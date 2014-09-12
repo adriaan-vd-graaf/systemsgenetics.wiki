@@ -23,10 +23,10 @@ You will need three programs to perform the QTL analysis.
 
 - The [PLINK](http://pngu.mgh.harvard.edu/~purcell/plink/) toolcase, to calculate MDS components.
 - The software to process and convert the genotype data, [Genotype Harmonizer](https://github.com/molgenis/systemsgenetics/wiki/Genotype%20Harmonizer%20Download).
-- The actual QTL mapping software. You can download the latest version of the software here: [Latest version](http://www.molgenis.org/jenkins/job/systemsgenetics/nl.systemsgenetics$eqtl-mapping-pipeline/lastBuild/).
+- The actual QTL mapping software. You can download the latest version of the software here: [Latest version](http://www.molgenis.org/jenkins/job/systemsgenetics/nl.systemsgenetics$eqtl-mapping-pipeline/lastBuild/) or from the FTP server.
 
-NB: make sure to download `eqtl-mapping-pipeline-1.2.*-SNAPSHOT-dist.zip` or 
-`eqtl-mapping-pipeline-1.2.*-SNAPSHOT-dist.tar.gz`
+NB: make sure to download `eqtl-mapping-pipeline-1.2.4-SNAPSHOT-dist.zip` or 
+`eqtl-mapping-pipeline-1.2.4-SNAPSHOT-dist.tar.gz`
 
 Additionally you will need the following reference files:
 
@@ -42,7 +42,7 @@ In this manual we assume that you have basic knowledge on how to work with the j
 * The software is able to process GZipped text files as input files (however, not files in .tar archives), which allows you to save space on your hard drive.
 
 ##Uploading the results
-You either already have or you will receive information on how to upload your results. Please make sure to also upload the log files of the steps where asked.
+We use an FTP server to collect all the results and log files. You can obtain an account via patrickdeelen@gmail.com. If you need any advice how to work with a FTP server feel free to ask for help. Please make sure to also upload the log files of the steps where asked.
 
 ##Step-by-step eQTL analysis
 This is a step-by-step guide which will guide you through the eQTL mapping process using our software. Our general method consists of six steps described below:
@@ -127,11 +127,11 @@ For the eQTL mapping the data needs to be in TriTyper format. Using [GenotypeHar
 
 :exclamation: **Important** when you are using imputed genotypes make sure to use as an input format a file that contains the probabilities or dosages and not just genotype calls. In case of doubt please contact patrickdeelen@gmail.com
 
-:pushpin: Note: please make sure to use verion 1.4.5 of the Genotype Harmoinzer.
+:pushpin: Note: please make sure to use verion 1.4.6 of the Genotype Harmoinzer.
 
-`java -jar ./GenotypeHarmonizer.jar -i {locationOfInputData} -I {InputType} -o {Outputlocation} -O TRITYPER -r {locationOf1000G-GiantVcfs} --refType VCF_FOLDER --update-id -cf 0.95 -hf 0.0001 -mf 0.01`
+`java -jar ./GenotypeHarmonizer.jar -i {locationOfInputData} -I {InputType} -o {Outputlocation} -O TRITYPER -r {locationOf1000G-GiantVcfs} --refType VCF_FOLDER --update-id -cf 0.95 -hf 0.0001 -mf 0.01 -mrf 0.5 -ip 0`
 
-Input arguments: `-i` location of the input data, `-I` [input type](https://github.com/molgenis/systemsgenetics/wiki/Genotype-Harmonizer#--inputetype---reftype-options), `-o` output location, `-O` output type TRITYPER, `-r` location of the reference data, `--refType` is the reference data, `-cf` is used for the callrate filter, `-hf` is used for the Hardy-Weinberg equilibrium threshold,`-mf` is used for minor allele frequency threshold. See the Genotype Harmonization manual for further [details](https://github.com/molgenis/systemsgenetics/wiki/Genotype-Harmonizer#arguments-overview) on the input flags. 
+Input arguments: `-i` location of the input data, `-I` [input type](https://github.com/molgenis/systemsgenetics/wiki/Genotype-Harmonizer#--inputetype---reftype-options), `-o` output location, `-O` output type TRITYPER, `-r` location of the reference data, `--refType` is the reference data. See the Genotype Harmonization manual for further [details](https://github.com/molgenis/systemsgenetics/wiki/Genotype-Harmonizer#arguments-overview) on the input flags. 
 
 :white_check_mark: Please upload your logs file to the central server.
 
@@ -167,13 +167,15 @@ Our general normalization strategy for Illumina array-based expression data cons
 
 Run these steps using the following command:
 
-`java –jar eqtl-mapping-pipeline.jar --mode normalize --in traitfile --out outdir --qqnorm --centerscale --adjustcovariates --cov {covariatefile} --adjustPCA --maxnrpcaremoved 1 --stepsizepcaremoval 1`
+`java –jar eqtl-mapping-pipeline.jar --mode normalize --in traitfile --out outdir --qqnorm --centerscale --adjustcovariates --cov {covariatefile} --adjustPCA --maxnrpcaremoved 0 --stepsizepcaremoval 0`
 
 For details on the covariate file [see this link](https://github.com/molgenis/systemsgenetics/wiki/File%20descriptions#phenotype-file-covariate-file). We want to use the Plink MDS results as confounders for our analysis. Before we can use the plink mds results we need to run this command: `awk '{print $2,$4,$5,$6,$7}' < plink.mds > plinkMds.txt`. Please make sure that the samples names in this file correspond to the sample names in the expression data. 
 
 After probe centering, sample z-transformation, and removal of covariates, a tab-separated gzipped plaintext file is created with an identical number of rows and columns as the input file. This means these files can subsequently be used during eQTL mapping.
 
-During this process we also calculate and output the first component. Please plot this principal component. At most you might observe a few clear outliers, please remove these samples from the analysis. In case of doubt feel free to contact patrickdeelen@gmail.com for support, please provide a plot of the first component.
+Use the command below to extract the first 2 principle components, please plot these components. At most you might observe a few clear outliers, please remove these samples from the analysis. In case of doubt feel free to contact patrickdeelen@gmail.com for support, please provide a plot of the first component.
+
+`zcat Muscle_ExpressionData.QuantileNormalized.Log2Transformed.ProbesCentered.SamplesZTransformed.PCAOverSamplesEigenvectors.txt.gz | awk 'BEGIN {OFS="\t"} NR == 1 {print "Sample","Comp1","Comp2"} NR > 1 {print $1,$2,$3}' > pc1_2.txt`
 
 ###Check your data
 Running the general normalization procedure yields a number of files in the directory of your `traitfile`, or in the `outdir` if you specified one. The default procedure will generate file suffixes listed below. Suffixes will be appended in the default order as described above. Selecting multiple normalization methods will add multiple suffixes. Please do **not** remove or replace ANY intermediate files as they may be used in subsequent steps.
