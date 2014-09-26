@@ -39,7 +39,7 @@ In this manual we assume that you have basic knowledge on how to work with the j
 We use an FTP server to collect all the results and log files. You can obtain an account via patrickdeelen@gmail.com. If you need any advice how to work with a FTP server feel free to ask for help. Please make sure to also upload the log files of the steps where asked.
 
 ##Step-by-step eQTL analysis
-This is a step-by-step guide which will guide you through the eQTL mapping process using our software. Our general method consists of six steps described below:
+This is a step-by-step guide which will guide you through the eQTL mapping process using our software. Our general method consists of seven steps described below:
 
 * [Step 1 - Preparation of expression data](#step-1---preparation-of-expression-data)
 * [Step 2 - Preparation of genotype data](#step-2---preparation-of-genotype-data)
@@ -127,7 +127,7 @@ For the eQTL mapping the data needs to be in TriTyper format. Using [GenotypeHar
 
 Input arguments: `-i` location of the input data, `-I` [input type](https://github.com/molgenis/systemsgenetics/wiki/Genotype-Harmonizer#--inputetype---reftype-options), `-o` output location, `-O` output type TRITYPER, `-r` location of the reference data, `--refType` is the type of reference data. See the Genotype Harmonization manual for further [details](https://github.com/molgenis/systemsgenetics/wiki/Genotype-Harmonizer#arguments-overview) on the input flags. 
 
-:white_check_mark: Please upload your logs file to the central server.
+:white_check_mark: Please upload your logs file to the FTP server.
 
 If you ran the GenotypeHarmonizer per chromosome, you now need to merge all TriTyper folders per chromosome to one TriTyper folder containig data from all chromosomes. By using the following command you merge the individual TriTyper folders.
 
@@ -178,6 +178,7 @@ Running the general normalization procedure yields a number of files in the dire
 |Suffix|Description|
 |----|-----------|
 |**QuantileNormalized**|Quantile Normalized trait data.|
+|**Log2Transformed**|Log2 transformed data.|
 |**ProbesCentered**|Probes were centered.|
 |**SamplesZTransformed**|Samples were Z-transformed.|
 |**CovariatesRemoved**|Expression data was adjusted for covariates.|
@@ -274,7 +275,7 @@ To run the mapping on the eigenvectors and to subsequently remove the PCs which 
 
 Note that the `--gte` switch only applies if you want to use a `genotypeexpressioncoupling` file, like the `--snpselectionlist` this is also optional.
 
-:white_check_mark: Please upload your log file to the central server.
+:white_check_mark: Please upload your log file to the FTP server.
 
 ###Check your data
 After running the nongeneticPcaCorrection command, the `outdir` will contain the output of a full QTL mapping on the eigenvectors for your dataset. At the location of your input expression data the program has written a new PC corrected expression file, which was corrected for all components but the ones under genetic control (FDR 0). So if the process has finished succesfully there should be a new file which ends with "25PCAsOverSamplesRemoved-GeneticVectorsNotRemoved.txt.gz". This is the `traitfile` which we are going to use in the subsequent *cis*-QTL mapping.
