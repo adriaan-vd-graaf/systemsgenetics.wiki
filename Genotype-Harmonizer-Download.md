@@ -1,5 +1,10 @@
 The [[Genotype Harmonizer]] releases can be downloaded here. On the bottom of the page there is also a link to the latest snap-shot version. Usage information can be found [here](Genotype Harmonizer)
 
+### Version 1.4.7 (03-10-2014)
+Added better error messages in case all samples or variants are removed by the filters.
+* [GenotypeHarmonizer-1.4.7-dist.zip](http://www.molgenis.org/downloads/GenotypeHarmonizer/GenotypeHarmonizer-1.4.7-dist.zip)
+* [GenotypeHarmonizer-1.4.7-dist.tar.gz](http://www.molgenis.org/downloads/GenotypeHarmonizer/GenotypeHarmonizer-1.4.7-dist.tar.gz)
+
 ### Version 1.4.6 (12-09-2014)
 Added MACH R2 Measure to filter the input data.
 
