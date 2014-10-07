@@ -2,7 +2,9 @@ The [[Genotype Harmonizer]] releases can be downloaded below. On the bottom of t
 
 ### Version 1.4.9 (07-10-2014)
 Better handling of variants without a mapping.
+
 Fixed problems with TriTyper writer when performing both sample filter as alignment in a single run.
+
 * [GenotypeHarmonizer-1.4.9-dist.zip](http://www.molgenis.org/downloads/GenotypeHarmonizer/GenotypeHarmonizer-1.4.9-dist.zip)
 * [GenotypeHarmonizer-1.4.9-dist.tar.gz](http://www.molgenis.org/downloads/GenotypeHarmonizer/GenotypeHarmonizer-1.4.9-dist.tar.gz)
 
