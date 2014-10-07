@@ -1,4 +1,4 @@
-The [[Genotype Harmonizer]] releases can be downloaded here. On the bottom of the page there is also a link to the latest snap-shot version. Usage information can be found [here](Genotype Harmonizer)
+The [[Genotype Harmonizer]] releases can be downloaded below. On the bottom of the page there is also a link to the latest snap-shot version. Usage information can be found [here](Genotype Harmonizer)
 
 ### Version 1.4.9 (07-10-2014)
 Better handling of variants without a mapping.
