@@ -92,7 +92,7 @@ Our software is able to use both unimputed called genotypes, as well as imputed 
 
 You will need to correct the expression data for 4 MDS components during the gene expression normalization step. First we need to get our data into the PLINK format, it is recommend to use the binary PLINK format and you should therefore have these files: mydata.bed, mydata.fam and mydata.bim. 
 
-:pushpin: Note: this step should be performed using the **non** imputed data. If you run into problems feel free to contact bonder.m.j @ gmail.com for advice.
+:pushpin: Note: this step should be performed using the **non** imputed **autosomal** data. If you run into problems feel free to contact bonder.m.j @ gmail.com for advice.
 
 Because PLINK uses complete linkage agglomerative clustering, based on pairwise identity-by-state (IBS) distance we first need to execute this command:
 
@@ -115,6 +115,8 @@ This command creates the file plink.mds which contains one row per individual wi
 * C4 - Position on fourth dimension;
 
 You can find more information on [PLINK website](http://pngu.mgh.harvard.edu/~purcell/plink/strat.shtml)
+
+Note it is not recommended to exclude samples at this step. This can easily be done at a later stage using the genotype to expression coupling file. Having all samples will help in step 4 to more accurate resolve sample mixups should they exist.
 
 :white_check_mark: Please upload your log file to the central server.
 
@@ -184,7 +186,7 @@ Running the general normalization procedure yields a number of files in the dire
 |**PCAOverSamplesEigenvectors**|Eigenvectors created during eigenvalue decomposition of the methylation sample correlation matrix (created from the Quantile Normalized, Log2 Transformed, Z-transformed data)|
 |**PCAOverSamplesEigenvectorsTransposed**|Eigenvectors transposed|
 |**PCAOverSamplesPrincipalComponents**|Principal Components describing the sample correlation matrix (created from the Quantile Normalized, Log2 Transformed, Z-transformed data)|
-|**nPCAsOverSamplesRemoved**|Methylation data, Quantile Normalized, Log2 Transformed, Z-transformed, with n Principal Components regressed out.|
+
 
 
 ##Step 4 - MixupMapper
