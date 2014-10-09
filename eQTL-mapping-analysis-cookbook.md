@@ -188,8 +188,6 @@ Running the general normalization procedure yields a number of files in the dire
 |**PCAOverSamplesEigenvectors**|Eigenvectors created during eigenvalue decomposition of the expression sample correlation matrix (created from the Quantile Normalized, Log2 Transformed, Z-transformed data)|
 |**PCAOverSamplesEigenvectorsTransposed**|Eigenvectors transposed|
 |**PCAOverSamplesPrincipalComponents**|Principal Components describing the sample correlation matrix (created from the Quantile Normalized, Log2 Transformed, Z-transformed data)|
-|**nPCAsOverSamplesRemoved**|Expression data, Quantile Normalized, Log2 Transformed, Z-transformed, with n Principal Components regressed out.|
-
 
 
 ##Step 4 - MixupMapper
