@@ -182,10 +182,10 @@ Running the general normalization procedure yields a number of files in the dire
 |**ProbesCentered**|Probes were centered.|
 |**SamplesZTransformed**|Samples were Z-transformed.|
 |**CovariatesRemoved**|Methylation data was adjusted for covariates.|
-|**PCAOverSamplesEigenvalues**|Eigenvalues created during eigenvalue decomposition of the methylation sample correlation matrix (created from the Quantile Normalized, Log2 Transformed, Z-transformed data)|
-|**PCAOverSamplesEigenvectors**|Eigenvectors created during eigenvalue decomposition of the methylation sample correlation matrix (created from the Quantile Normalized, Log2 Transformed, Z-transformed data)|
+|**PCAOverSamplesEigenvalues**|Eigenvalues created during eigenvalue decomposition of the methylation sample correlation matrix (created from the Quantile Normalized, Z-transformed data)|
+|**PCAOverSamplesEigenvectors**|Eigenvectors created during eigenvalue decomposition of the methylation sample correlation matrix (created from the Quantile Normalized, Z-transformed data)|
 |**PCAOverSamplesEigenvectorsTransposed**|Eigenvectors transposed|
-|**PCAOverSamplesPrincipalComponents**|Principal Components describing the sample correlation matrix (created from the Quantile Normalized, Log2 Transformed, Z-transformed data)|
+|**PCAOverSamplesPrincipalComponents**|Principal Components describing the sample correlation matrix (created from the Quantile Normalized, Z-transformed data)|
 
 
 
