@@ -22,7 +22,7 @@ You will need four programs to perform the QTL analysis.
 
 - The software to process the methylation data. You can download the latest version of the 450K_DataProcessing R scripts [here](https://github.com/Bonder-MJ/450K_DataProcessing/archive/master.zip).
 - The [PLINK](http://pngu.mgh.harvard.edu/~purcell/plink/) toolcase, to calculate MDS components.
-- The software to process and convert the genotype data, [Genotype Harmonizer](https://github.com/molgenis/systemsgenetics/wiki/Genotype%20Harmonizer%20Download).
+- The software to process and convert the genotype data, please use version **1.2.4** available here: [Genotype Harmonizer](https://github.com/molgenis/systemsgenetics/wiki/Genotype%20Harmonizer%20Download).
 - The actual QTL mapping software. You can download version **1.2.4** of the software from the FTP, or you can find it here: [eqtl-mapping-pipeline-1.2.4-SNAPSHOT-dist.zip](https://molgenis26.target.rug.nl/downloads/eqtl-mapping-pipeline-1.2.4-SNAPSHOT-dist.zip) or 
 [eqtl-mapping-pipeline-1.2.4-SNAPSHOT-dist.tar.gz](https://molgenis26.target.rug.nl/downloads/eqtl-mapping-pipeline-1.2.4-SNAPSHOT-dist.tar.gz)
 
