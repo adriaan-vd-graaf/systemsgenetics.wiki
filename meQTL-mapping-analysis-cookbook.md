@@ -152,15 +152,15 @@ Before continuing, now is a good time to check whether your files are in the cor
 Now let's perform an additional normalization to normalize the methylation data to an optimal format for the meQTL mapping. For the methylation data we will perform the following steps:
 
 1. Quantile normalization
-2. Probe centering and scaling (Z-transformation): (Methylation<sub>Probe,Sample</sub> = Methylation<sub>Probe,Sample</sub> – MeanProbe) / Std.Dev.<sub>Probe</sub>
-3. Removal of covariates - Correct gene methylation data for first 4 MDS of the GWAS data – to remove possible population stratification
+2. Probe centering and scaling (Z-transformation): (Methylation<sub>Probe,Sample</sub> = Methylation<sub>Probe,Sample</sub> - MeanProbe) / Std.Dev.<sub>Probe</sub>
+3. Removal of covariates - Correct gene methylation data for first 4 MDS of the GWAS data - to remove possible population stratification
 	* We run a Generalized Linear Model with the probes as dependent variables, and the GWAS MDS as 
 4. Principal component adjustment
-    * In the Principal Component Analysis, the software tries to convert the normalized and standardized expression results into a set of values of uncorrelated variables, called Principal Components (PCs). The number of PCs is equal to the number of samples, and the first PCs explain a higher variance than the last PCs. By adjusting the normalized and standardized expression data for a set of PCs (like we did with the removal of the covariates – use of a Generalized Linear Model), we try to remove batch effects in the data. By removing them in an incremental way, we try to find the optimal number of PCs to remove.*
+    * In the Principal Component Analysis, the software tries to convert the normalized and standardized expression results into a set of values of uncorrelated variables, called Principal Components (PCs). The number of PCs is equal to the number of samples, and the first PCs explain a higher variance than the last PCs. By adjusting the normalized and standardized expression data for a set of PCs (like we did with the removal of the covariates - use of a Generalized Linear Model), we try to remove batch effects in the data. By removing them in an incremental way, we try to find the optimal number of PCs to remove.*
 
 Run these steps using the following command:
 
-`java -Xmx15g -Xms15g –jar eqtl-mapping-pipeline.jar --mode normalize --in traitfile --out outdir --qqnorm --centerscale --adjustcovariates --cov {covariatefile} --adjustPCA --maxnrpcaremoved 0 --stepsizepcaremoval 0`
+`java -Xmx15g -Xms15g -jar eqtl-mapping-pipeline.jar --mode normalize --in traitfile --out outdir --qqnorm --centerscale --adjustcovariates --cov {covariatefile} --adjustPCA --maxnrpcaremoved 0 --stepsizepcaremoval 0`
 
 For details on the covariate file [see this link](https://github.com/molgenis/systemsgenetics/wiki/File%20descriptions#phenotype-file-covariate-file). We want to use the Plink MDS results as confounders for our analysis. Before we can use the plink mds results we need to run this command: `awk '{print $2,$4,$5,$6,$7}' < plink.mds > plinkMds.txt`. Please make sure that the samples names in this file correspond to the sample names in the expression data.
 
@@ -206,7 +206,7 @@ For details how this exactly works, please have a look at the paper.
 ###Commands to be issued
 The *MixupMapper* analysis can be run using the following command:
 
-`java -Xmx15g -Xms15g –jar eqtl-mapping-pipeline.jar --mode mixupmapper --in {genotypedir} --out {outdir} --inexp {traitfile} --inexpplatform GPL13534 --inexpannot {annotationfile} --snps {snpfile} (--testall) (--gte {genotypephenotypecoupling})`
+`java -Xmx15g -Xms15g -jar eqtl-mapping-pipeline.jar --mode mixupmapper --in {genotypedir} --out {outdir} --inexp {traitfile} --inexpplatform GPL13534 --inexpannot {annotationfile} --snps {snpfile} (--testall) (--gte {genotypephenotypecoupling})`
 
 We want to test a subset of SNPs as testing a full 1000G imputed dataset will take a lot of time. To do so we can use [this snpfile](https://github.com/molgenis/systemsgenetics/raw/master/eqtl-mapping-pipeline/src/main/resources/cisSnps.txt.gz) and adding this flag: `--snps {snpfile}` (remember to use the full path).
 
@@ -268,7 +268,7 @@ As we have seen that some PCs explain genetic variation, we perform our analysis
 ###Commands to be issued
 To run the mapping on the eigenvectors and to subsequently remove the PCs which are not under genetic control, use the following command:
 
-`java -Xmx10g -Xms10g -XX:StringTableSize=5003 –jar eqtl-mapping-pipeline.jar --metamode nongeneticPcaCorrection --in {TriTyper location}  --inexp {traitfile} (--gte {gtefile}) --out {outdir} --adjustPCA --stepsizepcaremoval 25 --maxnrpcaremoved 25 (--snpselectionlist {snpselectionfile})`
+`java -Xmx10g -Xms10g -XX:StringTableSize=5003 -jar eqtl-mapping-pipeline.jar --metamode nongeneticPcaCorrection --in {TriTyper location}  --inexp {traitfile} (--gte {gtefile}) --out {outdir} --adjustPCA --stepsizepcaremoval 25 --maxnrpcaremoved 25 (--snpselectionlist {snpselectionfile})`
 
 Note that the `--gte` switch only applies if you want to use a `genotypephenotype` coupling file, like the `--snpselectionlist` this is also optional.
 
@@ -291,7 +291,7 @@ The cis-QTL mapping can be performed in a single command. Standard settings for 
 
 The command needed to be issued for this *cis*-QTL analysis:
 
-`java -Xmx50g -Xms25g -XX:StringTableSize=10000019 -XX:MaxPermSize=512m –jar eqtl-mapping-pipeline.jar --mode metaqtl --in {genotypedir} --out {outdir} --inexp traitfile --inexpplatform GPL13534 --inexpannot {annotationfile} --cis --binary --perm 10 --maf 0.01`
+`java -Xmx50g -Xms25g -XX:StringTableSize=10000019 -XX:MaxPermSize=512m -jar eqtl-mapping-pipeline.jar --mode metaqtl --in {genotypedir} --out {outdir} --inexp traitfile --inexpplatform GPL13534 --inexpannot {annotationfile} --cis --binary --perm 10 --maf 0.01`
 
 If you are running the software in a cluster or a multithreaded environment, you can specify the number of threads to use (`nrthreads`) by appending the command above with the following command line switch `--threads nrthreads` (nrthreads should be an integer).
 
