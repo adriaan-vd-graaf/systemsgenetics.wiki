@@ -268,7 +268,7 @@ As we have seen that some PCs explain genetic variation, we perform our analysis
 4. Find a location on your hard drive to store the output. We will refer to this directory as `outputdir`.
 5. (Optional) Download a list of SNPs to use for the [analysis](https://github.com/molgenis/systemsgenetics/raw/master/eqtl-mapping-pipeline/src/main/resources/cisSnps.txt.gz). As with *MixupMapper*, SNPs will only be tested with a minor allele frequency of > 0.05, a Hardy-Weinberg P-value > 0.001 and a call-rate > 0.95. Examples of these files can be found here: [resources](https://github.com/molgenis/systemsgenetics/raw/master/eqtl-mapping-pipeline/src/main/resources)
 
-**At the 15th of October we fixed a bug which caused an error during this step. If you downloaded the software prior to the 15th of October please download a new version from the locations mentioned in chapter 1.**
+:exclamation: **Important** At the 15th of October we fixed a bug which caused an error during this step. If you downloaded the software prior to the 15th of October please download a new version from the locations mentioned in chapter 1.
 
 ###Commands to be issued
 To run the mapping on the eigenvectors and to subsequently remove the PCs which are not under genetic control, use the following command:
