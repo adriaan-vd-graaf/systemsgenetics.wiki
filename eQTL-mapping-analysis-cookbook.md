@@ -189,6 +189,7 @@ Running the general normalization procedure yields a number of files in the dire
 |**PCAOverSamplesEigenvectorsTransposed**|Eigenvectors transposed|
 |**PCAOverSamplesPrincipalComponents**|Principal Components describing the sample correlation matrix (created from the Quantile Normalized, Log2 Transformed, Z-transformed data)|
 
+:white_check_mark: Please upload your log file to the FTP server.
 
 ##Step 4 - MixupMapper
 We have shown in a paper published in Bioinformatics ([Westra et al.: *MixupMapper: correcting sample mix-ups in genome-wide datasets increases power to detect small genetic effects*](http://bioinformatics.oxfordjournals.org/content/27/15/2104)), that sample mix-ups often occur in genetical genomics datasets (i.e. datasets with both genotype and gene expression data). Therefore, we developed a method called *MixupMapper*, which is implemented in the QTL Mapping Pipeline. This program performs the following steps:
@@ -256,6 +257,8 @@ Sample4		Sample4		-3.892			Sample3		-12.263	true
 In case of the example there are two mix-ups indentified. If you don't have any mix-ups you are done, otherwise you need to resolve or remove these mix-ups. Please check [this](https://github.com/molgenis/systemsgenetics/wiki/Resolving-mixups) separate document for instructions on fixing mix-ups. 
 
 Always rerun the sample Mix-up Mapper after removing or changing sample IDs and check if you actually fixed/removed mix-ups instead of creating more!
+
+:white_check_mark: Please upload your logs file to the FTP server.
 
 ##Step 5 - Removing principal components
 Prior to QTL mapping, we would like to remove the first 25 expression components to increase the power to detect *cis*- and *trans*-QTLs. 
