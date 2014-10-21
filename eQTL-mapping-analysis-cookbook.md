@@ -320,7 +320,7 @@ This section describes the binary output files generated using the `--binary` co
 |excludedSNPsBySNPProbeCombinationFilter.txt.gz|There are no gene expression probes located within 250.000bp of this SNP position.|
 |ProbeQCLog.txt.gz|This file describes which probes have been excluded from analysis.|
 |SNPQCLog.txt.gz|This file contains QC information for all tested SNPs, including MAF, HWE-pvalue and call-rate (which is always 1.0 for imputed SNPs).|
-|UsedSettings|This file the settings used for the eQTL mapping.|
+|UsedSettings.txt|This file the settings used for the eQTL mapping.|
 
 ###Checking SNPs with proxies within a probe
 To make sure that we can later validate that an eQTL is not an artefact of a proxy SNPs within the probe binding region we run the script below. The validCombinations file contains all SNP-probe combinations that are save to analyse. 
