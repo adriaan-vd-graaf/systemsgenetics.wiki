@@ -299,7 +299,7 @@ The *cis*-QTL mapping can be performed in a single command. Standard settings fo
 
 The command needed to be issued for this *cis*-QTL analysis:
 
-`java -jar -Xmx40g -Xms20g -XX:StringTableSize=10000019 -XX:MaxPermSize=512m eqtl-mapping-pipeline.jar --mode metaqtl --in {genotypedir} --out {outdir} --inexp traitfile --inexpplatform {platformidentifier} --inexpannot {annotationfile} --cis --binary --perm 10 --maf 0.01 2>&1 | tee validCombinations.log`
+`java -jar -Xmx40g -Xms20g -XX:StringTableSize=10000019 -XX:MaxPermSize=512m eqtl-mapping-pipeline.jar --mode metaqtl --in {genotypedir} --out {outdir} --inexp traitfile --inexpplatform {platformidentifier} --inexpannot {annotationfile} --cis --binary --perm 10 --maf 0.01 2>&1 | tee {outdir}/cisEQtlMapping.log`
 
 If you are running the software in a cluster or a multithreaded environment, you can specify the number of threads to use (`nrthreads`) by appending the command above with the following command line switch `--threads nrthreads` (nrthreads should be an integer).
 
@@ -322,23 +322,20 @@ This section describes the binary output files generated using the `--binary` co
 |SNPQCLog.txt.gz|This file contains QC information for all tested SNPs, including MAF, HWE-pvalue and call-rate (which is always 1.0 for imputed SNPs).|
 |UsedSettings.txt|The settings used for the eQTL mapping.|
 |config.xml|The settings used for the eQTL mapping.|
+|cisEQtlMapping.log|Log file of the mapping.|
+
+:white_check_mark: Please uploads all the above mentioned result files
 
 ###Checking SNPs with proxies within a probe
 To make sure that we can later validate that an eQTL is not an artefact of a proxy SNPs within the probe binding region we run the script below. The validCombinations file contains all SNP-probe combinations that are save to analyse. 
 
 `java -jar -Xmx10g -Xms10g eqtl-mapping-pipeline.jar --metamode determineSnpProbList -dp 0.2 -r 0.2 -ri {genotypedir} -rt TRITYPER -pm 1 -i {annotationfile} -o {outdir}/validCombinations.txt 2>&1 | tee validCombinations.log`
 
+:white_check_mark: Please upload the valid combinations file and the log file.
+
 ###Cis-eQTL mapping completed
 
-:tada: You are done with the cis-eQTL analysis. Please upload:
-* Your results
-* The log file
-* validCombinations.txt
-* config.xml
-* UsedSettings.txt
-
- your results, the validCombinations file and your logs and drop a mail to patrickdeelen@gmail.com
-
+:tada: You are done with the cis-eQTL analysis. Please drop a mail to patrickdeelen@gmail.com when your uploads are completed
 
 ##Step 7 - Performing the trans-eQTL analysis
 :construction: Step 7 will be available once step 6 is finished for all datasets.
