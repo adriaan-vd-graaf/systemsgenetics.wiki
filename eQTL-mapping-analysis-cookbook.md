@@ -21,7 +21,7 @@ You can contact the authors of this manual and software at patrickdeelen@gmail.c
 ##Downloading the software and reference data
 You will need three programs to perform the QTL analysis. 
 
-- The [PLINK](http://pngu.mgh.harvard.edu/~purcell/plink/) toolcase, to calculate MDS components.
+- The [PLINK](http://pngu.mgh.harvard.edu/~purcell/plink/download.shtml) toolcase (v 1.07), to calculate MDS components.
 - The software to process and convert the genotype data, please download version **1.4.9**: [Genotype Harmonizer](https://github.com/molgenis/systemsgenetics/wiki/Genotype%20Harmonizer%20Download).
 - The actual QTL mapping software. You can download version **1.2.4A** of the software from the FTP, or you can find it here: [eqtl-mapping-pipeline-1.2.4A-SNAPSHOT-dist.zip](https://molgenis26.target.rug.nl/downloads/eqtl-mapping-pipeline-1.2.4A-SNAPSHOT-dist.zip) or 
 [eqtl-mapping-pipeline-1.2.4A-SNAPSHOT-dist.tar.gz](https://molgenis26.target.rug.nl/downloads/eqtl-mapping-pipeline-1.2.4A-SNAPSHOT-dist.tar.gz)
@@ -173,6 +173,8 @@ Use the command below to extract the first 2 principle components, please plot t
 
 `zcat ***.QuantileNormalized.Log2Transformed.ProbesCentered.SamplesZTransformed.PCAOverSamplesEigenvectors.txt.gz | awk 'BEGIN {OFS="\t"} NR == 1 {print "Sample","Comp1","Comp2"} NR > 1 {print $1,$2,$3}' > pc1_2.txt`
 
+:white_check_mark: Please upload your log file to the FTP server.
+
 ###Check your data
 Running the general normalization procedure yields a number of files in the directory of your `traitfile`, or in the `outdir` if you specified one. The default procedure will generate file suffixes listed below. Suffixes will be appended in the default order as described above. Selecting multiple normalization methods will add multiple suffixes. Please do **not** remove or replace ANY intermediate files as they may be used in subsequent steps.
  
@@ -188,8 +190,6 @@ Running the general normalization procedure yields a number of files in the dire
 |**PCAOverSamplesEigenvectors**|Eigenvectors created during eigenvalue decomposition of the expression sample correlation matrix (created from the Quantile Normalized, Log2 Transformed, Z-transformed data)|
 |**PCAOverSamplesEigenvectorsTransposed**|Eigenvectors transposed|
 |**PCAOverSamplesPrincipalComponents**|Principal Components describing the sample correlation matrix (created from the Quantile Normalized, Log2 Transformed, Z-transformed data)|
-
-:white_check_mark: Please upload your log file to the FTP server.
 
 ##Step 4 - MixupMapper
 We have shown in a paper published in Bioinformatics ([Westra et al.: *MixupMapper: correcting sample mix-ups in genome-wide datasets increases power to detect small genetic effects*](http://bioinformatics.oxfordjournals.org/content/27/15/2104)), that sample mix-ups often occur in genetical genomics datasets (i.e. datasets with both genotype and gene expression data). Therefore, we developed a method called *MixupMapper*, which is implemented in the QTL Mapping Pipeline. This program performs the following steps:
