@@ -21,10 +21,10 @@ You can contact the authors of this manual and software at natalia.tsernikova&nb
 You will need four programs to perform the QTL analysis. 
 
 - The software to process the methylation data. You can download the latest version of the 450K_DataProcessing R scripts [here](https://github.com/Bonder-MJ/450K_DataProcessing/archive/master.zip).
-- The [PLINK](http://pngu.mgh.harvard.edu/~purcell/plink/) toolcase, to calculate MDS components.
+- The [PLINK](http://pngu.mgh.harvard.edu/~purcell/plink/download.shtml) toolcase (v 1.07), to calculate MDS components.
 - The software to process and convert the genotype data, please use version **1.4.9** available here: [Genotype Harmonizer](https://github.com/molgenis/systemsgenetics/wiki/Genotype%20Harmonizer%20Download).
-- The actual QTL mapping software. You can download version **1.2.4** of the software from the FTP, or you can find it here: [eqtl-mapping-pipeline-1.2.4-SNAPSHOT-dist.zip](https://molgenis26.target.rug.nl/downloads/eqtl-mapping-pipeline-1.2.4-SNAPSHOT-dist.zip) or 
-[eqtl-mapping-pipeline-1.2.4-SNAPSHOT-dist.tar.gz](https://molgenis26.target.rug.nl/downloads/eqtl-mapping-pipeline-1.2.4-SNAPSHOT-dist.tar.gz)
+- The actual QTL mapping software. You can download version **1.2.4** of the software from the FTP, or you can find it here: [eqtl-mapping-pipeline-1.2.4A-SNAPSHOT-dist.zip](https://molgenis26.target.rug.nl/downloads/eqtl-mapping-pipeline-1.2.4A-SNAPSHOT-dist.zip) or 
+[eqtl-mapping-pipeline-1.2.4A-SNAPSHOT-dist.tar.gz](https://molgenis26.target.rug.nl/downloads/eqtl-mapping-pipeline-1.2.4A-SNAPSHOT-dist.tar.gz)
 
 Additionaly you will need the following reference files:
 
@@ -162,7 +162,7 @@ Now let's perform an additional normalization to normalize the methylation data 
 
 Run these steps using the following command:
 
-`java -Xmx15g -Xms15g -jar eqtl-mapping-pipeline.jar --mode normalize --in traitfile --out outdir --qqnorm --centerscale --adjustcovariates --cov {covariatefile} --adjustPCA --maxnrpcaremoved 0 --stepsizepcaremoval 0`
+`java -Xmx15g -Xms15g -jar eqtl-mapping-pipeline.jar --mode normalize --in traitfile --out outdir --qqnorm --centerscale --adjustcovariates --cov {covariatefile} --adjustPCA --maxnrpcaremoved 0 --stepsizepcaremoval 0 2>&1 | tee {outdir}/normalization.log`
 
 For details on the covariate file [see this link](https://github.com/molgenis/systemsgenetics/wiki/File%20descriptions#phenotype-file-covariate-file). We want to use the Plink MDS results as confounders for our analysis. Before we can use the plink mds results we need to run this command: `awk '{print $2,$4,$5,$6,$7}' < plink.mds > plinkMds.txt`. Please make sure that the samples names in this file correspond to the sample names in the expression data.
 
@@ -171,6 +171,8 @@ After these steps a tab-separated gzipped plaintext file is created with an iden
 Use the command below to extract the first 2 principle components, please plot these components. At most you might observe a few clear outliers, please remove these samples from the analysis. In case of doubt feel free to contact bonder.m.j @ gmail.com for support, please provide a plot of the first component.
 
 `zcat ***.QuantileNormalized.ProbesCentered.SamplesZTransformed.PCAOverSamplesEigenvectors.txt.gz | awk 'BEGIN {OFS="\t"} NR == 1 {print "Sample","Comp1","Comp2"} NR > 1 {print $1,$2,$3}' > pc1_2.txt`
+
+:white_check_mark: Please upload your log file to the FTP server.
 
 ###Check your data
 Running the general normalization procedure yields a number of files in the directory of your `traitfile`, or in the `outdir` if you specified one. The default procedure will generate file suffixes listed below. Suffixes will be appended in the default order as described above. Selecting multiple normalization methods will add multiple suffixes. Please do not remove or replace ANY intermediate files as they may be used in subsequent steps.
@@ -208,7 +210,7 @@ For details how this exactly works, please have a look at the paper.
 ###Commands to be issued
 The *MixupMapper* analysis can be run using the following command:
 
-`java -Xmx15g -Xms15g -jar eqtl-mapping-pipeline.jar --mode mixupmapper --in {genotypedir} --out {outdir} --inexp {traitfile} --inexpplatform GPL13534 --inexpannot {annotationfile} --snps {snpfile} (--testall) (--gte {genotypephenotypecoupling})`
+`java -Xmx15g -Xms15g -jar eqtl-mapping-pipeline.jar --mode mixupmapper --in {genotypedir} --out {outdir} --inexp {traitfile} --inexpplatform GPL13534 --inexpannot {annotationfile} --snps {snpfile} (--testall) (--gte {genotypephenotypecoupling}) 2>&1 | tee {outdir}/mixupmapping.log`
 
 We want to test a subset of SNPs as testing a full 1000G imputed dataset will take a lot of time. To do so we can use [this snpfile](https://github.com/molgenis/systemsgenetics/raw/master/eqtl-mapping-pipeline/src/main/resources/cisSnps.txt.gz) and adding this flag: `--snps {snpfile}` (remember to use the full path).
 
@@ -270,7 +272,7 @@ As we have seen that some PCs explain genetic variation, we perform our analysis
 ###Commands to be issued
 To run the mapping on the eigenvectors and to subsequently remove the PCs which are not under genetic control, use the following command:
 
-`java -Xmx10g -Xms10g -XX:StringTableSize=5003 -jar eqtl-mapping-pipeline.jar --metamode nongeneticPcaCorrection --in {TriTyper location}  --inexp {traitfile} (--gte {gtefile}) --out {outdir} --adjustPCA --stepsizepcaremoval 25 --maxnrpcaremoved 25 (--snpselectionlist {snpselectionfile}) --nreqtls 75000`
+`java -Xmx20g -Xms20g -XX:StringTableSize=10000019 -XX:MaxPermSize=512m -jar eqtl-mapping-pipeline.jar --metamode nongeneticPcaCorrection --in {TriTyper location}  --inexp {traitfile} (--gte {gtefile}) --out {outdir} --adjustPCA --stepsizepcaremoval 25 --maxnrpcaremoved 25 (--snpselectionlist {snpselectionfile}) --nreqtls 1000000 2>&1 | tee {outdir}/removeComponents.log`
 
 Note that the `--gte` switch only applies if you want to use a `genotypephenotype` coupling file, like the `--snpselectionlist` this is also optional.
 
@@ -293,7 +295,7 @@ The cis-QTL mapping can be performed in a single command. Standard settings for 
 
 The command needed to be issued for this *cis*-QTL analysis:
 
-`java -Xmx50g -Xms25g -XX:StringTableSize=10000019 -XX:MaxPermSize=512m -jar eqtl-mapping-pipeline.jar --mode metaqtl --in {genotypedir} --out {outdir} --inexp traitfile --inexpplatform GPL13534 --inexpannot {annotationfile} --cis --binary --perm 10 --maf 0.01`
+`java -Xmx50g -Xms25g -XX:StringTableSize=10000019 -XX:MaxPermSize=512m -jar eqtl-mapping-pipeline.jar --mode metaqtl --in {genotypedir} --out {outdir} --inexp traitfile --inexpplatform GPL13534 --inexpannot {annotationfile} --cis --binary --perm 10 --maf 0.01 2>&1 | tee {outdir}/cisEQtlMapping.log`
 
 If you are running the software in a cluster or a multithreaded environment, you can specify the number of threads to use (`nrthreads`) by appending the command above with the following command line switch `--threads nrthreads` (nrthreads should be an integer).
 
@@ -316,10 +318,12 @@ This section describes the binary output files generated using the `--binary` co
 |SNPQCLog.txt.gz|This file contains QC information for all tested SNPs, including MAF, HWE-pvalue and call-rate (which is always 1.0 for imputed SNPs).|
 |UsedSettings|This file the settings used for the meQTL mapping.|
 
+:white_check_mark: Please uploads all the above mentioned result files
+
 ###Checking SNPs with proxies within a probe
 To make sure that we can later validate that an meQTL is not an artefact of a proxy SNPs within the probe binding region we run the script below. The validCombinations file contains all SNP-probe combinations that are save to analyse. 
 
-`java -jar -Xmx15g -Xms15g eqtl-mapping-pipeline.jar --metamode determineSnpProbList -dp 0.2 -r 0.2 -ri {genotypedir} -rt TRITYPER -pm 1 -i {annotationfile} -o {outdir}/validCombinations.txt`
+`java -jar -Xmx15g -Xms15g eqtl-mapping-pipeline.jar --metamode determineSnpProbList -dp 0.2 -r 0.2 -ri {genotypedir} -rt TRITYPER -pm 1 -i {annotationfile} -o {outdir}/validCombinations.txt 2>&1 | tee validCombinations.log`
 
 ###Cis-meQTL mapping completed
 
