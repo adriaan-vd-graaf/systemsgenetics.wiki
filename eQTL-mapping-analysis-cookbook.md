@@ -163,7 +163,7 @@ Our general normalization strategy for Illumina array-based expression data cons
 
 Run these steps using the following command:
 
-`java -Xmx10g -Xms10g -jar eqtl-mapping-pipeline.jar --mode normalize --in traitfile --out outdir --qqnorm --logtransform --centerscale --adjustcovariates --cov {covariatefile} --adjustPCA --maxnrpcaremoved 0 --stepsizepcaremoval 0`
+`java -Xmx10g -Xms10g -jar eqtl-mapping-pipeline.jar --mode normalize --in traitfile --out {outdir} --qqnorm --logtransform --centerscale --adjustcovariates --cov {covariatefile} --adjustPCA --maxnrpcaremoved 0 --stepsizepcaremoval 0 2>&1 | tee {outdir}/normalization.log`
 
 For details on the covariate file [see this link](https://github.com/molgenis/systemsgenetics/wiki/File%20descriptions#phenotype-file-covariate-file). We want to use the Plink MDS results as confounders for our analysis. Before we can use the plink mds results we need to run this command: `awk '{print $2,$4,$5,$6,$7}' < plink.mds > plinkMds.txt`. Please make sure that the samples names in this file correspond to the sample names in the expression data. 
 
@@ -209,7 +209,7 @@ For details how this exactly works, please have a look at the paper.
 ###Commands to be issued
 The *MixupMapper* analysis can be run using the following command:
 
-`java -Xmx10g -Xms10g -XX:StringTableSize=5003 -jar eqtl-mapping-pipeline.jar --mode mixupmapper --in {genotypedir} --out {outdir} --inexp {traitfile} --inexpplatform {platformidentifier} --inexpannot {annotationfile} --snps {snpfile} (--testall) (--gte {genotypeexpressioncoupling})`
+`java -Xmx10g -Xms10g -XX:StringTableSize=5003 -jar eqtl-mapping-pipeline.jar --mode mixupmapper --in {genotypedir} --out {outdir} --inexp {traitfile} --inexpplatform {platformidentifier} --inexpannot {annotationfile} --snps {snpfile} (--testall) (--gte {genotypeexpressioncoupling}) 2>&1 | tee {outdir}/mixupmapping.log`
 
 We want to test a subset of SNPs as testing a full 1000G imputed dataset will take a lot of time. To do so we can use [this snpfile](https://github.com/molgenis/systemsgenetics/raw/master/eqtl-mapping-pipeline/src/main/resources/cisSnps.txt.gz) and adding this flag: `--snps {snpfile}` (remember to use the full path).
 
@@ -268,7 +268,7 @@ As we have seen that some PCs explain genetic variation, we perform our analysis
 4. Find a location on your hard drive to store the output. We will refer to this directory as `outputdir`.
 5. (Optional) Download a list of SNPs to use for the [analysis](https://github.com/molgenis/systemsgenetics/raw/master/eqtl-mapping-pipeline/src/main/resources/cisSnps.txt.gz). As with *MixupMapper*, SNPs will only be tested with a minor allele frequency of > 0.05, a Hardy-Weinberg P-value > 0.001 and a call-rate > 0.95. Examples of these files can be found here: [resources](https://github.com/molgenis/systemsgenetics/raw/master/eqtl-mapping-pipeline/src/main/resources)
 
-:exclamation: **Important** At the 15th of October we fixed a bug which caused an error during this step. If you downloaded the software prior to the 15th of October please download a new version from the locations mentioned in chapter 1.
+:exclamation: **Important** We fixed a bug which caused an error during this step. Please make sure that you use the 1.2.4A version of the QTL mapping pipeline, if necessary please download the new version from the locations mentioned in chapter 1.
 
 ###Commands to be issued
 To run the mapping on the eigenvectors and to subsequently remove the PCs which are not under genetic control, use the following command:
