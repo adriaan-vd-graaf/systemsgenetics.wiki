@@ -43,11 +43,11 @@ This is a step-by-step guide which will guide you through the eQTL mapping proce
 
 * [Step 1 - Preparation of expression data](#step-1---preparation-of-expression-data)
 * [Step 2 - Preparation of genotype data](#step-2---preparation-of-genotype-data)
-* [Step 3 - Expression data normalization](#step-3---expression-data-normalization)
+* [Step 3 - Expression data preparation](#step-3---Expression-data-preparation)
 * [Step 4 - MixupMapper](#step-4---mixupmapper)
 * [Step 5 - Removing principal components](#step-5---removing-principal-components)
-* [Step 6 - Performing the cis-eQTL analysis](#step-6---perform-the-cis-eqtl-analysis)
-* [Step 7 - Performing the trans-eQTL analysis](#step-7---perform-the-trans-eqtl-analysis)
+* [Step 6 - Performing the cis-eQTL analysis](#step-6---Performing-the-cis-eQTL-analysis)
+* [Step 7 - Performing the trans-eQTL analysis](#step-7---Performing-the-trans-eQTL-analysis)
 
 ##Definitions
 Throughout the manual, references to different full paths will be made. Here is an overview of these paths:
@@ -153,8 +153,6 @@ Before continuing, now is a good time to check whether your files are in the cor
 Before we are going to perform the actually normalization it is essential that we first remove outlier samples. These can easily be detected by performing a PCA on the data without prior centring of the expression values. 
 
 `java -Xmx10g -Xms10g -jar eqtl-mapping-pipeline.jar --mode normalize --in traitfile --out {outdir} --qqnorm --logtransform --adjustPCA --maxnrpcaremoved 0 --stepsizepcaremoval 0 2>&1 | tee {outdir}/outlierDetection.log`
-
-After probe centering, sample z-transformation, and removal of covariates, a tab-separated gzipped plaintext file is created with an identical number of rows and columns as the input file. This means these files can subsequently be used during eQTL mapping.
 
 Use the command below to extract the first 2 principle components, please plot these components. At most you might observe a few clear outliers, please remove these samples from the analysis (see instruction below). In case of doubt feel free to contact patrickdeelen@gmail.com for support, please provide a plot of the first component.
 
