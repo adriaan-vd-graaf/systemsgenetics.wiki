@@ -304,7 +304,7 @@ Note that the `--gte` switch only applies if you want to use a `genotypeexpressi
 :white_check_mark: Please upload your log file to the FTP server.
 
 ###Check your data
-After running the nongeneticPcaCorrection command, the `outdir` will contain the output of a full QTL mapping on the eigenvectors for your dataset. At the location of your input expression data the program has written a new PC corrected expression file, which was corrected for all components but the ones under genetic control (FDR 0). So if the process has finished succesfully there should be a new file which ends with "25PCAsOverSamplesRemoved-GeneticVectorsNotRemoved.txt.gz". This is the `traitfile` which we are going to use in the subsequent *cis*-QTL mapping.
+After running the nongeneticPcaCorrection command, the `outdir` will contain the output of a full QTL mapping on the eigenvectors for your dataset. At the location of your input expression data the program has written a new PC corrected expression file, which was corrected for all components but the ones under genetic control (FDR 0). So if the process has finished succesfully there should be a new file which ends with `20PCAsOverSamplesRemoved-GeneticVectorsNotRemoved.txt.gz`. This is the `traitfile` which we are going to use in the subsequent *cis*-QTL mapping.
 
 ##Step 6 - Performing the cis-eQTL analysis
 
