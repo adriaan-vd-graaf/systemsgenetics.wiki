@@ -160,7 +160,7 @@ Use the command below to extract the first 2 principle components, please plot t
 
 :white_check_mark: Please upload your log file and the plot of the first components to the FTP server.
 
-After you uploaded the plot and the log to the FTP server, it is wise to remove the tmpoutdir. The data, apart from the log and the pc1_2.txt is no longer used, be careful not to remove the input information!
+After you uploaded the plot and the log to the FTP server, it is wise to remove the tmpoutdir. The data, apart from the log and the pc1_2.txt, is no longer used, be careful not to remove the input information!
 
 ###Step 3B - Expression data normalization
 After removal of low quality samples we go for the actual normalization. Generally, continuous trait data need to be normalized prior to applying statistical testing. Our software package provides different ways of normalizing your data contained in the `traitfile`. 
