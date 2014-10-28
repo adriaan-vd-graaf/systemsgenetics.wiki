@@ -281,7 +281,7 @@ Always rerun the sample Mix-up Mapper after removing or changing sample IDs and 
 :white_check_mark: Please upload your logs file to the FTP server.
 
 ##Step 5 - Removing principal components
-Prior to QTL mapping, we would like to remove the first 25 expression components to increase the power to detect *cis*- and *trans*-QTLs. 
+Prior to QTL mapping, we would like to remove the first 20 expression components to increase the power to detect *cis*- and *trans*-QTLs. 
 As we have seen that some PCs explain genetic variation, we perform our analysis on data only adjusted for PCs which explain no genetic variation. To identify the PCs that have no genetic association, we perform a QTL mapping on the principal component eigenvector matrix (PCAOverSamplesEigenvectorsTransposed.txt.gz). We call PCs genetically associated when they have a FDR of 0 (thus selecting highly significantly affected components only). 
 
 ###Preparations
