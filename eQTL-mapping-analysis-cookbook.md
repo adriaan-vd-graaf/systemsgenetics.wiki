@@ -158,6 +158,16 @@ Use the command below to extract the first 2 principle components, please plot t
 
 `zcat ***.QuantileNormalized.Log2Transformed.PCAOverSamplesEigenvectors.txt.gz | awk 'BEGIN {OFS="\t"} NR == 1 {print "Sample","Comp1","Comp2"} NR > 1 {print $1,$2,$3}' > pc1_2.txt`
 
+You can use the R code below to create a plot of these components
+
+```R
+pc1_2 <- read.delim("pc1_2.txt")
+
+pdf("OutlierDetection.pdf")
+plot(pc1_2$Comp1, pc1_2$Comp2, xlab = "Component 1", ylab = "Component 2")
+dev.off()
+```
+
 :white_check_mark: Please upload your log file and the plot of the first components to the FTP server.
 
 After you uploaded the plot and the log to the FTP server, it is wise to remove most of the data in the tmpoutdir. The data, apart from the log and the pc1_2.txt, is no longer used.
