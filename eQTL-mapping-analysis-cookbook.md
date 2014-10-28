@@ -160,7 +160,7 @@ Use the command below to extract the first 2 principle components, please plot t
 
 :white_check_mark: Please upload your log file and the plot of the first components to the FTP server.
 
-After you uploaded the plot and the log to the FTP server, it is wise to remove the tmpoutdir. The data, apart from the log and the pc1_2.txt, is no longer used, be careful not to remove the input information!
+After you uploaded the plot and the log to the FTP server, it is wise to remove most of the data in the tmpoutdir. The data, apart from the log and the pc1_2.txt, is no longer used.
 
 ###Step 3B - Expression data normalization
 After removal of low quality samples we go for the actual normalization. Generally, continuous trait data need to be normalized prior to applying statistical testing. Our software package provides different ways of normalizing your data contained in the `traitfile`. 
@@ -173,9 +173,9 @@ Our general normalization strategy for Illumina array-based expression data cons
 4. Removal of covariates - Correct gene expression data for first 4 MDS of the GWAS data - to remove possible population stratification
     * We run a Generalized Linear Model with the probes as dependent variables, and the GWAS PCs as orthogonal covariates. For the remainder of the analysis, we use the residuals of this model.
 5. Principal component adjustment
-    * In the Principal Component Analysis, the software tries to convert the normalized and standardized expression results into a set of values of uncorrelated variables, called Principal Components (PCs). The number of PCs is equal to the number of samples, and the first PCs explain a higher variance than the last PCs. By adjusting the normalized and standardized expression data for a set of PCs (like we did with the removal of the covariates - use of a Generalized Linear Model), we try to remove batch effects in the data. Note: the PCs will be removed in Step 5.
+    * In the Principal Component Analysis, the software tries to convert the normalized and standardized expression results into a set of values of uncorrelated variables, called Principal Components (PCs). The number of PCs is equal to the number of samples, and the first PCs explain a higher variance than the last PCs. By adjusting the normalized and standardized expression data for a set of PCs (like we did with the removal of the covariates - use of a Generalized Linear Model), we try to remove batch effects in the data. Note: the PCs will be used in Step 5.
 
-This step should only be performed on samples that are not marked as outliers in the previous step. To do this we need a file with the identifiers of the samples to **include**. Each sample should be on one line without a header.
+This step should only be performed on samples that are not marked as outliers in the previous step. To do this we need a file with the identifiers of the samples to **include**. Each sample should be on one line without a header. This can easily be made by using the first column in the "pc1_2.txt" file.
 
 Run these steps using the following command:
 
