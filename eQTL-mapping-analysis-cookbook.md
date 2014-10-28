@@ -168,7 +168,7 @@ plot(pc1_2$Comp1, pc1_2$Comp2, xlab = "Component 1", ylab = "Component 2")
 dev.off()
 ```
 
-:white_check_mark: Please upload your log file and the plot of the first components to the FTP server.
+:white_check_mark: Please upload your log file and the **plot** of the first two components to the FTP server.
 
 After you uploaded the plot and the log to the FTP server, it is wise to remove most of the data in the tmpoutdir. The data, apart from the log and the pc1_2.txt, is no longer used.
 
