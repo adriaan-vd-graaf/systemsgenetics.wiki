@@ -152,7 +152,7 @@ Before continuing, now is a good time to check whether your files are in the cor
 ###Step 3A - Expression data outlier removal
 Before we are going to perform the actually normalization it is essential that we first remove outlier samples. These can easily be detected by performing a PCA on the data without prior centring of the expression values. 
 
-`java -Xmx10g -Xms10g -jar eqtl-mapping-pipeline.jar --mode normalize --in traitfile --out {outdir} --qqnorm --logtransform --adjustPCA --maxnrpcaremoved 0 --stepsizepcaremoval 0 2>&1 | tee {outdir}/outlierDetection.log`
+`java -Xmx10g -Xms10g -jar eqtl-mapping-pipeline.jar --mode normalize --in traitfile --out {tmpoutdir} --qqnorm --logtransform --adjustPCA --maxnrpcaremoved 0 --stepsizepcaremoval 0 2>&1 | tee {outdir}/outlierDetection.log`
 
 Use the command below to extract the first 2 principle components, please plot these components. At most you might observe a few clear outliers, please remove these samples from the analysis (see instruction below). In case of doubt feel free to contact patrickdeelen@gmail.com for support, please provide a plot of the first component.
 
@@ -160,8 +160,10 @@ Use the command below to extract the first 2 principle components, please plot t
 
 :white_check_mark: Please upload your log file and the plot of the first components to the FTP server.
 
+After you uploaded the plot and the log to the FTP server, it is wise to remove the tmpoutdir. The data, apart from the log and the pc1_2.txt is no longer used, be careful not to remove the input information!
+
 ###Step 3B - Expression data normalization
-Generally, continuous trait data need to be normalized prior to applying statistical testing. Our software package provides different ways of normalizing your data contained in the `traitfile`. 
+After removal of low quality samples we go for the actual normalization. Generally, continuous trait data need to be normalized prior to applying statistical testing. Our software package provides different ways of normalizing your data contained in the `traitfile`. 
 
 Our general normalization strategy for Illumina array-based expression data consists of the following steps:
 
@@ -177,20 +179,19 @@ This step should only be performed on samples that are not marked as outliers in
 
 Run these steps using the following command:
 
-`java -Xmx10g -Xms10g -jar eqtl-mapping-pipeline.jar --mode normalize --in traitfile --out {outdir} --sampleInclude {includeFile} --qqnorm --logtransform --centerscale --adjustcovariates --cov {covariatefile} 2>&1 | tee {outdir}/normalization.log`
+`java -Xmx10g -Xms10g -jar eqtl-mapping-pipeline.jar --mode normalize --in traitfile --out {outdir} --sampleInclude {includeFile} --qqnorm --logtransform --centerscale --adjustcovariates --cov {covariatefile} --adjustPCA --maxnrpcaremoved 0 --stepsizepcaremoval 0 2>&1 | tee {outdir}/normalization.log`
 
 For details on the covariate file [see this link](https://github.com/molgenis/systemsgenetics/wiki/File%20descriptions#phenotype-file-covariate-file). We want to use the Plink MDS results as confounders for our analysis. Before we can use the plink mds results we need to run this command: `awk '{print $2,$4,$5,$6,$7}' < plink.mds > plinkMds.txt`. Please make sure that the samples names in this file correspond to the sample names in the expression data. 
-
 
 :white_check_mark: Please upload your log file to the FTP server.
 
 ###Check your data
-Running the general normalization procedure yields a number of files in the directory of your `traitfile`, or in the `outdir` if you specified one. The default procedure will generate file suffixes listed below. Suffixes will be appended in the default order as described above. Selecting multiple normalization methods will add multiple suffixes. Please do **not** remove or replace ANY intermediate files as they may be used in subsequent steps.
+Running the general normalization procedure yields a number of files in the directory of your `traitfile`, or in the `outdir` if you specified one. The default procedure will generate file suffixes listed below. Suffixes will be appended in the default order as described above. Selecting multiple normalization methods will add multiple suffixes. Please do **not** remove or replace ANY intermediate files from this normalization step as they may be used in subsequent steps.
  
 
 |Suffix|Description|
 |----|-----------|
-|**SampleSelection**|The data only with the selected samples.|
+|**SampleSelection**|The data after selection of the samples.|
 |**QuantileNormalized**|Quantile Normalized trait data.|
 |**Log2Transformed**|Log2 transformed data.|
 |**ProbesCentered**|Probes were centered.|
@@ -275,12 +276,13 @@ As we have seen that some PCs explain genetic variation, we perform our analysis
 
 ###Preparations
 1. Note down the full path to your TriTyper genotype data directory, created in [step 2](#step-2---preparation-of-genotype-data). We will refer to this directory as `genotypedir`. 
-2. Determine the full path of the expression data you want to use, this will be the file created in [step 3](#step-3---expression-data-normalization) before PC correction. File name will end with "CovariatesRemoved.txt.gz". 
+2. Determine the full path of the expression data you want to use, this will be the file created in [step 3](#step-3---expression-data-normalization) before PC correction. File name will end with "*.CovariatesRemoved.txt.gz". 
 3. (Optional) Locate your `genotypeexpressioncoupling` if you have such a file. You can also use this file to test specific combinations of genotype and expression individuals. 
 4. Find a location on your hard drive to store the output. We will refer to this directory as `outputdir`.
-5. (Optional) Download a list of SNPs to use for the [analysis](https://github.com/molgenis/systemsgenetics/raw/master/eqtl-mapping-pipeline/src/main/resources/cisSnps.txt.gz). As with *MixupMapper*, SNPs will only be tested with a minor allele frequency of > 0.05, a Hardy-Weinberg P-value > 0.001 and a call-rate > 0.95. Examples of these files can be found here: [resources](https://github.com/molgenis/systemsgenetics/raw/master/eqtl-mapping-pipeline/src/main/resources)
 
-:exclamation: **Important** We fixed a bug which caused an error during this step. Please make sure that you use the 1.2.4A version of the QTL mapping pipeline, if necessary please download the new version from the locations mentioned in chapter 1.
+As with *MixupMapper*, SNPs will only be tested with a minor allele frequency of > 0.05, a Hardy-Weinberg P-value > 0.001 and a call-rate > 0.95. Examples of these files can be found here: [resources](https://github.com/molgenis/systemsgenetics/raw/master/eqtl-mapping-pipeline/src/main/resources)
+
+:exclamation: **Important** We fixed a bug which caused an error during this step. Please make sure that you use the 1.2.4A/1.2.4B version of the QTL mapping pipeline, if necessary please download the new version from the locations mentioned in chapter 1.
 
 ###Commands to be issued
 To run the mapping on the eigenvectors and to subsequently remove the PCs which are not under genetic control, use the following command:
