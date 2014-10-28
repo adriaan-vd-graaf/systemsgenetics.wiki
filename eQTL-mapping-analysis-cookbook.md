@@ -152,7 +152,7 @@ Before continuing, now is a good time to check whether your files are in the cor
 ###Step 3A - Expression data outlier removal
 Before we are going to perform the actually normalization it is essential that we first remove outlier samples. These can easily be detected by performing a PCA on the data without prior centring of the expression values. 
 
-`java -Xmx10g -Xms10g -jar eqtl-mapping-pipeline.jar --mode normalize --in traitfile --out {tmpoutdir} --qqnorm --logtransform --adjustPCA --maxnrpcaremoved 0 --stepsizepcaremoval 0 2>&1 | tee {outdir}/outlierDetection.log`
+`java -Xmx10g -Xms10g -jar eqtl-mapping-pipeline.jar --mode normalize --in traitfile --out {tmpoutdir} --qqnorm --logtransform --adjustPCA --maxnrpcaremoved 0 --stepsizepcaremoval 0 2>&1 | tee {tmpoutdir}/outlierDetection.log`
 
 Use the command below to extract the first 2 principle components, please plot these components. At most you might observe a few clear outliers, please remove these samples from the analysis (see instruction below). In case of doubt feel free to contact patrickdeelen@gmail.com for support, please provide a plot of the first component.
 
