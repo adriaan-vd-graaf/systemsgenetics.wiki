@@ -14,8 +14,8 @@ You can contact the authors of this manual and software at patrickdeelen@gmail.c
   * [Step 3 - Expression data preparation](#step-3---expression-data-preparation)
   * [Step 4 - MixupMapper](#step-4---mixupmapper)
   * [Step 5 - Removing principal components](#step-5---removing-principal-components)
-  * [Step 6 - Performing the cis-eQTL analysis](#step-6---perform-the-cis-eqtl-analysis)
-  * [Step 7 - Performing the trans-eQTL analysis](#step-7---perform-the-trans-eqtl-analysis)
+  * [Step 6 - Performing the cis-eQTL analysis](#step-6---performing-the-cis-eqtl-analysis)
+  * [Step 7 - Performing the trans-eQTL analysis](#step-7---performing-the-trans-eqtl-analysis)
 
 
 ##Downloading the software and reference data
