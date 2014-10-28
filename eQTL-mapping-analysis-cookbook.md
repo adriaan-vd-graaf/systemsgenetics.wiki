@@ -86,7 +86,7 @@ Use the GenomeStudio files of your expression arrays.
 ##Step 2 - Preparation of genotype data
 Our software is able to use both unimputed called genotypes, as well as imputed genotypes and their dosage values. The software, however, requires these files to be in [TriTyper](https://github.com/molgenis/systemsgenetics/wiki/File%20descriptions#trityper-genotype-data) format. We provide [Genotype Harmonizer](https://github.com/molgenis/systemsgenetics/wiki/Genotype-Harmonizer) to harmonize and convert your genotype files. However, we first need to calculate MDS components to correct the expression data for population stratification.
 
-###Correction for population stratification.
+###Step 2A - Correction for population stratification.
 
 You will need to correct the expression data for 4 MDS components during the gene expression normalization step. First we need to get our data into the PLINK format, it is recommend to use the binary PLINK format and you should therefore have these files: mydata.bed, mydata.fam and mydata.bim. 
 
@@ -116,7 +116,7 @@ You can find more information on [PLINK website](http://pngu.mgh.harvard.edu/~pu
 
 :white_check_mark: Please upload your log file to the central server.
 
-###Convert data to the TriTyper fileformat.
+###Step 2B - Convert data to the TriTyper fileformat.
 For the eQTL mapping the data needs to be in TriTyper format. Using [GenotypeHarmonizer](https://github.com/molgenis/systemsgenetics/wiki/Genotype%20Harmonizer%20Download) one can harmonize and convert genotype formats. In this step we will directly harmonize, filter and convert the genotype data. The data is harmonized to be matched to the [GIANT release of 1000G](ftp://share.sph.umich.edu/1000genomes/fullProject/2012.03.14/GIANT.phase1_release_v3.20101123.snps_indels_svs.genotypes.refpanel.ALL.vcf.gz.tgz). You can either run this step per each chromosome separately or for all chromosomes at once.
 
 :exclamation: **Important** When you are using imputed genotypes, make sure to use as an input format a file that contains the probabilities or dosages and not just genotype calls. In case of doubt please contact patrickdeelen@gmail.com
@@ -149,7 +149,7 @@ Before continuing, now is a good time to check whether your files are in the cor
 
 ##Step 3 - Expression data preparation
 
-###Expression data outlier removal
+###Step 3A - Expression data outlier removal
 Before we are going to perform the actually normalization it is essential that we first remove outlier samples. These can easily be detected by performing a PCA on the data without prior centring of the expression values. 
 
 `java -Xmx10g -Xms10g -jar eqtl-mapping-pipeline.jar --mode normalize --in traitfile --out {outdir} --qqnorm --logtransform --adjustPCA --maxnrpcaremoved 0 --stepsizepcaremoval 0 2>&1 | tee {outdir}/outlierDetection.log`
@@ -162,7 +162,7 @@ Use the command below to extract the first 2 principle components, please plot t
 
 :white_check_mark: Please upload your log file and the plot of the first components to the FTP server.
 
-###Expression data normalization
+###Step 3B - Expression data normalization
 Generally, continuous trait data need to be normalized prior to applying statistical testing. Our software package provides different ways of normalizing your data contained in the `traitfile`. 
 
 Our general normalization strategy for Illumina array-based expression data consists of the following steps:
@@ -173,7 +173,7 @@ Our general normalization strategy for Illumina array-based expression data cons
 4. Removal of covariates - Correct gene expression data for first 4 MDS of the GWAS data - to remove possible population stratification
     * We run a Generalized Linear Model with the probes as dependent variables, and the GWAS PCs as orthogonal covariates. For the remainder of the analysis, we use the residuals of this model.
 5. Principal component adjustment
-    * In the Principal Component Analysis, the software tries to convert the normalized and standardized expression results into a set of values of uncorrelated variables, called Principal Components (PCs). The number of PCs is equal to the number of samples, and the first PCs explain a higher variance than the last PCs. By adjusting the normalized and standardized expression data for a set of PCs (like we did with the removal of the covariates - use of a Generalized Linear Model), we try to remove batch effects in the data. Note the PCAs will be removed in Step 5.
+    * In the Principal Component Analysis, the software tries to convert the normalized and standardized expression results into a set of values of uncorrelated variables, called Principal Components (PCs). The number of PCs is equal to the number of samples, and the first PCs explain a higher variance than the last PCs. By adjusting the normalized and standardized expression data for a set of PCs (like we did with the removal of the covariates - use of a Generalized Linear Model), we try to remove batch effects in the data. Note: the PCs will be removed in Step 5.
 
 This step should only be performed on samples that are not marked as outliers in the previous step. To do this we need a file with the identifiers of the samples to **include**. Each sample should be on one line without a header.
 
