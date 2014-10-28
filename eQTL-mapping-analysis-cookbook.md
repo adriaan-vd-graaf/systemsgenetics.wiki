@@ -11,7 +11,7 @@ You can contact the authors of this manual and software at patrickdeelen@gmail.c
 3. [Step-by-step eQTL analysis](#step-by-step-eqtl-analysis)
   * [Step 1 - Preparation of expression data](#step-1---preparation-of-expression-data)
   * [Step 2 - Preparation of genotype data](#step-2---preparation-of-genotype-data)
-  * [Step 3 - Expression data normalization](#step-3---expression-data-preparation)
+  * [Step 3 - Expression data preparation](#step-3---expression-data-preparation)
   * [Step 4 - MixupMapper](#step-4---mixupmapper)
   * [Step 5 - Removing principal components](#step-5---removing-principal-components)
   * [Step 6 - Performing the cis-eQTL analysis](#step-6---perform-the-cis-eqtl-analysis)
@@ -43,11 +43,11 @@ This is a step-by-step guide which will guide you through the eQTL mapping proce
 
 * [Step 1 - Preparation of expression data](#step-1---preparation-of-expression-data)
 * [Step 2 - Preparation of genotype data](#step-2---preparation-of-genotype-data)
-* [Step 3 - Expression data preparation](#step-3---Expression-data-preparation)
+* [Step 3 - Expression data preparation](#step-3---expression-data-preparation)
 * [Step 4 - MixupMapper](#step-4---mixupmapper)
 * [Step 5 - Removing principal components](#step-5---removing-principal-components)
-* [Step 6 - Performing the cis-eQTL analysis](#step-6---Performing-the-cis-eQTL-analysis)
-* [Step 7 - Performing the trans-eQTL analysis](#step-7---Performing-the-trans-eQTL-analysis)
+* [Step 6 - Performing the cis-eQTL analysis](#step-6---performing-the-cis-eqtl-analysis)
+* [Step 7 - Performing the trans-eQTL analysis](#step-7---performing-the-trans-eqtl-analysis)
 
 ##Definitions
 Throughout the manual, references to different full paths will be made. Here is an overview of these paths:
