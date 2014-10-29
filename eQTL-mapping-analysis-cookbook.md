@@ -163,9 +163,20 @@ You can use the R code below to create a plot of these components
 ```R
 pc1_2 <- read.delim("pc1_2.txt")
 
-pdf("OutlierDetection.pdf")
 plot(pc1_2$Comp1, pc1_2$Comp2, xlab = "Component 1", ylab = "Component 2")
+
+#
+## Fill in the outlier cut-off below
+#
+outlierCutoff <- #
+
+pdf("OutlierDetection.pdf")
+palette(c("dodgerblue2", "red2"))
+plot(pc1_2$Comp1, pc1_2$Comp2, xlab = "Component 1", ylab = "Component 2", col = as.numeric(pc1_2$Comp1 < outlierCutoff)+1, main = paste("Removed", sum(pc1_2$Comp1 < outlierCutoff), "expression outlier samples"))
+abline(v=outlierCutoff, col = "red2")
 dev.off()
+
+write.table(pc1_2$Sample[pc1_2$Comp1 >= outlierCutoff], file = "includedExpressionSamples.txt", row.names = FALSE, col.names = FALSE, quote = FALSE)
 ```
 
 :white_check_mark: Please upload your log file and the **plot** of the first two components to the FTP server.
@@ -185,7 +196,7 @@ Our general normalization strategy for Illumina array-based expression data cons
 5. Principal component adjustment
     * In the Principal Component Analysis, the software tries to convert the normalized and standardized expression results into a set of values of uncorrelated variables, called Principal Components (PCs). The number of PCs is equal to the number of samples, and the first PCs explain a higher variance than the last PCs. By adjusting the normalized and standardized expression data for a set of PCs (like we did with the removal of the covariates - use of a Generalized Linear Model), we try to remove batch effects in the data. Note: the PCs will be used in Step 5.
 
-This step should only be performed on samples that are not marked as outliers in the previous step. To do this we need a file with the identifiers of the samples to **include**. Each sample should be on one line without a header. This can easily be made by using the first column in the "pc1_2.txt" file.
+This step should only be performed on samples that are not marked as outliers in the previous step. To do this we need a file with the identifiers of the samples to **include**. Each sample should be on one line without a header. If you used the example R script you can use `includedExpressionSamples.txt` or you can simple make it based on the first column in the `pc1_2.txt` file.
 
 Run these steps using the following command:
 
