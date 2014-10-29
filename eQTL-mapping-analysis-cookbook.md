@@ -166,7 +166,7 @@ pc1_2 <- read.delim("pc1_2.txt")
 plot(pc1_2$Comp1, pc1_2$Comp2, xlab = "Component 1", ylab = "Component 2")
 
 #
-## Fill in the outlier cut-off below
+## Please fill in the outlier cut-off below
 #
 outlierCutoff <- #
 
