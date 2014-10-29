@@ -158,7 +158,7 @@ Use the command below to extract the first 2 principle components, please plot t
 
 `zcat ***.QuantileNormalized.Log2Transformed.PCAOverSamplesEigenvectors.txt.gz | awk 'BEGIN {OFS="\t"} NR == 1 {print "Sample","Comp1","Comp2"} NR > 1 {print $1,$2,$3}' > pc1_2.txt`
 
-You can use the R code below to create a plot of these components
+You can use the R code below to create a plot of these components and create a file with samples to include.
 
 ```R
 pc1_2 <- read.delim("pc1_2.txt")
