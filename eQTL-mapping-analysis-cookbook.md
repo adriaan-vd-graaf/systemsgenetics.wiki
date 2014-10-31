@@ -2,7 +2,7 @@ This is the cookbook for performing the eQTL analysis. This software allows for 
 
 
 ##Questions or suggestions?
-You can contact the authors of this manual and software at patrickdeelen@gmail.com natalia.tsernikova&nbsp;@&nbsp;gmail.com, bonder.m.j&nbsp;@&nbsp;gmail.com, westra.harmjan&nbsp;@&nbsp;gmail.com, dashazhernakova&nbsp;@&nbsp;gmail.com or lude&nbsp;@&nbsp;ludesign.nl for questions or suggestions regarding the software or the manual. This manual was written in cooperation with Marjolein Peters and Joyce van Meurs.
+You can contact the authors of this manual and software at patrickdeelen&nbsp;@&nbsp;gmail.com natalia.tsernikova&nbsp;@&nbsp;gmail.com, bonder.m.j&nbsp;@&nbsp;gmail.com, westra.harmjan&nbsp;@&nbsp;gmail.com, dashazhernakova&nbsp;@&nbsp;gmail.com or lude&nbsp;@&nbsp;ludesign.nl for questions or suggestions regarding the software or the manual. This manual was written in cooperation with Marjolein Peters and Joyce van Meurs.
 
 ##Manual contents
 
@@ -11,7 +11,7 @@ You can contact the authors of this manual and software at patrickdeelen@gmail.c
 3. [Step-by-step eQTL analysis](#step-by-step-eqtl-analysis)
   * [Step 1 - Preparation of expression data](#step-1---preparation-of-expression-data)
   * [Step 2 - Preparation of genotype data](#step-2---preparation-of-genotype-data)
-  * [Step 3 - Expression data preparation](#step-3---expression-data-preparation)
+  * [Step 3 - Formatting expression data](#step-3---expression-data-preparation)
   * [Step 4 - MixupMapper](#step-4---mixupmapper)
   * [Step 5 - Removing principal components](#step-5---removing-principal-components)
   * [Step 6 - Performing the cis-eQTL analysis](#step-6---performing-the-cis-eqtl-analysis)
@@ -22,7 +22,7 @@ You can contact the authors of this manual and software at patrickdeelen@gmail.c
 You will need three programs to perform the QTL analysis. 
 
 - The [PLINK](http://pngu.mgh.harvard.edu/~purcell/plink/download.shtml) toolcase (v 1.07), to calculate MDS components.
-- The software to process and convert the genotype data, please download version **1.4.9**: [Genotype Harmonizer](https://github.com/molgenis/systemsgenetics/wiki/Genotype%20Harmonizer%20Download).
+- The software to process and convert the genotype data, please download [Genotype Harmonizer](https://github.com/molgenis/systemsgenetics/wiki/Genotype%20Harmonizer%20Download) version **1.4.9**.
 - The actual QTL mapping software. You can download version **1.2.4B** of the software from the FTP, or you can find it here: [eqtl-mapping-pipeline-1.2.4B-SNAPSHOT-dist.zip](https://molgenis26.target.rug.nl/downloads/eqtl-mapping-pipeline-1.2.4B-SNAPSHOT-dist.zip) or 
 [eqtl-mapping-pipeline-1.2.4B-SNAPSHOT-dist.tar.gz](https://molgenis26.target.rug.nl/downloads/eqtl-mapping-pipeline-1.2.4B-SNAPSHOT-dist.tar.gz)
 
@@ -33,17 +33,17 @@ Additionally you will need the following reference files:
 
 ##Before you start
 
-In this manual we assume that you have basic knowledge on how to work with the java Virtual Machine (VM) and the command line. If you are not sure about working command line, please have a look at our [introduction page](https://github.com/molgenis/systemsgenetics/wiki/CommandlineBasics) and/or check the information about the [Java VM](https://github.com/molgenis/systemsgenetics/wiki/CommandlineBasics#java-virtual-machine) (including the Java memory options). If you run into any problems with heapspace or out of memory errors please supply the `-Xmx` and `-Xms` command, see Java VM information. At each java command we supply the recomended settings.
+In this manual we assume that you have basic knowledge on how to work with the java Virtual Machine (VM) and the command line. If you are not sure about working with the command line, please have a look at our [introduction page](https://github.com/molgenis/systemsgenetics/wiki/CommandlineBasics) and/or check the information about the [Java VM](https://github.com/molgenis/systemsgenetics/wiki/CommandlineBasics#java-virtual-machine) (including the Java memory options). If you run into any problems with heapspace or out of memory errors please supply the `-Xmx` and `-Xms` command, see Java VM information. At each java command we supply the recomended settings.
 
 ##Uploading the results
-We use an FTP server to collect all the results and log files. You can obtain an account via patrickdeelen@gmail.com. If you need any advice how to work with a FTP server feel free to ask for help. Please make sure to also upload the log files of the steps where asked.
+We use an FTP server to collect all the results and log files. You can obtain an account via patrickdeelen&nbsp;@&nbsp;gmail.com. If you need any advice on how to work with a FTP server feel free to ask for help. Please also make sure to upload the log files of the steps where asked.
 
 ##Step-by-step eQTL analysis
 This is a step-by-step guide which will guide you through the eQTL mapping process using our software. Our general method consists of seven steps described below:
 
 * [Step 1 - Preparation of expression data](#step-1---preparation-of-expression-data)
 * [Step 2 - Preparation of genotype data](#step-2---preparation-of-genotype-data)
-* [Step 3 - Expression data preparation](#step-3---expression-data-preparation)
+* [Step 3 - Formatting expression data](#step-3---expression-data-preparation)
 * [Step 4 - MixupMapper](#step-4---mixupmapper)
 * [Step 5 - Removing principal components](#step-5---removing-principal-components)
 * [Step 6 - Performing the cis-eQTL analysis](#step-6---performing-the-cis-eqtl-analysis)
@@ -69,11 +69,11 @@ eQTL mapping will require an annotation of the probes/traits/genes in your `trai
 
 ###Illumina array-based expression data
 
-Because Illumina has several ways to annotate and preprocess their gene expression arrays, we provide a detailed instruction below, that will yield raw, untouched gene expression levels.
+Because Illumina has several ways to annotate and preprocess their gene expression arrays, we provide detailed instructions below, that will yield raw, untouched gene expression levels.
 
-Use the GenomeStudio files of your expression arrays. 
+Please use the GenomeStudio files of your expression arrays. 
 
-:exclamation: **Important** Please do not use any normalization, transformation, imputation, or background correction method that is offered by Illumina’s GenomeStudio! Just load your raw data, without doing any normalization, transformation, or background correction.
+:exclamation: **Important:** Please do not use any normalization, transformation, imputation, or background correction method that is offered by Illumina’s GenomeStudio! Just load your raw data, without doing any of the above.
 
 * Export a so-called ‘Final Report’ using GenomeStudio, including array_address_id (as the probe identifier) and the average expression signals per sample for all probes (click 'Analysis' in the top menu bar, then 'Reports').
 * If you create more than one Final Report, merge the Final Reports, so that all data will be combined in one Expression Matrix File
@@ -88,11 +88,11 @@ Our software is able to use both unimputed called genotypes, as well as imputed 
 
 ###Step 2A - Correction for population stratification.
 
-You will need to correct the expression data for 4 MDS components during the gene expression normalization step. First we need to get our data into the PLINK format, it is recommend to use the binary PLINK format and you should therefore have these files: mydata.bed, mydata.fam and mydata.bim. 
+You will need to correct the expression data for 4 MDS components during the gene expression normalization step. First we need to get our data into the PLINK format. It is recommend to use the binary PLINK format and you should therefore have these files: mydata.bed, mydata.fam and mydata.bim. 
 
-:pushpin: Note: this step should be performed using the **non** imputed **autosomal** SNPs. If you run into problems feel free to contact patrickdeelen@gmail.com for advice.
+:pushpin: Note: this step should be performed using the **nonimputed** **autosomal** SNPs. If you run into problems feel free to contact patrickdeelen&nbsp;@&nbsp;gmail.com for advice.
 
-Because PLINK uses complete linkage agglomerative clustering, based on pairwise identity-by-state (IBS) distance we first need to execute this command:
+Because PLINK uses complete linkage agglomerative clustering based on pairwise identity-by-state (IBS) distance, we first need to execute this command:
 
 `plink --bfile mydata --genome` which creates the file plink.genome. 
 
@@ -119,17 +119,17 @@ You can find more information on [PLINK website](http://pngu.mgh.harvard.edu/~pu
 ###Step 2B - Convert data to the TriTyper fileformat.
 For the eQTL mapping the data needs to be in TriTyper format. Using [GenotypeHarmonizer](https://github.com/molgenis/systemsgenetics/wiki/Genotype%20Harmonizer%20Download) one can harmonize and convert genotype formats. In this step we will directly harmonize, filter and convert the genotype data. The data is harmonized to be matched to the [GIANT release of 1000G](ftp://share.sph.umich.edu/1000genomes/fullProject/2012.03.14/GIANT.phase1_release_v3.20101123.snps_indels_svs.genotypes.refpanel.ALL.vcf.gz.tgz). You can either run this step per each chromosome separately or for all chromosomes at once.
 
-:exclamation: **Important** When you are using imputed genotypes, make sure to use as an input format a file that contains the probabilities or dosages and not just genotype calls. In case of doubt please contact patrickdeelen@gmail.com
+:exclamation: **Important:** If you are using imputed genotypes, make sure to use as an input format a file that contains the probabilities or dosages and not just genotype calls. In case of doubt please contact patrickdeelen&nbsp;@&nbsp;gmail.com
 
 :pushpin: Note: please make sure to use verion 1.4.6, 1.4.7 or 1.4.9 of the Genotype Harmoinzer.
 
 `java -Xmx10g -Xms10g -jar ./GenotypeHarmonizer.jar -i {locationOfInputData} -I {InputType} -o {Outputlocation} -O TRITYPER -r {locationOf1000G-GiantVcfs} --refType VCF_FOLDER --update-id -cf 0.95 -hf 0.0001 -mf 0.01 -mrf 0.5 -ip 0`
 
-Input arguments: `-i` location of the input data, `-I` [input type](https://github.com/molgenis/systemsgenetics/wiki/Genotype-Harmonizer#--inputetype---reftype-options), `-o` output location, `-O` output type TRITYPER, `-r` location of the reference data, `--refType` is the type of reference data. See the Genotype Harmonization manual for further [details](https://github.com/molgenis/systemsgenetics/wiki/Genotype-Harmonizer#arguments-overview) on the input flags. 
+Input arguments: `-i` location of the input data, `-I` [input type](https://github.com/molgenis/systemsgenetics/wiki/Genotype-Harmonizer#--inputetype---reftype-options), `-o` output location, `-O` output type TRITYPER, `-r` location of the reference data, `--refType` type of reference data. See the Genotype Harmonization manual for further [details](https://github.com/molgenis/systemsgenetics/wiki/Genotype-Harmonizer#arguments-overview) on the input flags. 
 
-Note it is not recommended to exclude samples at this step. This can easily be done at a later stage using the genotype to expression coupling file. Having all samples will help in step 4 to more accurate resolve sample mixups should they exist.
+Note: it is not recommended to exclude samples at this step. This can easily be done at a later stage using the genotype to expression coupling file. Having all samples will help resolve possible sample mixups in step 4 more accurately.
 
-:white_check_mark: Please upload your logs file to the FTP server.
+:white_check_mark: Please upload your log files to the FTP server.
 
 If you ran the GenotypeHarmonizer per chromosome, you now need to merge all TriTyper folders per chromosome to one TriTyper folder containig data from all chromosomes. By using the following command you merge the individual TriTyper folders.
 
@@ -147,14 +147,14 @@ Before continuing, now is a good time to check whether your files are in the cor
 * You have an `annotationfile` (you should have downloaded this from the FTP at the start).
 * The identifiers of samples are identicial in your expression and genotype files. If not, you should make a file to link the proper samples. This file is called a `genotypeexpressioncoupling` file,  the format is described here: [Genotype - phenotype coupling](https://github.com/molgenis/systemsgenetics/wiki/File%20descriptions#genotype---phenotype-coupling). This file is not necessary if the names are already matched.
 
-##Step 3 - Expression data preparation
+##Step 3 - Formatting expression data
 
-###Step 3A - Expression data outlier removal
-Before we are going to perform the actually normalization it is essential that we first remove outlier samples. These can easily be detected by performing a PCA on the data without prior centring of the expression values. 
+###Step 3A - Removing outliers from expression data
+Before performing the actual normalization it is essential that we remove outlier samples. These can easily be detected by performing a PCA on the data without prior centring of the expression values. 
 
 `java -Xmx10g -Xms10g -jar eqtl-mapping-pipeline.jar --mode normalize --in traitfile --out {tmpoutdir} --qqnorm --logtransform --adjustPCA --maxnrpcaremoved 0 --stepsizepcaremoval 0 2>&1 | tee {tmpoutdir}/outlierDetection.log`
 
-Use the command below to extract the first 2 principle components, please plot these components. At most you might observe a few clear outliers, please remove these samples from the analysis (see instruction below). In case of doubt feel free to contact patrickdeelen@gmail.com for support, please provide a plot of the first component.
+Use the command below to extract the first 2 principle components. Please plot these components. You might observe a few clear outliers: please remove these samples from the analysis (see instruction below). In case of doubt feel free to contact patrickdeelen&nbsp;@&nbsp;gmail.com for support, please provide a plot of the first component.
 
 `zcat ***.QuantileNormalized.Log2Transformed.PCAOverSamplesEigenvectors.txt.gz | awk 'BEGIN {OFS="\t"} NR == 1 {print "Sample","Comp1","Comp2"} NR > 1 {print $1,$2,$3}' > pc1_2.txt`
 
@@ -181,7 +181,7 @@ write.table(pc1_2$Sample[pc1_2$Comp1 >= outlierCutoff], file = "includedExpressi
 
 :white_check_mark: Please upload your log file and the **plot** of the first two components to the FTP server.
 
-After you uploaded the plot and the log to the FTP server, it is wise to remove most of the data in the tmpoutdir. The data, apart from the log and the pc1_2.txt, is no longer used.
+After you uploaded the plot and the log to the FTP server, it is wise to remove most of the data in the tmpoutdir. The data, apart from the log and the pc1_2.txt, is no longer needed.
 
 ###Step 3B - Expression data normalization
 After removal of low quality samples we go for the actual normalization. Generally, continuous trait data need to be normalized prior to applying statistical testing. Our software package provides different ways of normalizing your data contained in the `traitfile`. 
@@ -191,18 +191,18 @@ Our general normalization strategy for Illumina array-based expression data cons
 1. Quantile normalization
 2. Log<sub>2</sub> transformation
 3. Probe centering and scaling (Z-transform): (Expression<sub>Probe,Sample</sub> = Expression<sub>Probe,Sample</sub> - MeanProbe) / Std.Dev.<sub>Probe</sub>
-4. Removal of covariates - Correct gene expression data for first 4 MDS of the GWAS data - to remove possible population stratification
+4. Removal of covariates - Correct gene expression data for the first 4 MDS of the GWAS data - to remove possible population stratification
     * We run a Generalized Linear Model with the probes as dependent variables, and the GWAS PCs as orthogonal covariates. For the remainder of the analysis, we use the residuals of this model.
 5. Principal component adjustment
-    * In the Principal Component Analysis, the software tries to convert the normalized and standardized expression results into a set of values of uncorrelated variables, called Principal Components (PCs). The number of PCs is equal to the number of samples, and the first PCs explain a higher variance than the last PCs. By adjusting the normalized and standardized expression data for a set of PCs (like we did with the removal of the covariates - use of a Generalized Linear Model), we try to remove batch effects in the data. Note: the PCs will be used in Step 5.
+    * In the Principal Component Analysis, the software tries to convert the normalized and standardized expression results into a set of values of uncorrelated variables called Principal Components (PCs). The number of PCs is equal to the number of samples, and the first PCs explain a higher variance than the last PCs. By adjusting the normalized and standardized expression data for a set of PCs (like we did with the removal of the covariates - use of a Generalized Linear Model), we try to remove batch effects in the data. Note: the PCs will be used in Step 5.
 
-This step should only be performed on samples that are not marked as outliers in the previous step. To do this we need a file with the identifiers of the samples to **include**. Each sample should be on one line without a header. If you used the example R script you can use `includedExpressionSamples.txt` or you can simple make it based on the first column in the `pc1_2.txt` file.
+This step should be performed only on samples that are not marked as outliers in the previous step. To do this we need a file with the identifiers of the samples to **include**. Each sample identifier should be on a separate line and no header should be used. If you used the example R script you can use `includedExpressionSamples.txt` or you can make it based on the first column in the `pc1_2.txt` file.
 
 Run these steps using the following command:
 
 `java -Xmx10g -Xms10g -jar eqtl-mapping-pipeline.jar --mode normalize --in traitfile --out {outdir} --sampleInclude {includeFile} --qqnorm --logtransform --centerscale --adjustcovariates --cov {covariatefile} --adjustPCA --maxnrpcaremoved 0 --stepsizepcaremoval 0 2>&1 | tee {outdir}/normalization.log`
 
-For details on the covariate file [see this link](https://github.com/molgenis/systemsgenetics/wiki/File%20descriptions#phenotype-file-covariate-file). We want to use the Plink MDS results as confounders for our analysis. Before we can use the plink mds results we need to run this command: `awk '{print $2,$4,$5,$6,$7}' < plink.mds > plinkMds.txt`. Please make sure that the samples names in this file correspond to the sample names in the expression data. 
+For details on the covariate file [see this link](https://github.com/molgenis/systemsgenetics/wiki/File%20descriptions#phenotype-file-covariate-file). We want to use the PLINK MDS results as confounders for our analysis. Before you can use the PLINK MDS results you need to run this command: `awk '{print $2,$4,$5,$6,$7}' < plink.mds > plinkMds.txt`. Please make sure that the sample names in this file correspond to the sample names in the expression data. 
 
 :white_check_mark: Please upload your log file to the FTP server.
 
@@ -212,27 +212,27 @@ Running the general normalization procedure yields a number of files in the dire
 
 |Suffix|Description|
 |----|-----------|
-|**SampleSelection**|The data after selection of the samples.|
+|**SampleSelection**|Data after selection of the samples.|
 |**QuantileNormalized**|Quantile Normalized trait data.|
 |**Log2Transformed**|Log2 transformed data.|
-|**ProbesCentered**|Probes were centered.|
-|**SamplesZTransformed**|Samples were Z-transformed.|
-|**CovariatesRemoved**|Expression data was adjusted for covariates.|
+|**ProbesCentered**|Centered probes.|
+|**SamplesZTransformed**|Z-transformed samples.|
+|**CovariatesRemoved**|Expression data adjusted for covariates.|
 |**PCAOverSamplesEigenvalues**|Eigenvalues created during eigenvalue decomposition of the expression sample correlation matrix (created from the Quantile Normalized, Log2 Transformed, Z-transformed data)|
 |**PCAOverSamplesEigenvectors**|Eigenvectors created during eigenvalue decomposition of the expression sample correlation matrix (created from the Quantile Normalized, Log2 Transformed, Z-transformed data)|
 |**PCAOverSamplesEigenvectorsTransposed**|Eigenvectors transposed|
 |**PCAOverSamplesPrincipalComponents**|Principal Components describing the sample correlation matrix (created from the Quantile Normalized, Log2 Transformed, Z-transformed data)|
 
 ##Step 4 - MixupMapper
-We have shown in a paper published in Bioinformatics ([Westra et al.: *MixupMapper: correcting sample mix-ups in genome-wide datasets increases power to detect small genetic effects*](http://bioinformatics.oxfordjournals.org/content/27/15/2104)), that sample mix-ups often occur in genetical genomics datasets (i.e. datasets with both genotype and gene expression data). Therefore, we developed a method called *MixupMapper*, which is implemented in the QTL Mapping Pipeline. This program performs the following steps:
+In our paper published in Bioinformatics ([Westra et al.: *MixupMapper: correcting sample mix-ups in genome-wide datasets increases power to detect small genetic effects*](http://bioinformatics.oxfordjournals.org/content/27/15/2104)) we have shown that sample mix-ups often occur in genetical genomics datasets (i.e. datasets with both genotype and gene expression data). Therefore, we developed a method called *MixupMapper*, which is implemented in the QTL Mapping Pipeline. This program performs the following steps:
 
-1. At first a *cis*-eQTL analysis is conducted on the dataset:
+1. A *cis*-eQTL analysis on the dataset:
     -	using a 250 kb window between the SNP and the mid-probe position
     -	performing 10 permutations to control the false discovery rate (FDR) at 0.05
-2. Calculate how well the expression data matches the genotype data. 
-For details how this exactly works, please have a look at the paper. 
+2. Calculation of how well the expression data matches the genotype data. 
+For details on this process please consult the paper. 
 
-###Preparations/variables
+###Data checklist
 1. Note down the full path to your TriTyper genotype data directory. We will refer to this directory as `genotypedir`. 
 2. Determine the full path of the expression data produced in step 3, the file ending with `CovariatesRemoved.txt.gz`. We will refer to this path as `traitfile`. 
 3. Locate your `annotationfile`. Also note down the `platformidentifier`, which is written in the first column of the `annotationfile`. Illumina HT12-V3: "GPL6947", Illumina HT12-V4: "GPL10558"
@@ -243,29 +243,29 @@ For details how this exactly works, please have a look at the paper.
 The *MixupMapper* analysis can be run using the following command:
 `java -Xmx10g -Xms10g -XX:StringTableSize=319973 -jar eqtl-mapping-pipeline.jar --mode mixupmapper --in {genotypedir} --out {outdir} --inexp {traitfile} --inexpplatform {platformidentifier} --inexpannot {annotationfile} --snps {snpfile} (--testall) (--gte {genotypeexpressioncoupling}) 2>&1 | tee {outdir}/mixupmapping.log`
 
-We want to test a subset of SNPs as testing a full 1000G imputed dataset will take a lot of time. To do so we can use [this snpfile](https://github.com/molgenis/systemsgenetics/raw/master/eqtl-mapping-pipeline/src/main/resources/cisSnps.txt.gz) and adding this flag: `--snps {snpfile}` (remember to use the full path).
+It is more efficient to test a subset of SNPs as testing a full 1000G imputed dataset will take a lot of time. To do this you can use [this snpfile](https://github.com/molgenis/systemsgenetics/raw/master/eqtl-mapping-pipeline/src/main/resources/cisSnps.txt.gz) and adding this flag: `--snps {snpfile}` (remember to use the full path).
 
-If your genotypes and/or expression data include more samples than those who are matched based on sample names, it is beneficial to test all possible combinations. This can be performed using the following command line switch `--testall`.
+If your genotypes and/or expression data includes more samples than those which are matched based on sample names, it is beneficial to test all possible combinations. This can be performed using the following command line switch `--testall`.
 
 If you are running the software in a cluster environment, you can specify the number of threads to use (`nrthreads`) by appending the command above with the following command line switch `--threads nrthreads` (nrthreads should be an integer).
 
 Note that the `--gte`, `--threads` and `--snps` flags are optional, `--gte` only applies if you are using a `genotypeexpressioncoupling` file.
 
 ###Check your data
-*MixupMapper* is a two stage approach. As such, the default procedure creates two directories in the `outdir` you specified: *cis*-eQTLs and MixupMapping. Both folders contain a different set of output files, described below.
+*MixupMapper* is a two stage approach. Therefore the default procedure creates two directories in the `outdir` you specified: *cis*-eQTLs and MixupMapping. Both directories contain a different set of output files described below.
 
 ####*cis*-eQTLs directory
-This directory contains output from a default *cis*-eQTL mapping approach. However we are not interested in this folder, these files are just necessary to create the actual mixupmapping output which can be found in the MixupMapping directory.
+This directory contains output from a default *cis*-eQTL mapping approach. However, we are not interested in this folder, these files are only necessary to create the actual mixupmapping output which can be found in the MixupMapping directory.
 
 ####MixupMapping directory
 
 
 |File|Description|
 |----|-----------|
-|Heatmap.pdf|Visualization of overall Z-scores per assessed pair of samples. The genotyped samples are plotted on the X-axis, and the expression samples are plotted on the Y-axis. The brightness of each box corresponds to the height of the overall Z-score, with lower values having brighter colours. Samples are sorted alphabetically on both axes.|
-|BestMatchPerGenotype.txt|This file shows the best matching trait (i.e. expression) samples per genotype: the result matrix (MixupMapperScores.txt) is not symmetrical. As such, scanning for the best sample per genotype may yield other results than scanning for the best sample per trait.|
+|Heatmap.pdf|This file contains a visualization of overall Z-scores per assessed pair of samples. The genotyped samples are plotted on the X-axis, and the expression samples are plotted on the Y-axis. The brightness of each box corresponds to the height of the overall Z-score, with lower values having brighter colours. Samples are sorted alphabetically on both axes.|
+|BestMatchPerGenotype.txt|This file shows the best matching trait (i.e. expression) samples per genotype: the result matrix (MixupMapperScores.txt) is not symmetrical. Therefore scanning for the best sample per genotype may yield other results than scanning for the best sample per trait.|
 |BestMatchPerTrait.txt|This file shows the best matching genotype sample per trait sample.|
-|MixupMapperScores.txt|A matrix showing the scores per pair of samples (combinations of traits and genotypes). |
+|MixupMapperScores.txt|This file contains a matrix showing the scores per pair of samples (combinations of traits and genotypes). |
 
 In the BestMatchPerGenotype.txt and BestMatchPerTrait.txt files, you can find the best matching trait sample for each genotyped sample and vice versa:
 
@@ -285,7 +285,7 @@ Sample3		Sample3		-3.774			Sample4		-6.341	true
 Sample4		Sample4		-3.892			Sample3		-12.263	true
 </pre>
 
-In case of the example there are two mix-ups indentified. If you don't have any mix-ups you are done, otherwise you need to resolve or remove these mix-ups. Please check [this](https://github.com/molgenis/systemsgenetics/wiki/Resolving-mixups) separate document for instructions on fixing mix-ups. 
+In this example there are two mix-ups indentified. If you don't have any mix-ups you are done, otherwise you need to resolve or remove these mix-ups. Please check [this](https://github.com/molgenis/systemsgenetics/wiki/Resolving-mixups) separate document for instructions on fixing mix-ups. 
 
 Always rerun the sample Mix-up Mapper after removing or changing sample IDs and check if you actually fixed/removed mix-ups instead of creating more!
 
@@ -293,7 +293,7 @@ Always rerun the sample Mix-up Mapper after removing or changing sample IDs and 
 
 ##Step 5 - Removing principal components
 Prior to QTL mapping, we would like to remove the first 20 expression components to increase the power to detect *cis*- and *trans*-QTLs. 
-As we have seen that some PCs explain genetic variation, we perform our analysis on data only adjusted for PCs which explain no genetic variation. To identify the PCs that have no genetic association, we perform a QTL mapping on the principal component eigenvector matrix (PCAOverSamplesEigenvectorsTransposed.txt.gz). We call PCs genetically associated when they have a FDR of 0 (thus selecting highly significantly affected components only). 
+As we have seen that some PCs explain genetic variation, we perform our analysis on data only adjusted for PCs which explain no genetic variation. To identify the PCs that have no genetic association, we perform a QTL mapping on the principal component eigenvector matrix (PCAOverSamplesEigenvectorsTransposed.txt.gz). We call PCs genetically associated when they have a FDR of 0 (thus selecting significantly affected components only). 
 
 ###Preparations
 1. Note down the full path to your TriTyper genotype data directory, created in [step 2](#step-2---preparation-of-genotype-data). We will refer to this directory as `genotypedir`. 
