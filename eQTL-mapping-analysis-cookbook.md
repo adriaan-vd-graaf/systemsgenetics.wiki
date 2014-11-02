@@ -43,7 +43,7 @@ This is a step-by-step guide which will guide you through the eQTL mapping proce
 
 * [Step 1 - Preparation of expression data](#step-1---preparation-of-expression-data)
 * [Step 2 - Preparation of genotype data](#step-2---preparation-of-genotype-data)
-* [Step 3 - Formatting expression data](#step-3---expression-data-preparation)
+* [Step 3 - Formatting expression data](#step-3---formatting-expression-data)
 * [Step 4 - MixupMapper](#step-4---mixupmapper)
 * [Step 5 - Removing principal components](#step-5---removing-principal-components)
 * [Step 6 - Performing the cis-eQTL analysis](#step-6---performing-the-cis-eqtl-analysis)
