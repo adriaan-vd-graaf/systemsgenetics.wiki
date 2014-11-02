@@ -206,7 +206,7 @@ For details on the covariate file [see this link](https://github.com/molgenis/sy
 
 :white_check_mark: Please upload your log file to the FTP server.
 
-###Check your data
+###Check your output
 Running the general normalization procedure yields a number of files in the directory of your `traitfile`, or in the `outdir` if you specified one. The default procedure will generate file suffixes listed below. Suffixes will be appended in the default order as described above. Selecting multiple normalization methods will add multiple suffixes. Please do **not** remove or replace ANY intermediate files from this normalization step as they may be used in subsequent steps.
  
 
@@ -251,7 +251,7 @@ If you are running the software in a cluster environment, you can specify the nu
 
 Note that the `--gte`, `--threads` and `--snps` flags are optional, `--gte` only applies if you are using a `genotypeexpressioncoupling` file.
 
-###Check your data
+###Check your output
 *MixupMapper* is a two stage approach. Therefore the default procedure creates two directories in the `outdir` you specified: *cis*-eQTLs and MixupMapping. Both directories contain a different set of output files described below.
 
 ####*cis*-eQTLs directory
@@ -292,21 +292,21 @@ Always rerun the sample Mix-up Mapper after removing or changing sample IDs and 
 :white_check_mark: Please upload your logs file to the FTP server.
 
 ##Step 5 - Removing principal components
-Prior to QTL mapping, we would like to remove the first 20 expression components to increase the power to detect *cis*- and *trans*-QTLs. 
+Prior to QTL mapping, you will need to remove the first 20 expression components to increase the power to detect *cis*- and *trans*-QTLs. 
 As we have seen that some PCs explain genetic variation, we perform our analysis on data only adjusted for PCs which explain no genetic variation. To identify the PCs that have no genetic association, we perform a QTL mapping on the principal component eigenvector matrix (PCAOverSamplesEigenvectorsTransposed.txt.gz). We call PCs genetically associated when they have a FDR of 0 (thus selecting significantly affected components only). 
 
-###Preparations
+###Data checklist
 1. Note down the full path to your TriTyper genotype data directory, created in [step 2](#step-2---preparation-of-genotype-data). We will refer to this directory as `genotypedir`. 
-2. Determine the full path of the expression data you want to use, this will be the file created in [step 3](#step-3---expression-data-normalization) before PC correction. File name will end with "*.CovariatesRemoved.txt.gz". 
+2. Determine the full path of the expression data you want to use, the file created in [step 3](#step-3---expression-data-normalization) before PC correction. The file name ends with "*.CovariatesRemoved.txt.gz". 
 3. (Optional) Locate your `genotypeexpressioncoupling` if you have such a file. You can also use this file to test specific combinations of genotype and expression individuals. 
 4. Find a location on your hard drive to store the output. We will refer to this directory as `outputdir`.
 
 As with *MixupMapper*, SNPs will only be tested with a minor allele frequency of > 0.05, a Hardy-Weinberg P-value > 0.001 and a call-rate > 0.95. Examples of these files can be found here: [resources](https://github.com/molgenis/systemsgenetics/raw/master/eqtl-mapping-pipeline/src/main/resources)
 
-:exclamation: **Important** We fixed a bug which caused an error during this step. Please make sure that you use the 1.2.4A/1.2.4B version of the QTL mapping pipeline, if necessary please download the new version from the locations mentioned in chapter 1.
+:exclamation: **Important:** We fixed a bug which caused an error during this step. Please make sure that you use the 1.2.4A/1.2.4B version of the QTL mapping pipeline, if necessary please download the new version from the locations mentioned in chapter 1.
 
 ###Commands to be issued
-To run the mapping on the eigenvectors and to subsequently remove the PCs which are not under genetic control, use the following command:
+Use the following command to run the mapping on the eigenvectors and to subsequently remove the PCs which are not under genetic control:
 
 `java -Xmx20g -Xms20g -XX:StringTableSize=10000019 -XX:MaxPermSize=512m -jar eqtl-mapping-pipeline.jar --metamode nongeneticPcaCorrection --in {TriTyper location}  --inexp {traitfile} (--gte {gtefile}) --out {outdir} --adjustPCA --stepsizepcaremoval 20 --maxnrpcaremoved 20 --nreqtls 500000 2>&1 | tee {outdir}/removeExpressionComponents.log`
 
@@ -314,16 +314,16 @@ Note that the `--gte` switch only applies if you want to use a `genotypeexpressi
 
 :white_check_mark: Please upload your log file to the FTP server.
 
-###Check your data
-After running the nongeneticPcaCorrection command, the `outdir` will contain the output of a full QTL mapping on the eigenvectors for your dataset. At the location of your input expression data the program has written a new PC corrected expression file, which was corrected for all components but the ones under genetic control (FDR 0). So if the process has finished succesfully there should be a new file which ends with `20PCAsOverSamplesRemoved-GeneticVectorsNotRemoved.txt.gz`. This is the `traitfile` which we are going to use in the subsequent *cis*-QTL mapping.
+###Check your output
+After running the nongeneticPcaCorrection command, the `outdir` will contain the output of a full QTL mapping on the eigenvectors for your dataset. At the location of your input expression data the program has written a new PC corrected expression file, which was corrected for all components but the ones under genetic control (FDR 0). So if the process has finished succesfully there should be a new file which ends with `20PCAsOverSamplesRemoved-GeneticVectorsNotRemoved.txt.gz`. This is the `traitfile` which will be used in the subsequent *cis*-QTL mapping.
 
 ##Step 6 - Performing the cis-eQTL analysis
 
-**Please wait with this step until we send the mail that we are ready to continue**
+**Please wait with this step until we send an e-mail saying that we are ready to continue**
 
-The *cis*-QTL mapping can be performed in a single command. Standard settings for the *cis*-eQTL mapping are: HWEP > 0.0001, MAF > 0.01, and Call Rate > 0.95. For *cis*-eQTL mapping, the maximum distance between the SNP and the middle of the probe is 250,000 bp. To control for multiple testing, we perform 10 permutations, thereby shuffling sample labels, to calculate the false discovery rate (FDR) controled at 0.05.
+The *cis*-QTL mapping can be performed using a single command. Standard settings for the *cis*-eQTL mapping are: HWEP > 0.0001, MAF > 0.01, and Call Rate > 0.95. For *cis*-eQTL mapping, the maximum distance between the SNP and the middle of the probe is 250,000 bp. To control for multiple testing, we perform 10 permutations, thereby shuffling sample labels to calculate the false discovery rate (FDR) controlled at 0.05.
 
-###Preparations
+###Data checklist
 1. Note down the full path to your TriTyper genotype data directory, created in [step 2](#step-2---preparation-of-genotype-data). We will refer to this directory as `genotypedir`. 
 2. Determine the full path of the trait data you want to use, created in [step 5](#step-5---removing-principal-components). We will refer to this path as `traitfile`. 
 3. Locate your expression probe annotation file: `annotationfile`. Also note down the `platformidentifier`. Illumina HT12-V3: "GPL6947", Illumina HT12-V4: "GPL10558"
@@ -351,22 +351,22 @@ This section describes the binary output files generated using the `--binary` co
 |Dataset-PermutationRound-n.dat|Zscore matrix for the permuted data analysis|
 |Dataset-PermutationRound-n-ColNames.txt|Column names for the permuted Zscore matrix.|
 |Dataset-PermutationRound-n-RowNames.txt|Row names for the permuted Zscore matrix.|
-|excludedSNPsBySNPFilter.txt.gz|These SNPs are excluded by the user.|
-|excludedSNPsBySNPProbeCombinationFilter.txt.gz|There are no gene expression probes located within 250.000bp of this SNP position.|
-|ProbeQCLog.txt.gz|This file describes which probes have been excluded from analysis.|
-|SNPQCLog.txt.gz|This file contains QC information for all tested SNPs, including MAF, HWE-pvalue and call-rate (which is always 1.0 for imputed SNPs).|
+|excludedSNPsBySNPFilter.txt.gz|SNPs excluded by the user.|
+|excludedSNPsBySNPProbeCombinationFilter.txt.gz|The file with no gene expression probes located within 250.000bp of this SNP position.|
+|ProbeQCLog.txt.gz|List of probes excluded from analysis.|
+|SNPQCLog.txt.gz|QC information for all tested SNPs, including MAF, HWE-pvalue and call-rate (which is always 1.0 for imputed SNPs).|
 |UsedSettings.txt|The settings used for the eQTL mapping.|
 |config.xml|The settings used for the eQTL mapping.|
 |cisEQtlMapping.log|Log file of the mapping.|
 
-:white_check_mark: Please uploads all the above mentioned result files
+:white_check_mark: Please upload all the above mentioned result files
 
 ###Checking SNPs with proxies within a probe
-To make sure that we can later validate that an eQTL is not an artefact of a proxy SNPs within the probe binding region we run the script below. The validCombinations file contains all SNP-probe combinations that are save to analyse. 
+To make sure that you can later validate that an eQTL is not an artefact of proxy SNPs within the probe binding region we run the script below. The validCombinations file contains all SNP-probe combinations that are safe to analyse. 
 
 `java -jar -Xmx10g -Xms10g eqtl-mapping-pipeline.jar --metamode determineSnpProbList -dp 0.2 -r 0.2 -ri {genotypedir} -rt TRITYPER -pm 1 -i {annotationfile} -o {outdir}/validCombinations.txt 2>&1 | tee validCombinations.log`
 
-:white_check_mark: Please upload the valid combinations file and the log file.
+:white_check_mark: Please upload the validCombinations file and the log file.
 
 ###Cis-eQTL mapping completed
 
