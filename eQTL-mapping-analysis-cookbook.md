@@ -310,7 +310,7 @@ Use the following command to run the mapping on the eigenvectors and to subseque
 
 `java -Xmx20g -Xms20g -XX:StringTableSize=10000019 -XX:MaxPermSize=512m -jar eqtl-mapping-pipeline.jar --metamode nongeneticPcaCorrection --in {TriTyper location}  --inexp {traitfile} --gte {gtefile} --out {outdir} --adjustPCA --stepsizepcaremoval 20 --maxnrpcaremoved 20 --nreqtls 500000 2>&1 | tee {outdir}/removeExpressionComponents.log`
 
-Note that the `--gte` switch is required for this step so you do need `genotypeexpressioncoupling` file. If the sample identifiers in your expression and genotype data are identical you can simple create one using the command below.
+Note that the `--gte` switch is required for this step so you do need `genotypeexpressioncoupling` file. Please make sure any sample mixups are resolved in this file. If the sample identifiers in your expression and genotype data are identical you can simple create one using the command below.
 
 `awk 'BEGIN {OFS="\t"}{print $1,$1}' < Individuals.txt > gte.txt`
 
