@@ -23,8 +23,8 @@ You will need three programs to perform the QTL analysis.
 
 - The [PLINK](http://pngu.mgh.harvard.edu/~purcell/plink/download.shtml) toolcase (v 1.07), to calculate MDS components.
 - The software to process and convert the genotype data, please download [Genotype Harmonizer](https://github.com/molgenis/systemsgenetics/wiki/Genotype%20Harmonizer%20Download) version **1.4.9**.
-- The actual QTL mapping software. You can download version **1.2.4B** of the software from the FTP, or you can find it here: [eqtl-mapping-pipeline-1.2.4B-SNAPSHOT-dist.zip](https://molgenis26.target.rug.nl/downloads/eqtl-mapping-pipeline-1.2.4B-SNAPSHOT-dist.zip) or 
-[eqtl-mapping-pipeline-1.2.4B-SNAPSHOT-dist.tar.gz](https://molgenis26.target.rug.nl/downloads/eqtl-mapping-pipeline-1.2.4B-SNAPSHOT-dist.tar.gz)
+- The actual QTL mapping software. You can download version **1.2.4C** of the software from the FTP, or you can find it here: [eqtl-mapping-pipeline-1.2.4C-SNAPSHOT-dist.zip](https://molgenis26.target.rug.nl/downloads/eqtl-mapping-pipeline-1.2.4C-SNAPSHOT-dist.zip) or 
+[eqtl-mapping-pipeline-1.2.4C-SNAPSHOT-dist.tar.gz](https://molgenis26.target.rug.nl/downloads/eqtl-mapping-pipeline-1.2.4C-SNAPSHOT-dist.tar.gz)
 
 Additionally you will need the following reference files:
 
@@ -303,7 +303,7 @@ As we have seen that some PCs explain genetic variation, we perform our analysis
 
 As with *MixupMapper*, SNPs will only be tested with a minor allele frequency of > 0.05, a Hardy-Weinberg P-value > 0.001 and a call-rate > 0.95. Examples of these files can be found here: [resources](https://github.com/molgenis/systemsgenetics/raw/master/eqtl-mapping-pipeline/src/main/resources)
 
-:exclamation: **Important:** We fixed a bug which caused an error during this step. Please make sure that you use the 1.2.4A/1.2.4B version of the QTL mapping pipeline, if necessary please download the new version from the locations mentioned in chapter 1.
+:exclamation: **Important:** We fixed a bug which caused an error during this step. Please make sure that you use the 1.2.4B/1.2.4C version of the QTL mapping pipeline, if necessary please download the new version from the locations mentioned in chapter 1.
 
 ###Commands to be issued
 Use the following command to run the mapping on the eigenvectors and to subsequently remove the PCs which are not under genetic control:
