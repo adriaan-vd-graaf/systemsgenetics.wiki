@@ -360,7 +360,6 @@ This section describes the binary output files generated using the `--binary` co
 |ProbeQCLog.txt.gz|List of probes excluded from analysis.|
 |SNPQCLog.txt.gz|QC information for all tested SNPs, including MAF, HWE-pvalue and call-rate (which is always 1.0 for imputed SNPs).|
 |UsedSettings.txt|The settings used for the eQTL mapping.|
-|config.xml|The settings used for the eQTL mapping.|
 |cisEQtlMapping.log|Log file of the mapping.|
 
 :white_check_mark: Please upload all the above mentioned result files
