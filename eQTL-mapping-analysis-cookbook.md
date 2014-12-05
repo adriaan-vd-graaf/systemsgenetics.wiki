@@ -321,8 +321,6 @@ After running the nongeneticPcaCorrection command, the `outdir` will contain the
 
 ##Step 6 - Performing the cis-eQTL analysis
 
-**Please wait with this step until we send an e-mail saying that we are ready to continue**
-
 :exclamation: **Please note the following**
 * For the steps below make sure to use version 1.2.4D of the eQTL mapping software.
 * We have updated the probe mapping files, please use the files starting with: `ProbeAnnotation3`. These files can be downloaded from the FTP server. There is no need to redo previous steps
