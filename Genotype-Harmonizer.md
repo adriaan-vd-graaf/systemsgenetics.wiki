@@ -4,7 +4,7 @@ stored using different file formats with different and potentially unknown stran
 Linkage disequilibrium (LD) patterns are used to determine the correct strand GC and AT SNPs and by using 
 the [[Genotype IO]] package we can import and export different file formats.
 
-:pushpin: please site our work if you used this tool, http://www.biomedcentral.com/1756-0500/7/901/abstract
+:pushpin: please cite our work if you used this tool, http://www.biomedcentral.com/1756-0500/7/901/abstract
 
 Note: this manual is for version 1.4.9 of the Genotype Harmonizer. 
 
