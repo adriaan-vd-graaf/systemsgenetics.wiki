@@ -82,6 +82,11 @@ Please use the GenomeStudio files of your expression arrays.
 * Create a new header (expected at the first row and column) for both rows and columns, describing the sample names (columns) and the probe IDs (rows). Note that you use the probe array address for your platform as the probe name.
 * The final file should look like this format: [Phenotype file, covariate file] (https://github.com/molgenis/systemsgenetics/wiki/File%20descriptions#phenotype-file-covariate-file).
 
+###RNA-seq data
+If your data contains RNA-seq data please contact us before starting to work with the expression data. It is possible to perform step 2.
+
+###Affymetrix array-based expression data
+If your data contains Affymetrix data please contact us before starting to work with the expression data. It is possible to perform step 2.
 
 ##Step 2 - Preparation of genotype data
 Our software is able to use both unimputed called genotypes, as well as imputed genotypes and their dosage values. The software, however, requires these files to be in [TriTyper](https://github.com/molgenis/systemsgenetics/wiki/File%20descriptions#trityper-genotype-data) format. We provide [Genotype Harmonizer](https://github.com/molgenis/systemsgenetics/wiki/Genotype-Harmonizer) to harmonize and convert your genotype files. However, we first need to calculate MDS components to correct the expression data for population stratification.
