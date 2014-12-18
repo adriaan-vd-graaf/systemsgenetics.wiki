@@ -29,7 +29,7 @@ You will need three programs to perform the QTL analysis.
 Additionally you will need the following reference files:
 
 - Giant genotype reference file, which can be downloaded [here](ftp://share.sph.umich.edu/1000genomes/fullProject/2012.03.14/GIANT.phase1_release_v3.20101123.snps_indels_svs.genotypes.refpanel.ALL.vcf.gz.tgz).
-- The annotation files for the expression probes, which can be downloaded from the FTP.
+- The annotation files for the expression probes, which can be downloaded from the FTP. Please contact us if the annotation file for your platform is missing.
 
 ##Before you start
 
@@ -240,7 +240,7 @@ For details on this process please consult the paper.
 ###Data checklist
 1. Note down the full path to your TriTyper genotype data directory. We will refer to this directory as `genotypedir`. 
 2. Determine the full path of the expression data produced in step 3, the file ending with `CovariatesRemoved.txt.gz`. We will refer to this path as `traitfile`. 
-3. Locate your `annotationfile`. Also note down the `platformidentifier`, which is written in the first column of the `annotationfile`. Illumina HT12-V3: "GPL6947", Illumina HT12-V4: "GPL10558"
+3. Locate your `annotationfile`. Also note down the `platformidentifier`, which is written in the first column of the `annotationfile`. Illumina HT12-V3: "GPL6947", Illumina HT12-V4: "GPL10558". Please contact us if the annotation file for your platform is missing.
 4. (Optional) Locate your `genotypeexpressioncoupling` if you have such a file. You can also use this file to test specific combinations of genotype and expression individuals. 
 5. Find a location on your hard drive to store the output. We will refer to this directory as `outputdir`.
 
@@ -335,7 +335,7 @@ The *cis*-QTL mapping can be performed using a single command. Standard settings
 ###Data checklist
 1. Note down the full path to your TriTyper genotype data directory, created in [step 2](#step-2---preparation-of-genotype-data). We will refer to this directory as `genotypedir`. 
 2. Determine the full path of the trait data you want to use, created in [step 5](#step-5---removing-principal-components). We will refer to this path as `traitfile`. 
-3. Locate your expression probe annotation file: `annotationfile`. Also note down the `platformidentifier`. Illumina HT12-V3: "GPL6947", Illumina HT12-V4: "GPL10558"
+3. Locate your expression probe annotation file: `annotationfile`. Also note down the `platformidentifier`. Illumina HT12-V3: "GPL6947", Illumina HT12-V4: "GPL10558". Please contact us if the annotation file for your platform is missing.
 4. (Optional) Locate your `genotypeexpressioncoupling` if you have such a file. You can also use this file to test specific combinations of genotype and expression individuals. 
 5. Find a location on your hard drive to store the output. We will refer to this directory as `outputdir`.
 
