@@ -161,7 +161,7 @@ Some examples on what can be done with genetic variants.
 GeneticVariant snp = randomAccessGenotypeData.getSnpVariantByPos("1", 1);
 //Get snp variant at this position. null if not present
 
-snp.isSnp(); //must be true since we dit getSnpVariantByPos
+snp.isSnp(); //must be true since we did getSnpVariantByPos
 
 for(Alleles sampleAlleles : snp.getSampleVariants()){
 	//Iterate over the alleles form all samples.
