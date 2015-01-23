@@ -118,6 +118,7 @@ Arguments overview
 | -sf   | --sampleFilterList  | Path to file with samples IDs to include from input data. For plink data and oxford sample files only the sample id (column 2) is used |
 | -vf   | --variantFilterList | Path to file with variant IDs to include from input data. |
 | -mrf  | --machR2Filter      | The minimum MACH R2 measure to include SNPs. | 
+| -pf   | --variantPosFilterList | Path to file with variant CHR\tPOS or CHR:POS to include from input data. |
 
 ###Strand alignment options
 
