@@ -14,8 +14,8 @@ This is a focused cookbook for performing the methylation mixup mapping. This co
 You will need four programs to perform the QTL analysis. 
 
 - The software to process and convert the genotype data, please use version **1.4.9** available here: [Genotype Harmonizer](https://github.com/molgenis/systemsgenetics/wiki/Genotype%20Harmonizer%20Download).
-- The actual QTL mapping software. You can download version **1.2.4** of the software from the FTP, or you can find it here: [eqtl-mapping-pipeline-1.2.4A-SNAPSHOT-dist.zip](https://molgenis26.target.rug.nl/downloads/eqtl-mapping-pipeline-1.2.4A-SNAPSHOT-dist.zip) or 
-[eqtl-mapping-pipeline-1.2.4A-SNAPSHOT-dist.tar.gz](https://molgenis26.target.rug.nl/downloads/eqtl-mapping-pipeline-1.2.4A-SNAPSHOT-dist.tar.gz)
+- The actual QTL mapping software. You can download version **1.2.4D** of the software from the FTP, or you can find it here: [eqtl-mapping-pipeline-1.2.4D-SNAPSHOT-dist.zip](https://molgenis26.target.rug.nl/downloads/eqtl-mapping-pipeline-1.2.4D-SNAPSHOT-dist.zip) or 
+[eqtl-mapping-pipeline-1.2.4D-SNAPSHOT-dist.tar.gz](https://molgenis26.target.rug.nl/downloads/eqtl-mapping-pipeline-1.2.4D-SNAPSHOT-dist.tar.gz)
 - The annotation file for the 450K probes, which can be found [here](https://www.aerofs.com/l/8a6ef57d2fd84100aeab59d10406ad09).
 
 
