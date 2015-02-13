@@ -15,4 +15,4 @@
 * [MeQTL mapping](https://github.com/molgenis/systemsgenetics/wiki/meQTL-mapping-analysis-cookbook)
 
 **Other**
-* [Methylation mixup mapping]()
+* [Methylation mixup mapping](https://github.com/molgenis/systemsgenetics/wiki/Methylation-mixupmapping)
