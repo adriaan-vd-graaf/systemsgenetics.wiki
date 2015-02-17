@@ -245,6 +245,9 @@ For details on this process please consult the paper.
 5. Find a location on your hard drive to store the output. We will refer to this directory as `outputdir`.
 
 ###Commands to be issued
+
+First create the output folder
+
 The *MixupMapper* analysis can be run using the following command:
 `java -Xmx10g -Xms10g -XX:StringTableSize=319973 -jar eqtl-mapping-pipeline.jar --mode mixupmapper --in {genotypedir} --out {outdir} --inexp {traitfile} --inexpplatform {platformidentifier} --inexpannot {annotationfile} --snps {snpfile} (--testall) (--gte {genotypeexpressioncoupling}) 2>&1 | tee {outdir}/mixupmapping.log`
 
