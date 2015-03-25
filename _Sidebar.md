@@ -16,3 +16,4 @@
 
 **Other**
 * [Methylation mixup mapping](https://github.com/molgenis/systemsgenetics/wiki/Methylation-mixupmapping)
+* [CNV detection](https://github.com/molgenis/systemsgenetics/wiki/Copy-number-determination-using-ImmunoChip-intensity-data-for-the-FCGR-locus)
