@@ -25,11 +25,11 @@ _Lude Franke, 2014 - 2015_
 **Step 6 - 7:** We do not provide code for performing steps 6, since this depends on how you have stored your raw intensity data.
 
 **Steps 8** can be conducted fast and conveniently using the eQTL Mapping pipeline:
-java -Xmx4g -jar eqtl-mapping-pipeline-1.3.3-SNAPSHOT-jar-with-dependencies.jar --mode normalize --adjustcovariates —-cov covariates.txt —in fileIn —out dirOut
+java -Xmx4g -jar eqtl-mapping-pipeline-1.3.3-SNAPSHOT-jar-with-dependencies.jar --mode normalize --adjustcovariates --cov covariates.txt -in fileIn -out dirOut
 - Here fileIn is the filename of the tab-delimited file that you created in step 6 - 7. dirOut refers to the directory where the PCA results are being stored. covariates.txt refers to the file that you generated in step 5.
 
 **Step 9:** We have now a file that ends with covariatescorrected.txt. We will perform one final PCA on this data: 
-- Use java -Xmx4g -jar eqtl-mapping-pipeline-1.3.3-SNAPSHOT-jar-with-dependencies.jar --mode normalize --adjustPCA —-in fileIn —-out dirOut
+- Use java -Xmx4g -jar eqtl-mapping-pipeline-1.3.3-SNAPSHOT-jar-with-dependencies.jar --mode normalize --adjustPCA --in fileIn --out dirOut
 - Here fileIn is the filename of the FCGR intensity file that you created and which has been corrected for technical batch effects (step 8). dirOut refers to the directory where the PCA results are being stored.
 
 **Step 10:** Open the final file that ends with eigenvectors.txt and plot the two first components in a scatterplot. This will yield the FCGR copy numbers.
