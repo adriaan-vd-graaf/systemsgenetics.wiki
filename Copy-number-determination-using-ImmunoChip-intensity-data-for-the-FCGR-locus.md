@@ -1,16 +1,16 @@
 _Lude Franke, 2014 - 2015_
 
 # Overview:
-1 - Export the raw intensity data of the ImmunoChip genotype data using GenomeStudio. Choose to export a final report file where you output the X and Y (the intensity of the red and green channels). We use these to determine the overal intensity (i.e. the euclidian distance = sqrt(X*X + Y*Y)).
-2 - Randomly select a subset of 10,000 SNPs, but exclude all SNPs within 5Mb from the FCGR locus.
-3 - Generate a tab-delimited matrix where the columns indicate the different samples and the rows contain the randomly selected subset of SNPs. The cells contain the overall intensities.
-4 - Conduct a PCA on this matrix, calculate the eigenvalues and eigenvectors.
-5 - Only use the components that have an eigenvalue > 2. Take the eigenvectors for these components. These will be covariates that we will use to correct the intensities of the FCGR locus
-6 - Now select only the SNPs within the FCGR locus.
-7 - Generate a tab-delimited matrix where the columns indicate the different samples and the rows contain the randomly selected subset of SNPs. The cells contain the overall intensities.
-8 - Correct the intensities of the FCGR SNPs for the covariates that we have identified in step 5.
-9 - We now have the intensities for the SNPs within the FCGR locus and will summarise these intensities by conducting a PCA.
-10 - We take the first two components. We make a scatterplot of these components determine cut-offs that correspond to the different FCGR copy numbers
+1. Export the raw intensity data of the ImmunoChip genotype data using GenomeStudio. Choose to export a final report file where you output the X and Y (the intensity of the red and green channels). We use these to determine the overal intensity (i.e. the euclidian distance = sqrt(X*X + Y*Y)).
+2. Randomly select a subset of 10,000 SNPs, but exclude all SNPs within 5Mb from the FCGR locus.
+3. Generate a tab-delimited matrix where the columns indicate the different samples and the rows contain the randomly selected subset of SNPs. The cells contain the overall intensities.
+4. Conduct a PCA on this matrix, calculate the eigenvalues and eigenvectors.
+5. Only use the components that have an eigenvalue > 2. Take the eigenvectors for these components. These will be covariates that we will use to correct the intensities of the FCGR locus
+6. Now select only the SNPs within the FCGR locus.
+7. Generate a tab-delimited matrix where the columns indicate the different samples and the rows contain the randomly selected subset of SNPs. The cells contain the overall intensities.
+8. Correct the intensities of the FCGR SNPs for the covariates that we have identified in step 5.
+9. We now have the intensities for the SNPs within the FCGR locus and will summarise these intensities by conducting a PCA.
+10. We take the first two components. We make a scatterplot of these components determine cut-offs that correspond to the different FCGR copy numbers
 
 # Software code:
 **Steps 1 - 3:** We do not provide code for performing steps 1 - 3, since this depends on how you have stored your raw intensity data.
