@@ -17,7 +17,7 @@ _Lude Franke, 2014 - 2015_
 
 **Step 4** can be conducted fast and conveniently using the eQTL Mapping pipeline:
 - Download and unzip the latest version of the eQTL mapping pipeline: http://www.molgenis.org/jenkins/job/systemsgenetics/nl.systemsgenetics$eqtl-mapping-pipeline/lastSuccessfulBuild/artifact/nl.systemsgenetics/eqtl-mapping-pipeline/1.3.3-SNAPSHOT/eqtl-mapping-pipeline-1.3.3-SNAPSHOT-dist.zip
-- Use java -Xmx4g -jar eqtl-mapping-pipeline.jar --mode normalize --adjustPCA —-in fileIn —-out dirOut
+- Use java -Xmx4g -jar eqtl-mapping-pipeline.jar --mode normalize --adjustPCA --in fileIn --out dirOut
 - Here fileIn is the filename of the tab-delimited file that you created in step 3. dirOut refers to the directory where the PCA results are being stored.
 
 **Step 5:** Use the filename that ends with eigenvalues.txt. It contains for each component the eigenvalues. Determine which of the components have an eigenvalue > 2. Now use the tab-delimited file that ends with eigenvectors.txt and extract the number of components with an eigenvalue > 2. Save this file and call it covariates.txt
