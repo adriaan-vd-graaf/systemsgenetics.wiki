@@ -2,7 +2,7 @@ The [[Genotype Harmonizer]] releases can be downloaded below. On the bottom of t
 
 
 ### Version 1.4.13 (03-06-2015)
-Writing to Plink formats will give proper numbering to sex chromosomes. Alignment will not automatically exclude variants with MAF = 0. Converting to TriTyper will recode indels as SNPs so they do need to be excluded. Some background improvements to the used [Genotype-IO] API.
+Writing to Plink formats will give proper numbering to sex chromosomes. Alignment will not automatically exclude variants with MAF = 0. Converting to TriTyper will recode indels as SNPs so they do need to be excluded. Some background improvements to the used [[Genotype-IO]] API.
 
 * [GenotypeHarmonizer-1.4.13-dist.zip](http://www.molgenis.org/downloads/GenotypeHarmonizer/GenotypeHarmonizer-1.4.13-dist.zip)
 * [GenotypeHarmonizer-1.4.13-dist.tar.gz](http://www.molgenis.org/downloads/GenotypeHarmonizer/GenotypeHarmonizer-1.4.13-dist.tar.gz)
