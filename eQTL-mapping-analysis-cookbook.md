@@ -209,7 +209,7 @@ Run these steps using the following command:
 
 For details on the covariate file [see this link](https://github.com/molgenis/systemsgenetics/wiki/File%20descriptions#phenotype-file-covariate-file). We want to use the PLINK MDS results as confounders for our analysis. Before you can use the PLINK MDS results you need to run this command: `awk '{print $2,$4,$5,$6,$7}' < plink.mds > plinkMds.txt`. 
 
-Additionally, this file can be used for correcting the expression data for other confounders, for example pedigree structure or batch effects in the expression data. For that, just add the corresponding covariates to the columns of the file.
+Additionally, this file can be used for correcting the expression data for other confounders, for example pedigree structure or batch effects. For that, just add the corresponding covariates to the columns of the file.
 
 Please make sure that the sample names in this file correspond to the sample names in the expression data. 
 
