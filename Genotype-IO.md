@@ -202,8 +202,12 @@ Alleles snpAlleles =  snp.getVariantAlleles();
 		
 for(Allele a : snpAlleles){
 	//Print the alles found for this variant
-	System.out.println("Allele: " + a);
+	System.out.println("Allele: " + a.getAlleleAsString());
 }
+
+//In case of bi-allelic variant
+System.out.println("Allele 1: " + snpAlleles.get(0).getAlleleAsString());
+System.out.println("Allele 2: " + snpAlleles.get(1).getAlleleAsString());
 
 Alleles alleles1 = Alleles.createAlleles(Allele.A, Allele.C);
 Alleles alleles2 = Alleles.createAlleles(Allele.C, Allele.A);
