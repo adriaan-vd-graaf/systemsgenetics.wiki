@@ -22,14 +22,14 @@ You will need four programs to perform the QTL analysis.
 
 - The software to process the methylation data. You can download the latest version of the 450K_DataProcessing R scripts [here](https://github.com/Bonder-MJ/450K_DataProcessing/archive/master.zip).
 - The [PLINK](http://pngu.mgh.harvard.edu/~purcell/plink/download.shtml) toolcase (v 1.07), to calculate MDS components.
-- The software to process and convert the genotype data, please use version **1.4.9** available here: [Genotype Harmonizer](https://github.com/molgenis/systemsgenetics/wiki/Genotype%20Harmonizer%20Download).
-- The actual QTL mapping software. You can download version **1.2.4** of the software from the FTP, or you can find it here: [eqtl-mapping-pipeline-1.2.4A-SNAPSHOT-dist.zip](https://molgenis26.target.rug.nl/downloads/eqtl-mapping-pipeline-1.2.4A-SNAPSHOT-dist.zip) or 
-[eqtl-mapping-pipeline-1.2.4A-SNAPSHOT-dist.tar.gz](https://molgenis26.target.rug.nl/downloads/eqtl-mapping-pipeline-1.2.4A-SNAPSHOT-dist.tar.gz)
+- The software to process and convert the genotype data, please use version **1.4.15** available here: [Genotype Harmonizer](https://github.com/molgenis/systemsgenetics/wiki/Genotype%20Harmonizer%20Download).
+- The actual QTL mapping software. You can download version **1.2.4D** of the software from the FTP, or you can find it here: [eqtl-mapping-pipeline-1.2.4D-SNAPSHOT-dist.zip](https://molgenis26.target.rug.nl/downloads/eqtl-mapping-pipeline-1.2.4D-SNAPSHOT-dist.zip) or 
+[eqtl-mapping-pipeline-1.2.4D-SNAPSHOT-dist.tar.gz](https://molgenis26.target.rug.nl/downloads/eqtl-mapping-pipeline-1.2.4D-SNAPSHOT-dist.tar.gz)
 
 Additionaly you will need the following reference files:
 
 - Giant genotype reference file, which can be downloaded [here](ftp://share.sph.umich.edu/1000genomes/fullProject/2012.03.14/GIANT.phase1_release_v3.20101123.snps_indels_svs.genotypes.refpanel.ALL.vcf.gz.tgz).
-- The annotation file for the 450K probes, which can be found [here](https://www.aerofs.com/l/dfa144c11f6f4645b6d0d9ba6257e213) or at the FTP.
+- The annotation file for the 450K probes, which can be found at the FTP.
 
 
 ##Before you start
@@ -37,7 +37,7 @@ Additionaly you will need the following reference files:
 In this manual we assume that you have basic knowledge on how to work with the java Virtual Machine (VM) and the command line. If you are not sure about working command line, please have a look at our [introduction page](https://github.com/molgenis/systemsgenetics/wiki/CommandlineBasics) and/or check the information about the [Java VM](https://github.com/molgenis/systemsgenetics/wiki/CommandlineBasics#java-virtual-machine) (including the Java memory options). If you run into any problems with heapspace or out of memory errors please supply the `-Xmx` and `-Xms` command, see Java VM information. At each java command we supply the recomended settings.
 
 ##Uploading the results
-We use an FTP server to collect all the results and log files. You can obtain an account via bonder.m.j @ gmail.com. If you need any advice how to work with a FTP server feel free to ask for help. Please make sure to also upload the log files of the steps where asked.
+We use an FTP server to collect all the results and log files. You can obtain an account via bonder.m.j&nbsp;@&nbsp;gmail.com. If you need any advice how to work with a FTP server feel free to ask for help. Please make sure to also upload the log files of the steps where asked.
 
 #Step by step meQTL analysis
 This is a step by step guide through the meQTL mapping process. Our general method consists of seven steps described below:
@@ -88,11 +88,11 @@ After processing the data from the original .idat files using the 450K_DataProce
 ##Step 2 - Preparation of genotype data
 Our software is able to use both unimputed called genotypes, as well as imputed genotypes and their dosage values. The software, however, requires these files to be in [TriTyper](https://github.com/molgenis/systemsgenetics/wiki/File%20descriptions#trityper-genotype-data) format. We provide [Genotype Harmonizer](https://github.com/molgenis/systemsgenetics/wiki/Genotype-Harmonizer) to harmonize and convert your genotype files. However, we first need to calculate MDS components to correct the methylation data for population stratification.
 
-###Correction for population stratification.
+###Step 2A - Correction for population stratification.
 
 You will need to correct the expression data for 4 MDS components during the gene expression normalization step. First we need to get our data into the PLINK format, it is recommend to use the binary PLINK format and you should therefore have these files: mydata.bed, mydata.fam and mydata.bim. 
 
-:pushpin: Note: this step should be performed using the **non** imputed **autosomal** data. If you run into problems feel free to contact bonder.m.j @ gmail.com for advice.
+:pushpin: Note: this step should be performed using the **non** imputed **autosomal** data. If you run into problems feel free to contact bonder.m.j @ gmail.com for advice. It is also recommended to use pruned results. Please have a look at the PLINK manual (http://pngu.mgh.harvard.edu/~purcell/plink/summary.shtml#prune) on how to obtain this.
 
 Because PLINK uses complete linkage agglomerative clustering, based on pairwise identity-by-state (IBS) distance we first need to execute this command:
 
@@ -125,7 +125,7 @@ For the QTL mapping the data needs to be in TriTyper format. Using [GenotypeHarm
 
 :exclamation: **Important** When you are using imputed genotypes, make sure to use as an input format a file that contains the probabilities or dosages and not just genotype calls. In case of doubt please contact bonder.m.j @ gmail.com
 
-:pushpin: Note: please make sure to use verion 1.4.6 of the Genotype Harmoinzer.
+:pushpin: Note: please make sure to use verion 1.4.15 of the Genotype Harmoinzer.
 
 `java -Xmx10g -Xms10g -jar ./GenotypeHarmonizer.jar -i {locationOfInputData} -I {InputType} -o {Outputlocation} -O TRITYPER -r {locationOf1000G-GiantVcfs} --refType VCF_FOLDER --update-id -cf 0.95 -hf 0.0001 -mf 0.01 -mrf 0.5 -ip 0`
 
@@ -146,7 +146,7 @@ Before continuing, now is a good time to check whether your files are in the cor
 
 * All required [TriTyper files](https://github.com/molgenis/systemsgenetics/wiki/File%20descriptions#trityper-genotype-data) are in your `genotypedir`.
 * The methylation files are formatted properly. (Check the "results" directory, for the "ILLUMINA450K_Mval.txt" file).
-* You have an [`annotationfile`](https://www.aerofs.com/l/dfa144c11f6f4645b6d0d9ba6257e213).
+* You have an `annotationfile` (you should have downloaded this from the FTP at the start).
 * The identifiers of samples are identicial in your methylation and genotype files. If not, you should make a file to link the proper samples. This file is called a `genotypemethylationcoupling` file,  the format is described here: [Genotype - phenotype coupling](https://github.com/molgenis/systemsgenetics/wiki/File%20descriptions#genotype---phenotype-coupling). This file is not necessary if the names are already matched.
 
 
@@ -162,7 +162,7 @@ Now let's perform an additional normalization to normalize the methylation data 
 
 Run these steps using the following command:
 
-`java -Xmx15g -Xms15g -jar eqtl-mapping-pipeline.jar --mode normalize --in traitfile --out outdir --qqnorm --centerscale --adjustcovariates --cov {covariatefile} --adjustPCA --maxnrpcaremoved 0 --stepsizepcaremoval 0 2>&1 | tee {outdir}/normalization.log`
+`java -Xmx15g -Xms15g -jar eqtl-mapping-pipeline.jar --mode normalize --in {traitfile} --out {outdir} --qqnorm --centerscale --adjustcovariates --cov {covariatefile} --adjustPCA --maxnrpcaremoved 0 --stepsizepcaremoval 0 2>&1 | tee {outdir}/normalization.log`
 
 For details on the covariate file [see this link](https://github.com/molgenis/systemsgenetics/wiki/File%20descriptions#phenotype-file-covariate-file). We want to use the Plink MDS results as confounders for our analysis. Before we can use the plink mds results we need to run this command: `awk '{print $2,$4,$5,$6,$7}' < plink.mds > plinkMds.txt`. Please make sure that the samples names in this file correspond to the sample names in the expression data.
 
@@ -210,7 +210,7 @@ For details how this exactly works, please have a look at the paper.
 ###Commands to be issued
 The *MixupMapper* analysis can be run using the following command:
 
-`java -Xmx15g -Xms15g -jar eqtl-mapping-pipeline.jar --mode mixupmapper --in {genotypedir} --out {outdir} --inexp {traitfile} --inexpplatform GPL13534 --inexpannot {annotationfile} --snps {snpfile} (--testall) (--gte {genotypephenotypecoupling}) 2>&1 | tee {outdir}/mixupmapping.log`
+`java -Xmx15g -Xms15g -XX:StringTableSize=319973 -jar eqtl-mapping-pipeline.jar --mode mixupmapper --in {genotypedir} --out {outdir} --inexp {traitfile} --inexpplatform GPL13534 --inexpannot {annotationfile} --snps {snpfile} (--testall) (--gte {genotypephenotypecoupling}) 2>&1 | tee {outdir}/mixupmapping.log`
 
 We want to test a subset of SNPs as testing a full 1000G imputed dataset will take a lot of time. To do so we can use [this snpfile](https://github.com/molgenis/systemsgenetics/raw/master/eqtl-mapping-pipeline/src/main/resources/cisSnps.txt.gz) and adding this flag: `--snps {snpfile}` (remember to use the full path).
 
@@ -267,14 +267,13 @@ As we have seen that some PCs explain genetic variation, we perform our analysis
 2. Determine the full path of the trait data you want to use, this will be the file created in [step 3](#step-3---methylation-data-normalization) before PC correction. File name will end with "CovariatesRemoved.txt.gz". 
 3. (Optional) Locate your `genotypephenotypecoupling` if you have such a file. You can also use this file to test specific combinations of genotype and phenotype individuals. 
 4. Find a location on your hard drive to store the output. We will refer to this directory as `outputdir`.
-5. (Optional) Download a list of SNPs to use for the [analysis](https://github.com/molgenis/systemsgenetics/raw/master/eqtl-mapping-pipeline/src/main/resources/cisSnps.txt.gz). As with *MixupMapper*, SNPs will only be tested with a minor allele frequency of > 0.05, a Hardy-Weinberg P-value > 0.001 and a call-rate > 0.95. Examples of these files can be found here: [resources](https://github.com/molgenis/systemsgenetics/wiki/MeQTL-mapping-documentation/src/main/resources)
 
 ###Commands to be issued
 To run the mapping on the eigenvectors and to subsequently remove the PCs which are not under genetic control, use the following command:
 
 `java -Xmx20g -Xms20g -XX:StringTableSize=10000019 -XX:MaxPermSize=512m -jar eqtl-mapping-pipeline.jar --metamode nongeneticPcaCorrection --in {TriTyper location}  --inexp {traitfile} (--gte {gtefile}) --out {outdir} --adjustPCA --stepsizepcaremoval 25 --maxnrpcaremoved 25 (--snpselectionlist {snpselectionfile}) --nreqtls 1000000 2>&1 | tee {outdir}/removeComponents.log`
 
-Note that the `--gte` switch only applies if you want to use a `genotypephenotype` coupling file, like the `--snpselectionlist` this is also optional.
+Note that the `--gte` switch only applies if you want to use a `genotypephenotype` coupling file.
 
 :white_check_mark: Please upload your log file to the FTP server.
 
@@ -282,7 +281,11 @@ Note that the `--gte` switch only applies if you want to use a `genotypephenotyp
 After running the nongeneticPcaCorrection command, the `outdir` will contain the output of a full QTL mapping on the eigenvectors for your dataset. At the location of your input methylation data the program has written a new PC corrected methylation file, which was corrected for all components but the once under genetic control (FDR 0). So if the process has finished succesfully there should be a new file which ends on "25PCAsOverSamplesRemoved-GeneticVectorsNotRemoved.txt.gz". This is the traitfile which we are going to use in the subsequent cis-QTL mapping.
 
 ##Step 6 - Perform the cis-QTL analysis
-The cis-QTL mapping can be performed in a single command. Standard settings for the *cis*-QTL mapping are: HWEP > 0.0001, MAF > 0.01, and Call Rate > 0.95. For *cis*-QTL mapping, the maximum distance between the SNP and the middle of the probe is 250.000bp. To control for multiple testing, we perform 10 permutations, thereby shuffling sample labels, to calculate the false discovery rate (FDR) controled at 0.05.
+
+:exclamation: **Please note the following**
+* For the steps below make sure to use version **1.2.4D** of the eQTL mapping software.
+
+The cis-QTL mapping can be performed in a single command. Standard settings for the *cis*-QTL mapping are: HWEP > 0.0001, MAF > 0.01, and Call Rate > 0.95. For *cis*-QTL mapping, the maximum distance between the SNP and the middle of the probe is 1,000,000 bp. To control for multiple testing, we perform 10 permutations, thereby shuffling sample labels, to calculate the false discovery rate (FDR) controled at 0.05.
 
 ###Preparations
 1. Note down the full path to your TriTyper genotype data directory. We will refer to this directory as `genotypedir`. 
