@@ -8,6 +8,25 @@ This duplicate information is interesting, as differences between the genetic in
 This software framework tries to find to what extent small changes in the genetic information between alleles (different version of the same gene) of the parents change the inner workings of a cell.
 The framework uses quantitative sequencing data of multiple individuals to identify to which allele a sequence maps and later to identify the balance between alleles. 
 
+### Biological reasoning behind ASE
+
+Chromosomes are usually separated in the nucleus and the genetic information on the chromosome is widely though to act only on its immediate surroundings. 
+Thus, a variant that is different between chromosomes (heterozygote) will have only have an effect on the proteins in its surrounding area, if any at all.
+
+An example would be a variant in a transcription factor binding site:
+
+Transcription factors bind to specific DNA motifs, and control expression of genes. 
+If a variant is able to change this motif, this will change binding affinity of the transcription factor binding site. This binding affinity is then the cause for the increase or decrease of expression of a gene in the vicinity.
+ 
+
+
+
+
+
+
+
+
+
 #Examples of allele specific expression detection
 
 To illustrate allele specific expression, two examples are given here:
