@@ -16,13 +16,14 @@ The framework uses quantitative sequencing data of multiple individuals to ident
 
 We are interested in well the gene "examplase" is under control of the genetic variant "rs3x4mpl3". 
 In this example, rs3x4mpl3 is located in a transcribed region of examplase, thus we can measure  . 
-rs3x4mpl3 is a single nucleotide polymorphism with two alleles: Adenine (A) and Guanine (G).  
+rs3x4mpl3 is a single nucleotide polymorphism with two genotype: Adenine (A) and Guanine (G).  
 Expression was measured in three individuals using RNA seq and read counts are shown below:
 
 Indididual    | Reads mapping to A | Reads mapping to G  | Genotype
-:----------|:---:|:---:|-------
+:----------|:---:|:---:|:-------:
 Suzie      | 22  |   0 | [A, G]
 Peter      | 25  |   0 | [A, G]
 Walt       | 43  |   0 | [A, A]
 
-Here we  
+Here we see that two individuals have both alleles, while Walt does not have the G allele. 
+Also we do not see any reads that map to the allele with genotype G   
