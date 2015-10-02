@@ -1,10 +1,6 @@
-#Background into Allele specific expression
+# Why allele specific expression?
 
-This page is meant to give background information into allele specific expression.
-
-##Allele specific expression?
-
-Nearly all animals are diploid. 
+Nearly all animals and some plants are diploid. 
 This means the mother and the father of some animal both provide (almost) identical genetic information to the offspring.
 Thus the offspring has genetic information in duplicate, through all its normal cells.
 This duplicate information is interesting, as differences between the genetic information of each parent can change the inner working of the offsprings' cells, and subsequently the rest of the organism.
@@ -12,16 +8,26 @@ This duplicate information is interesting, as differences between the genetic in
 This software framework tries to find to what extent small changes in the genetic information between alleles (different version of the same gene) of the parents change the inner workings of a cell.
 The framework uses quantitative sequencing data of multiple individuals to identify to which allele a sequence maps and later to identify the balance between alleles. 
 
-#Examples of allele specific expression
+#Examples of allele specific expression detection
 
 To illustrate allele specific expression, two examples are given here:
 
-### Fictitious example \#1: ASE of a single SNP in a gene:
+### Example \#1: ASE of a single SNP in a gene:
 
 We are interested if the gene "examplase" is under expression control of the genetic variant "rs3x4mpl3". 
-In this example, rs3x4mpl3 is located in a transcribed region of examplase, thus we can measure how many reads from sequencing overlap examplase. 
-rs3x4mpl3 is a single nucleotide polymorphism with two genotype: Adenine (A) and Guanine (G).  
-Expression was measured in three individuals using RNA-seq and read counts over rs3x4mpl3 are shown below:
+In this example, rs3x4mpl3 is located in a transcribed region of examplase, thus we can measure how many reads from sequencing overlap rs3x4mpl3.
+
+rs3x4mpl3 is a single nucleotide polymorphism (SNP) with two genotype: Adenine (A) and Guanine (G).  
+
+Expression was measured in three individuals using RNA-seq and read counts ovet SNP, as there would be no difference in allele specific expression for the allele.
+
+Then: determine, per individual, the number of reads that are on each allele. 
+We do this by taking the sum of all heterozygote SNPs on the test SNP allele, t SNP, as there would be no difference in allele specific expression for the allele.
+
+Then: determine, per individual, the number of reads that are on each allele. 
+We do this by taking the sum of all heterozygote SNPs on the test SNP allele, so in case of Suzie this would be for test SNP allele T:  the sum of all the reads over the A allele of gene SNP 1, the reads over the T allele of  gene SNP 2 and the reads of the G allele of gene SNP 3 
+so in case of Suzie this would be for test SNP allele T:  the sum of all the reads over the A allele of gene SNP 1, the reads over the T allele of  gene SNP 2 and the reads of the G allele of gene SNP 3 
+r rs3x4mpl3 are shown in the following table:
 
 Indididual    | Reads with allele A | Reads with allele  G  | Genotype
 :----------|:---:|:---:|:-------:
@@ -31,14 +37,15 @@ Walt       | 43  |   0 | [A, A]
 
 Here we see that two individuals have both alleles, while Walt does not have the G allele.
 
-We can only identify allele specific expression when an individual is a heterozygote (having 2 different alleles) for a variant. 
-As the balance between the two alleles cannot be determined if there is only one allele.
+We can only identify allele specific expression when an individual is a heterozygote for a variant. 
+As the balance between the two alleles cannot be determined if there is only one allele present.
 
-Based on this data we see that there is evidence that the A allele increases expression, as more reads map to the A allele in the heterozygote individuals.
-How correct these results may be will be discussed in a later section.
+Based on this data we see that there is evidence that the A allele increases expression, as more reads map to the A allele in the heterozygote individuals. 
+While in the G allele, the data is much less.
 
 
-### Fictitious example \#2: ASE of a gene based on a test snp:
+
+### Example \#2: ASE of a gene based on a test snp:
 
 Consider a gene examplase2  similar to example \#1 that may be under the influence of a variant (named "X") outside a the gene region as shown in the following example:
 ```
@@ -46,9 +53,9 @@ Consider a gene examplase2  similar to example \#1 that may be under the influen
            -----------------------Some test region--------------------------
 
             Test SNP        |///////////gene region////////////|
-              rsX                        examplase2
+              rsX                       examplase2
 
-                                       region SNP #
+                                       gene SNP #
                                 1        2        3        4
 
 Suzie:        Het              Het      Het      Het      Hom
@@ -75,5 +82,26 @@ Het: Hetererozygote                     Hom:        Homozygote
 "X": Position of the test SNP           [A,G,T,C]:  Base at SNP position
 "~": Non SNP in  region                 "_":        Non SNP in gene region
 ``` 
+In this example, we use the same individuals as in example \#1, but now, 
+instead of using only a single SNP, we use multiple SNPs that are on the same allele.
+For simplicity, no reads numbers are shown
 
-Here
+We call rsX the _test SNP_, and the SNPs in the gene region _gene SNPs_.
+When considering a test SNP we only take into account the individuals that are heterozygous for the test SNP.
+However we do not take into account the reads over the test SNP, only the reads that overlap the gene SNPs.
+please note that the a test SNP can also be a gene SNP, then the reads over the test SNP _are_ taken into account, as it is also a gene SNP.
+
+To determine how rsX influences the expression of examplase2, we determine at all the reads that are on the same allele as the the rsX variants.
+We do the following:
+
+First, Walt is excluded from analysis as it is homozygote for the test SNP, as there would be no difference in allele specific expression for the allele.
+
+Then: determine, per individual, the number of reads that are on each test SNP allele. 
+
+We do this by takin all heterozygote SNPs on the test SNP allele, so in case of Suzie this would be for test SNP allele T:   all the reads over the A allele of gene SNP 1, the reads over the T allele of  gene SNP 2 and the reads of the G allele of gene SNP 3. 
+Do the same for the other allele of Suzie and compare them.
+Do the same for Peter. 
+
+Finally combine all AS reads of the individuals, and determine the imbalance found.
+
+ 
