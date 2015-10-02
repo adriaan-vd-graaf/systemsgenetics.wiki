@@ -7,7 +7,8 @@ with heterogenous tissues.
 **Requirements:**
 
 This program requires java version 8, and was tested on ubuntu 14.04 LTS.
-other Linux- and OS X based systems should also work.
+other Linux- and OS X based systems should also work. 
+Windows was not tested, but feel free to try.
 
 ### Internal organisation
 
