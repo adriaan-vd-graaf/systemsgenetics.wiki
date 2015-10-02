@@ -9,6 +9,9 @@
  * [Download](https://github.com/molgenis/systemsgenetics/wiki/Genotype-Harmonizer-Download)
 * [[Genotype IO]]
  * [[Genotype IO & R]]
+* [[Allele specific expression]]
+ * [[Basic Introduction]]
+
 
 **Analysis plans**
 * [eQTL mapping](https://github.com/molgenis/systemsgenetics/wiki/eQTL-mapping-analysis-cookbook)
