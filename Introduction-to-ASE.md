@@ -78,7 +78,7 @@ Allele 2:   ~~~C~~~~~~~~~~~~|___G________A________G________A___|~~~~~~~~~~~~
 
 -------------------------------Legend:--------------------------------------
 
-Het: Hetererozygote                     Hom:        Homozygote                         
+Het: Hetererozygote                     Hom:        Homozygote    
 "X": Position of the test SNP           [A,G,T,C]:  Base at SNP position
 "~": Non SNP in  region                 "_":        Non SNP in gene region
 ``` 
