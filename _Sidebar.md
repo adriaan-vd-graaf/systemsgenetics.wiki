@@ -9,7 +9,7 @@
  * [Download](https://github.com/molgenis/systemsgenetics/wiki/Genotype-Harmonizer-Download)
 * [[Genotype IO]]
  * [[Genotype IO & R]]
-* [[Allele specific expression]]
+* [[ASE]]
  * [[Basic Introduction]]
 
 
