@@ -19,15 +19,7 @@ In this example, rs3x4mpl3 is located in a transcribed region of examplase, thus
 
 rs3x4mpl3 is a single nucleotide polymorphism (SNP) with two genotype: Adenine (A) and Guanine (G).  
 
-Expression was measured in three individuals using RNA-seq and read counts ovet SNP, as there would be no difference in allele specific expression for the allele.
-
-Then: determine, per individual, the number of reads that are on each allele. 
-We do this by taking the sum of all heterozygote SNPs on the test SNP allele, t SNP, as there would be no difference in allele specific expression for the allele.
-
-Then: determine, per individual, the number of reads that are on each allele. 
-We do this by taking the sum of all heterozygote SNPs on the test SNP allele, so in case of Suzie this would be for test SNP allele T:  the sum of all the reads over the A allele of gene SNP 1, the reads over the T allele of  gene SNP 2 and the reads of the G allele of gene SNP 3 
-so in case of Suzie this would be for test SNP allele T:  the sum of all the reads over the A allele of gene SNP 1, the reads over the T allele of  gene SNP 2 and the reads of the G allele of gene SNP 3 
-r rs3x4mpl3 are shown in the following table:
+Expression was measured in three individuals using RNA-seq and read counts over the SNP were determined.  Reads overlapping rs3x4mpl3 are shown in the following table:
 
 Indididual    | Reads with allele A | Reads with allele  G  | Genotype
 :----------|:---:|:---:|:-------:
@@ -35,13 +27,14 @@ Suzie      | 22  |   2 | [A, G]
 Peter      | 25  |   3 | [A, G]
 Walt       | 43  |   0 | [A, A]
 
-Here we see that two individuals have both alleles, while Walt does not have the G allele.
+Here we see that two individuals have both alleles (heterozygous), while Walt does not have the G allele.
 
 We can only identify allele specific expression when an individual is a heterozygote for a variant. 
 As the balance between the two alleles cannot be determined if there is only one allele present.
 
-Based on this data we see that there is evidence that the A allele increases expression, as more reads map to the A allele in the heterozygote individuals. 
-While in the G allele, the data is much less.
+Based on this table we see that there is evidence that the A allele increases expression, as more reads map to the A allele in the heterozygote individuals. 
+While in the G allele, there is less overlap.
+Afterwards we can do some statistics to increase our confidence in finding this data, this will be discussed in the methods section.
 
 
 
@@ -102,6 +95,7 @@ We do this by takin all heterozygote SNPs on the test SNP allele, so in case of 
 Do the same for the other allele of Suzie and compare them.
 Do the same for Peter. 
 
-Finally combine all AS reads of the individuals, and determine the imbalance found.
+Finally combine all AS reads of the individuals, and determine the imbalance found using the methods described in methods..
+
 
  
