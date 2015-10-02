@@ -21,10 +21,15 @@ Expression was measured in three individuals using RNA seq and read counts are s
 
 <table>
 | Indididual    | Reads mapping to A | Reads mapping to G  | Genotype |
-| ---------- |:---:|:---:| ----- :| 
+| :--- |:---:|:---:| ----- :| 
 | Suzie      | 22  |   0 | [G, A] |
 | Peter      | 25  |   0 | [G, A] |
 | Walt       | 43  |   0 | [G, G] |
-<\table>
 
+
+dog | bird | cat
+----|------|----
+foo | foo  | foo
+bar | bar  | bar
+baz | baz  | baz
 
