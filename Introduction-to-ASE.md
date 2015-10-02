@@ -11,7 +11,7 @@ The framework uses quantitative sequencing data of multiple individuals to ident
 ### Biological reasoning behind ASE
 
 Chromosomes are usually separated in the nucleus and the genetic information on the chromosome is widely though to act only on its immediate surroundings. 
-Thus, a variant that is different between chromosomes (heterozygote) will have only have an effect on the proteins in its surrounding area, if any at all.
+Thus, a variant that is different between chromosomes (heterozygote) will have only have an effect on the proteins and genes in its surrounding area, if any at all.
 
 An example would be a variant in a transcription factor binding site:
 
