@@ -10,7 +10,7 @@
 * [[Genotype IO]]
  * [[Genotype IO & R]]
 * [[ASE]]
- * [[Basic Introduction]]
+ * [[Introduction to ASE]]
 
 
 **Analysis plans**
