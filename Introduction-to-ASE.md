@@ -92,10 +92,11 @@ First, Walt is excluded from analysis as it is homozygote for the test SNP, as t
 Then: determine, per individual, the number of reads that are on each test SNP allele. 
 
 We do this by takin all heterozygote SNPs on the test SNP allele, so in case of Suzie this would be for test SNP allele T:   all the reads over the A allele of gene SNP 1, the reads over the T allele of  gene SNP 2 and the reads of the G allele of gene SNP 3. 
-Do the same for the other allele of Suzie and compare them.
-Do the same for Peter. 
 
-Finally combine all AS reads of the individuals, and determine the imbalance found using the methods described in methods..
+Do the same for the other allele of Suzie, and all other individuals that are heterozygote for test SNP rsX.
+
+
+Finally combine all AS reads of the individuals, and determine how big an imbalance is found using the statistical methods described in a methods section.
 
 
  
