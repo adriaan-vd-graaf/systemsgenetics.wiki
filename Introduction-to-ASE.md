@@ -34,7 +34,7 @@ As the balance between the two alleles cannot be determined if there is only one
 
 Based on this table we see that there is evidence that the A allele increases expression, as more reads map to the A allele in the heterozygote individuals. 
 While in the G allele, there is less overlap.
-Afterwards we can do some statistics to increase our confidence in finding this data, this will be discussed in the methods section.
+Afterwards we can do some statistics to increase our confidence in finding if this is really an imbalance, this will be discussed in a methods section.
 
 
 
