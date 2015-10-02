@@ -16,8 +16,7 @@ Thus, a variant that is different between chromosomes (heterozygote) will have o
 An example would be a variant in a transcription factor binding site:
 
 Transcription factors bind to specific DNA motifs, and control expression of genes. 
-If a variant is able to change this motif, this will change binding affinity of the transcription factor binding site. This binding affinity is then the cause for the increase or decrease of expression of a gene in the vicinity.
- 
+If a variant is able to change this motif, this will change binding affinity of the transcription factor binding site. This binding affinity is then the cause for the increase or decrease of expression of a gene upon which the transcription factor acts.
 
 
 
