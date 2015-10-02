@@ -14,15 +14,16 @@ The framework uses quantitative sequencing data of multiple individuals to ident
 
 ### Fictitious example \#1:
 
-One is interested in well the gene "examplase" is under control of the genetic variant "rs3x4mpl3". 
-In this example, rs3x4mpl3 is located in a transcribed . 
-rs3x4mpl3 is a single nucleotide polymorphism with two alleles: Adenine and Guanine.  
+We are interested in well the gene "examplase" is under control of the genetic variant "rs3x4mpl3". 
+In this example, rs3x4mpl3 is located in a transcribed region of examplase, thus we can measure  . 
+rs3x4mpl3 is a single nucleotide polymorphism with two alleles: Adenine (A) and Guanine (G).  
 Expression was measured in three individuals using RNA seq and read counts are shown below:
-|               | rs3x4mpl3
-| Indididual    |            |   |
-| ------------- |:-------------:| -----:|
-| col 3 is      | right-aligned | $1600 |
-| col 2 is      | centered      |   $12 |
-| zebra stripes | are neat      |    $1 |
+
+| Indididual    | Reads mapping to A | Reads mapping to G  | Genotype |
+| ---------- |:---:|----:|
+| Suzie      | 20  |   0 |
+| Peter      | 20  |   0 |
+| Walt       | 20  |   0 |
+
 
 
