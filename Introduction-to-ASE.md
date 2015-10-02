@@ -19,11 +19,12 @@ In this example, rs3x4mpl3 is located in a transcribed region of examplase, thus
 rs3x4mpl3 is a single nucleotide polymorphism with two alleles: Adenine (A) and Guanine (G).  
 Expression was measured in three individuals using RNA seq and read counts are shown below:
 
+
 | Indididual    | Reads mapping to A | Reads mapping to G  | Genotype |
-| ---------- |:---:|----:|
-| Suzie      | 20  |   0 |
-| Peter      | 20  |   0 |
-| Walt       | 20  |   0 |
+| ---------- |:---:|:---:| ----- :| 
+| Suzie      | 22  |   0 | [G, A] |
+| Peter      | 25  |   0 | [G, A] |
+| Walt       | 43  |   0 | [G, G] |
 
 
 
