@@ -94,20 +94,20 @@ Formatting of ASfiles is in tab delimited fashion with the following data per co
 
 To create this file for individual _Suzie_, 
 
-This is the first time we're going to use the program, please download or build it, currently 
-it is named as the following but this will probably change (TODO):
-`cellTypeSpecificAlleleSpecificExpression-1.0.2-SNAPSHOT-jar-with-dependencies.jar`
+This is the first time we're going to use the program, please [download](https://github.com/adriaan-vd-graaf/systemsgenetics/blob/master/cellTypeSpecificAlleleSpecificExpression/cellTypeSpecificAlleleSpecificExpression.jar?raw=true) or build it, currently we use the following filename for the jar:
+`cellTypeSpecificAlleleSpecificExpression.jar`
+
 
 To create an AS file for suzie named: `Suzie-ASreads.txt`,
  we can run the following command in bash:
 ```
-java -jar cellTypeSpecificAlleleSpecificExpression-1.0.2-SNAPSHOT-jar-with-dependencies.jar \
+java -jar cellTypeSpecificAlleleSpecificExpression.jar \
     --action ASreads \
     --output Suzie-ASreads.txt \
     --coupling_file suzie-peter_coupling.txt \
     --genotype_location Suzie-Peter_Genotype/ \
     --bam_file Suzie-RNAseq1.bam\
-    > Suzie_ASreads_output.txt
+    > Suzie_ASreads_output.txtBest way to use HE grenades (youtube.com)
 ```
 
 When this run has finished (takes quite some time, depending on the number of SNPs.), 
@@ -149,7 +149,7 @@ Otherwise, the testing will not be done.
 Now head to your terminal and run the following command:
 
 ```
-java -jar cellTypeSpecificAlleleSpecificExpression-1.0.2-SNAPSHOT-jar-with-dependencies.jar \
+java -jar cellTypeSpecificAlleleSpecificExpression.jar \
     --action ASEperSNP \
     --output PeterSuzieTests
     --as_locations Suzie-Peter-ASFiles.txt \
@@ -227,7 +227,7 @@ that for some cell type, the proportion of the celltype in the tissue is 0.25  (
 Saving this file as `Suzie-Peter-Phenotype.txt`, the command run will look like this:
 
 ```
-java -jar cellTypeSpecificAlleleSpecificExpression-1.0.2-SNAPSHOT-jar-with-dependencies.jar \
+java -jar cellTypeSpecificAlleleSpecificExpression.jar \
     --action ASEperSNP \
     --output PeterSuzieTests
     --as_locations Suzie-Peter-ASFiles.txt \
