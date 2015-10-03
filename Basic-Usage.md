@@ -143,8 +143,8 @@ We will save this as `Suzie-Peter-ASFiles.txt`
 
 **Warning**
 
-Make sure you the ordering of the AS files is the same in all files specified in the above file. 
-Otherwise, the testing will not be done.
+Make sure you the ordering of the AS files is the same in all files specified in the above file.
+Because the program reads one SNP line at a time from all the individuals, it will run, until it finds non-simialar SNP names and throws an exception.  
 
 **/Warning**
 
@@ -223,8 +223,7 @@ A phenotype file is a file with some ratio per individual:
 0.43
 ```
 Where the ordering of the file is the same ordering as the ordering of individuals in the `--as_locations` option.
-When integrating this phenotype file with the Suzie Peter example (see Step 2 in the basic usage), this will mean 
-that for some cell type, the proportion of the celltype in the tissue is 0.25  (25%) in Suzie and 0.43 (43%) in Peter
+When integrating this phenotype file with the Suzie Peter example (see Step 2 in the basic usage), this will mean that for some cell type, the proportion of the celltype in the tissue is 0.25  (25%) in Suzie and 0.43 (43%) in Peter
 
 Saving this file as `Suzie-Peter-Phenotype.txt`, the command run will look like this:
 
@@ -251,12 +250,6 @@ effects, even more so than looking at non CTS ASE for itself.
 
 
 ##Additional features(2): ASE per Region
-
-**Warning**
-
-This module is still under development and only sparsely tested, only non CTS effects are currently supported.
-
-**\Warning**
 
 ###### Basic mechanism
 
@@ -315,10 +308,10 @@ where some region may contain multiple splice variants or different genes.
 
 ##### Required data:
 
-Required data for this sub-module is as follo
+Required data for this sub-module is as follows
 
 
-- A file containing gene regions and test regions (at time of writing, the same)
+- A file containing gene regions and test regions
 - Locations of AS files
 - Genotype information with phasing information per SNP. 
 - Coupling file for the phased genotypes and AS files.
@@ -332,7 +325,7 @@ The AS reads file is also the same as in the Basic usage example.
 
 The regions file will specify the test regions.
 
-Currently only binomial and beta binomial work.
+Currently only binomial and beta binomial work, cell type specific effects are coming
 
 
 output is tab-delimited in the following format, per column:
