@@ -6,13 +6,13 @@ with heterogenous tissues.
 
 Please see the following pages for help 
 
- - Introduction into ASE
- - Basic usage
- - Methods
- - Internal organization
-   - ASreads
-   - ASEperSNP
-   - ASEperRegion
+ - [[Introduction to ASE]]
+ - [[Basic usage]]
+ - [[Methods]]
+ - [[Internal organization]]
+   - [[ASreads]]
+   - [[ASEperSNP]]
+   - [[ASEperRegion]]
 
 
 
