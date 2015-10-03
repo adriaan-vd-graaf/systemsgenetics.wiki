@@ -4,6 +4,19 @@ This module can be used for the detection of allele specific expression,
 with the novel option of including cell type specific effects when dealing 
 with heterogenous tissues.
 
+Please see the following pages for help 
+
+ - Introduction into ASE
+ - Basic usage
+ - Methods
+ - Internal organization
+   - ASreads
+   - ASEperSNP
+   - ASEperRegion
+
+
+
+
 **Requirements:**
 
 This program requires java version 8, and was tested on ubuntu 14.04 LTS.
