@@ -107,20 +107,20 @@ java -jar cellTypeSpecificAlleleSpecificExpression.jar \
     --coupling_file suzie-peter_coupling.txt \
     --genotype_location Suzie-Peter_Genotype/ \
     --bam_file Suzie-RNAseq1.bam\
-    > Suzie_ASreads_output.txtBest way to use HE grenades (youtube.com)
+    > Suzie_ASreads_output.txt
 ```
 
 When this run has finished (takes quite some time, depending on the number of SNPs.), 
 We need to do the other individuals as well (Peter in the example case), 
 by changing the file which to output and the bam file for input.
 
-Now all individuals in this example have an AS file, we can start the ASE testing.
+Now all individuals in this example have an AS file, we can start ASE testing.
 
 **Check your output**
 Based on the AS files, you can determine if your genotypes and coupling are correct.
 When you open an ASfile and find high numbers that map to no allele and or hardly 
 any balance in the alleles with heterozygotes, you could have some problems with 
-incorrect coupling, or incorrect genotyping.
+incorrect coupling, or incorrect [genotyping](methods).
 
 
 #####STEP 2: Testing for ASE at single SNPs.
@@ -308,12 +308,12 @@ all the reads from the _gene region_ on the allele with _test SNP_ with genotype
 For indicative purposes, reads overlapping _region SNP_ 1, 2 and 3 can be used 
 in Suzie, while _region SNP_ 1 is the only one that can be used in Peter, due to it being the only heterozygote in Peters _gene region_.
 It is very important to make sure the region is well defined as this can be a confounding factor, 
-where some gene may be a different gene or splice variant.   
+where some region may contain multiple splice variants or different genes. 
 
 
 ##### Required data:
 
-Required data for this sub-module is as follows (not yet final)
+Required data for this sub-module is as follo
 
 
 - A file containing gene regions and test regions (at time of writing, the same)
@@ -331,4 +331,23 @@ The AS reads file is also the same as in the Basic usage example.
 The regions file will specify the test regions.
 
 Currently only binomial and beta binomial work.
+
+
+output is tab-delimited in the following format, per column:
+
+```
+1.  Chromosome or annotation
+2.  <start>-<end> Start and end position of the defined test region 
+3.  <start>-<end> Start and end position of the defined gene region
+4.  Name of the region
+5.  P value of the SNP
+6.  Chi squared value of the region
+7.  Number of heterozygotes that were tested.
+8.  Number of reads reference
+9.  Number of reads alternative
+8.  The Maximum likelihood derived AS proportion: ref / (ref + alt)
+10. The SNP genotype, format: [<ref_base>, <alt_base>], for direction.
+11. The SNP positions that have the same phasing
+12. The SNP names that have the same phasing
+```
 
