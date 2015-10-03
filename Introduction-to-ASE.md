@@ -33,6 +33,15 @@ Thus ASE eQTLs use less data, but because the difference is inside the individua
 
 
 
+### Cell type specific Allele specific expression
+
+When taking a sample from an organism it may be difficult to retrieve homogenous tissue samples.
+To correct for this cofactor, this software package is able to integrate cell count ratios to determine cell type specific ASE effects.
+
+
+
+
+
 
 
 #Examples of allele specific expression detection
