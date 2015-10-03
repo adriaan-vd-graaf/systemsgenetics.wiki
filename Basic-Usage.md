@@ -27,7 +27,7 @@ you can then index the bam using the following command in your terminal:
 ```
 samtools index Suzie-RNAseq1.bam
 ```
-A file named: `Suzie-RNAseq1.bam.idx` will be add in the working directory, 
+A file named: `Suzie-RNAseq1.bam.bai` will be add in the working directory, 
 this contains the index for the specific bam.
 Now the bam file can be used for reading by the ASreads sub-module.
 Please index all the bam files that you want to use for analysis.
@@ -41,9 +41,15 @@ The sub-module ASreads accepts two types of file formats:
 2. VCF
 
 The TriTyper format is considerably faster to read than the VCF at this moment, therefore this guide will continue with the TriTyper format.
-Conversion of the genotype format into TriTyper can be done using the [Genotype Harmonizer](https://github.com/molgenis/systemsgenetics/wiki/Genotype-Harmonizer)
+Conversion of the genotype format into TriTyper can be done using the [Genotype Harmonizer](https://github.com/molgenis/systemsgenetics/wiki/Genotype-Harmonizer). 
 This guide refers to their wiki for the conversion of your genotype format into TriTyper format.
 For example purposes, the directory containing TriTyper information will be set to the following: `Suzie-Peter_Genotype/`
+
+```
+bgzip -c Suzie-RNAseq1.vcf > Suzie-RNAseq1.vcf.gz
+tabix -p vcf Suzie-RNAseq1.vcf.gz 
+sh GenotypeHarmoinzer.sh --input Suzie-RNAseq1.vcf.gz  --outputType TRITYPER --output Suzie-Peter_Genotype/
+```
 
 
 **Creating a coupling file**
@@ -244,6 +250,12 @@ effects, even more so than looking at non CTS ASE for itself.
 
 ##Additional features(2): ASE per Region
 
+**Warning**
+
+This module is still under development and only sparsely tested, only non CTS effects are currently supported.
+
+**\Warning**
+
 ###### Basic mechanism
 
 The ASEperRegion sub-module can be used to determine the ASE effects per region to 
@@ -301,13 +313,16 @@ where some gene may be a different gene or splice variant.
 
 ##### Required data:
 
-- A file containing gene regions and test regions
+Required data for this sub-module is as follows (not yet final)
+
+
+- A file containing gene regions and test regions (at time of writing, the same)
 - Locations of AS files
 - Genotype information with phasing information per SNP. 
 - Coupling file for the phased genotypes and AS files.
 
 The genotype information should be phased information of at least some of the 
-SNPs in the test region, The phasing format.
+SNPs in the test region.
 
 The coupling file is the same as in the Basic usage example.
 
@@ -316,32 +331,4 @@ The AS reads file is also the same as in the Basic usage example.
 The regions file will specify the test regions.
 
 Currently only binomial and beta binomial work.
-
-```
-java -jar cellTypeSpecificAlleleSpecificExpression-1.0.3_niekRequest-jar-with-dependencies.jar  \
-    -A 3 \
-    -O testoutput \
-    -L SimulatedIndividuals.txt \
-    -C simulatedCoupling.txt -G simulatedVCF.vcf.gz \
-    -R simulatedGenomicRegions.txt
-```
-
-
-output is tab-delimited in the following format, per column:
-
-```
-1.  Chromosome or annotation
-2.  Start position of the defined region 
-3.  End position of the defined region
-4.  Name of the region
-5.  P value of the SNP
-6.  Chi squared value of the region
-7.  Number of heterozygotes that were tested.
-8.  Number of reads reference
-9.  Number of reads alternative
-8.  The Maximum likelihood derived AS proportion: ref / (ref + alt)
-10. The SNP genotype, format: [<ref_base>, <alt_base>], for direction.
-11. The SNP positions that have the same phasing
-12. The SNP names that have the same phasing
-```
 
