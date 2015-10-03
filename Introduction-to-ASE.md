@@ -8,19 +8,28 @@ This duplicate information is interesting, as differences between the genetic in
 This software framework tries to find to what extent small changes in the genetic information between alleles (different version of the same gene) of the parents change the inner workings of a cell.
 The framework uses quantitative sequencing data of multiple individuals to identify to which allele a sequence maps and later to identify the balance between alleles. 
 
+
+
+
+
 ### Biological reasoning behind ASE
 
-Chromosomes are usually separated in the nucleus and the genetic information on the chromosome is widely though to act only on its immediate surroundings. 
-Thus, a variant that is different between chromosomes (heterozygote) will have only have an effect on the proteins and genes in its surrounding area, if any at all.
+Sister chromatids are usually separated in the nucleus and the genetic information on the chromosome is widely though to act only on its immediate surroundings. 
+Thus, a variant that is different between chromosomes (heterozygote) will have only have an effect on the proteins and sequence in the surrounding area, if any at all.
 
 An example would be a variant in a transcription factor binding site:
 
 Transcription factors bind to specific DNA motifs, and control expression of genes. 
-If a variant is able to change this motif, this will change binding affinity of the transcription factor binding site. This binding affinity is then the cause for the increase or decrease of expression of a gene upon which the transcription factor acts.
+If a variant is able to change this motif, this will change binding affinity of the transcription factor binding site. 
+The binding affinity is then the cause for the increase or decrease of expression of a gene upon which the transcription factor acts.
 
+As expression is different across both alleles, one can correlate the expression from both alleles to a variant. This is what this software package does.
 
+###Difference between ASE and read depth eQTL
 
-
+Read depth eQTLs are based on the read depth of a gene, across multiple individuals. 
+ASE eQTLs are only based on read overlap in a heterozygote in the gene, in the same individual. 
+Thus ASE eQTLs use less data, but because the difference is inside the individual, and not across the individuals, the data used is less prone to cofactors influencing the outcome.
 
 
 
