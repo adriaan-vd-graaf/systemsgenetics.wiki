@@ -2,7 +2,7 @@
 
 This section will describe the inner workings of how the Genetic data and sequencing data are combined in the 
 
--[[ASreads]]
+- [[ASreads]]
 section.
 
 And it will also discuss how ASE statistics are created in the 
