@@ -45,6 +45,8 @@ Conversion of the genotype format into TriTyper can be done using the [Genotype 
 This guide refers to their wiki for the conversion of your genotype format into TriTyper format.
 For example purposes, the directory containing TriTyper information will be set to the following: `Suzie-Peter_Genotype/`
 
+
+Below is an example to convert a vcf Genotype file into a Trityper file. 
 ```
 bgzip -c Suzie-RNAseq1.vcf > Suzie-RNAseq1.vcf.gz
 tabix -p vcf Suzie-RNAseq1.vcf.gz 
