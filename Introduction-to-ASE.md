@@ -70,7 +70,7 @@ As the balance between the two alleles cannot be determined if there is only one
 
 Based on this table we see that there is evidence that the A allele increases expression, as more reads map to the A allele in the heterozygote individuals. 
 While in the G allele, there is less overlap.
-Afterwards we can do some statistics to increase our confidence in finding if this is really an imbalance, this will be discussed in a methods section.
+Afterwards we can do some statistics to increase our confidence in finding if this is really an imbalance, this is discussed in the [[methods]] section.
 
 
 
@@ -132,7 +132,7 @@ We do this by takin all heterozygote SNPs on the test SNP allele, so in case of 
 Do the same for the other allele of Suzie, and all other individuals that are heterozygote for test SNP rsX.
 
 
-Finally combine all AS reads of the individuals, and determine how big an imbalance is found using the statistical methods described in a methods section.
+Finally combine all AS reads of the individuals, and determine how big an imbalance is found using the statistical methods described in the [[methods]] section.
 
 
  
