@@ -7,8 +7,8 @@ section.
 
 And it will also discuss how ASE statistics are created in the 
 
--[[ASEperSNP]]
--[[ASEperRegion]]
+- [[ASEperSNP]]
+- [[ASEperRegion]]
 
 sections.
 
