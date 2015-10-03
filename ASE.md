@@ -9,7 +9,7 @@ Please see the following pages for help
  - [[Introduction to ASE]]
  - [[Basic usage]]
  - [[Methods]]
- - [[Internal organization]]
+ - [[Internal organization of ASE]]
    - [[ASreads]]
    - [[ASEperSNP]]
    - [[ASEperRegion]]
