@@ -40,17 +40,24 @@ ASE statistics are determined using maximum likelihood estimation in combination
 Five types of ASE statistics are determined in this package:
 
  - Binomial LRT P value
- - Cell type specific binomial LRT P value
  - Per sample wise dispersion estimate
  - Beta Binomial LRT P value
+ - Cell type specific binomial LRT P value
  - Cell type specific beta binomial LRT P value
 
 These are described below:
 
 ### Binomial LRT P value
 
+A binomial test can be done based on allele specific reads. 
+The binomial test has a single parameter 'p' (chance of finding a reference read from a sample) which is then optimized by an analytical maximum likelihood solution, and compared to a fixed 'p' which is set to no allelic imbalance ( p = 0.5). 
+
+The analytical maximum likelihood solution is determined by determining the proportion of reference reads: `(total reads ref) / (total AS reads)`
 
 
+A P value is determined by doing a likelihood ratio test and determining the va
 
-  
+The null likelihood of the 
+
+
 
