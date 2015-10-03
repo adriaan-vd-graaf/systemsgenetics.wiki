@@ -11,7 +11,9 @@
  * [[Genotype IO & R]]
 * [[ASE]]
  * [[Introduction to ASE]]
-
+ * [[Basic Usage]]
+ * [[Methods]]
+ * [[Internal Organization]]
 
 **Analysis plans**
 * [eQTL mapping](https://github.com/molgenis/systemsgenetics/wiki/eQTL-mapping-analysis-cookbook)
