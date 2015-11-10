@@ -96,7 +96,7 @@ Formatting of ASfiles is in tab delimited fashion with the following data per co
 
 To create this file for individual _Suzie_, 
 
-This is the first time we're going to use the program, please [download](https://github.com/adriaan-vd-graaf/systemsgenetics/blob/master/cellTypeSpecificAlleleSpecificExpression/cellTypeSpecificAlleleSpecificExpression.jar?raw=true) or build it, currently we use the following filename for the jar:
+This is the first time we're going to use the program, please [download](https://github.com/adriaan-vd-graaf/systemsgenetics/blob/master/cellTypeSpecificAlleleSpecificExpression/cellTypeSpecificAlleleSpecificExpression.jar?raw=true or build it, currently we use the following filename for the jar:
 `cellTypeSpecificAlleleSpecificExpression.jar`
 
 
