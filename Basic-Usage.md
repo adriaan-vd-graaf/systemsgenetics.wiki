@@ -208,7 +208,7 @@ Please note that having two individuals in your analysis is usually not enough t
 **\Warning**
 
 
-## Additional features (1): Cell type specific tests:
+## Additional features (1): Covariate specific tests:
 
 When your sequenced sample is a mixture of tissues (for instance when sequencing 
 blood samples), you may be interested in how allele specific expression is a 
