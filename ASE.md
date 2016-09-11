@@ -1,4 +1,4 @@
-#(Cell type specific) Allele specific expression
+#(Covariate specific) Allele specific expression
 
 This module can be used for the detection of allele specific expression, 
 with the novel option of including cell type specific effects when dealing 
