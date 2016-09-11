@@ -89,9 +89,9 @@ In essence, the Beta Binomial is a better predictor, as the normal Binomial is v
 The null hypothesis is, again the likelihood of `p = 0.5`, while the alternative hypothesis is the likelihood of the freely estimated `p`. 
 
 
-##Cell type specific binomial LRT P value
+##Covariate specific binomial LRT P value
 
-To determine cell type specificity, we add cell proportions per individual (cellProp) to the test. 
+To determine specificity for a covariate, we add a proportion per individual (cellProp) to the test. 
 This changes how `p` is input. 
 
 We vary `p` per individual by taking into account two proportions: the celltype proportion and some residual proportion: 
@@ -105,6 +105,6 @@ Now maximum likelihood is determined by varying two parameters.
 The null likelihood is determined by estimating `p` in the non cell type specific manner, while the  alternative likelihood is determined by estimating `p` with the cell proportion add as described above.
 
 
-##Cell type specific beta binomial LRT P value
+##Covariate specific beta binomial LRT P value
 
-The Cell type specific  beta binomial Likelihood ratio test is detemined in the fashion as the normal binomial cell type specific test, however, now, dispersion is add to the test and the distribution is a beta binomial.
+The Covariate specific beta binomial Likelihood ratio test is detemined in the fashion as the normal binomial cell type specific test, however, now, dispersion is add to the test and the distribution is a beta binomial.
