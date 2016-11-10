@@ -10,12 +10,6 @@ Please see the following pages for help
  - [[Basic usage]]
  - [[Methods]]
  - [[Internal organization of ASE]]
-   - [[ASreads]]
-   - [[ASEperSNP]]
-   - [[ASEperRegion]]
-
-
-
 
 ###Requirements:
 
@@ -24,5 +18,5 @@ other Linux- and OS X based systems should also work.
 Windows was not tested, but feel free to try.
 
 ###Download
-The first version can be downloaded [here](https://github.com/adriaan-vd-graaf/systemsgenetics/blob/master/cellTypeSpecificAlleleSpecificExpression/cellTypeSpecificAlleleSpecificExpression.jar?raw=true)
+The first version can be downloaded [here](https://molgenis50.gcc.rug.nl/jenkins/job/systemsgenetics/nl.systemsgenetics$cellTypeSpecificAlleleSpecificExpression/lastBuild/artifact/nl.systemsgenetics/cellTypeSpecificAlleleSpecificExpression/0.1/cellTypeSpecificAlleleSpecificExpression-0.1-jar-with-dependencies.jar)
 
